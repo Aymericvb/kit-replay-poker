@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ranges Expresso</title>
+<meta name="claude:search" content="Explorateur de ranges préflop pour Expresso : on choisit la situation et la profondeur, la grille de 169 mains montre en couleur se coucher, checker, payer, relancer ou faire tapis. Charts push fold, grille bleu nuit.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#3159b0;--t2:#14244c}main{display:grid;gap:12px;padding-top:12px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#gto{white-space:nowrap}
+#pr{display:flex;align-items:center;gap:12px}#pr b{font:700 26px/1 var(--cond);color:var(--brass);min-width:92px}input[type=range]{min-height:44px;padding:0;border:0;background:none;accent-color:var(--brass)}
+#g{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;padding:6px;border-radius:12px;background:#080f1c;box-shadow:0 10px 24px #0008}
+#g button{aspect-ratio:1;min-height:0;padding:0;border-radius:3px;box-shadow:none;font:600 clamp(12px,2.100vw,16px)/1 var(--cond);color:#fff;text-shadow:0 1px 2px #000a}#g button[aria-pressed=true]{outline:3px solid #fff;outline-offset:-1px;z-index:1;color:#fff}#g .x{background:#111a2b!important;color:#5d6b85;text-shadow:none}
+#tot{display:flex;height:26px;border-radius:8px;overflow:hidden;gap:2px}#tot i{display:block}#leg{display:flex;flex-wrap:wrap;gap:6px 16px;font:600 17px/1.1 var(--cond)}#leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--k)}
+#det{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-radius:14px;background:#0d1729;padding:12px 14px;box-shadow:inset 0 0 0 1px #2c4270;min-height:98px}#det .cs{display:flex;gap:4px}#det b{font:700 23px/1.1 var(--cond)}
+</style>
+<h1>Je fais quoi avec cette main ?</h1>
+<div class="li"><select id="sit" aria-label="Situation"></select><button id="gto" aria-pressed="false">Bon joueur</button></div>
+<div id="pr"><b id="bb"></b><input type="range" id="pro" min="0" step="1" aria-label="Profondeur en grosses blindes"></div>
+<div id="det" aria-live="polite"></div><div id="g"></div><div id="tot"></div><div id="leg"></div>
+<p class="so">Touche une main pour voir le détail. Par défaut, la chart est faite pour battre des joueurs récréatifs. « Bon joueur » montre la version équilibrée quand elle existe.</p></main>
+<script>
+/*BASE_JS*/
+{
+const D=/*DONNEES*/null,CO=['--fo','--ch','--ca','--ra','--je'];let s,q,h='A9o',N;const nom=k=>[ 'Se coucher','Checker',N,'Relancer','Tapis'][k];
+$('sit').innerHTML=['Tête-à-tête','3 joueurs'].map(g=>`<optgroup label="${g}">${D.s.filter(x=>x.gr==g).map(x=>`<option value="${x.k}">${X(x.t)}</option>`).join('')}</optgroup>`).join('');
+const liste=()=>{const v=$('gto').getAttribute('aria-pressed')=='true'?'GTO':'Exploit';return s.d[v]||s.d.Exploit||s.d.GTO},nb=x=>x.length==2?6:x[2]=='s'?4:12;
+const sit=()=>{const eb=q?q[0]:20;s=D.s.find(x=>x.k==$('sit').value);N=s.c;$('gto').disabled=!(s.d.GTO&&s.d.Exploit);const L=liste();$('pro').max=L.length-1;let b=0;L.forEach((x,k)=>{if(x[0]<=eb)b=k});$('pro').value=b;dessin()};
+const fond=u=>{let a=0;const P=[];u.forEach((v,k)=>{if(v){P.push(`var(${CO[k]}) ${a}% ${a+=v}%`)}});return`linear-gradient(90deg,${P.join(',')})`};
+const dessin=()=>{q=liste()[+$('pro').value];$('bb').textContent=q[1]>=99?`${q[0]} BB et +`:`${q[0]} à ${q[1]} BB`;const T=[0,0,0,0,0];let t=0;
+ $('g').innerHTML=D.g.map((m,k)=>{const u=q[2][k]<0?null:D.u[q[2][k]];if(u){t+=nb(m);u.forEach((v,j)=>T[j]+=v*nb(m)/100)}return`<button class="${u?'':'x'}" aria-pressed="${m==h}" style="${u?'background:'+fond(u):''}" aria-label="${m}">${m}</button>`}).join('');
+ [...$('g').children].forEach((b,k)=>b.onclick=()=>{h=D.g[k];dessin()});
+ $('tot').innerHTML=T.map((v,k)=>v?`<i style="flex:${v};background:var(${CO[k]})"></i>`:'').join('');$('leg').innerHTML=T.map((v,k)=>v?`<span style="--k:var(${CO[k]})">${nom(k)} ${nf(100*v/t,0)} %</span>`:'').join('');
+ const u=q[2][D.g.indexOf(h)],U=u<0?null:D.u[u],c=h.length==2?[h[0]+'s',h[1]+'h']:h[2]=='s'?[h[0]+'s',h[1]+'s']:[h[0]+'s',h[1]+'h'];
+ let r="Cette main n'arrive pas ici, ou la chart ne la couvre pas.";if(U){const o=U.map((v,k)=>[v,k]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);r=o.length==1||o[0][0]>94?`<b style="color:var(${CO[o[0][1]]=='--fo'?'--soft':CO[o[0][1]]})">${nom(o[0][1])}</b><p class="so">Toujours, à cette profondeur.</p>`:`<b>Plusieurs choix se valent</b><p class="so">${o.map(x=>`${nom(x[1])} ${nf(x[0],0)} %`).join(', ')}</p>`}
+ $('det').innerHTML=`<div class="cs">${c.map(x=>card(x)).join('')}</div><div>${r}</div>`};
+$('sit').onchange=sit;$('pro').oninput=dessin;$('gto').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');sit()};$('sit').value='hu_sb_first_in';sit();
+}
+</script></body></html>

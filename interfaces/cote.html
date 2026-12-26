@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculateur de cote</title>
+<meta name="claude:search" content="Calculateur de cote et d'équité au poker : on pose ses cartes, le board, le pot et la mise, la page dit s'il faut payer et combien le call rapporte contre chaque type de main. Odds calculator, tapis vert.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#1f7a55;--t2:#0d3a29}main{display:grid;gap:14px;padding-top:12px}
+#tap{border-radius:26px;padding:14px;background:radial-gradient(80% 90% at 50% 20%,var(--t),#0f4531);border:3px solid #a87b32;box-shadow:0 0 0 9px #2c1a12,0 16px 26px 8px #0008;margin:9px;display:grid;gap:10px}
+.zo{display:flex;gap:5px;justify-content:center}.zo button{width:50px;height:70px;min-height:0;padding:0;border-radius:6px;background:#0002;box-shadow:inset 0 0 0 1.5px #ffffff3d;display:grid;place-items:center;color:#ffffffa0;font-size:16px}.zo button.on{box-shadow:0 0 0 3px var(--brass)}.zo .c{box-shadow:none}
+#cl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#cl button,#co button{padding:0;font-size:22px}#co{display:grid;grid-template-columns:repeat(4,1fr) 1.2fr;gap:6px;margin-top:6px}#co button:not(:last-child){background:#fbf7ec;font-size:27px;box-shadow:none}#co button:last-child{font-size:16px}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ch label{font:600 16px/1.2 var(--cond);color:var(--soft);display:grid;gap:4px}.fr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fr button{padding:0}
+#res{border-radius:18px;padding:16px;background:#0a1813;box-shadow:inset 0 0 0 1.5px var(--q,#2b5444)}#ver{font:700 40px/1 var(--cond);color:var(--q)}
+.ga{position:relative;height:18px;border-radius:9px;background:#19332a;margin:30px 0 28px}.ga i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--q);transition:width .2s}.ga u{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1px;background:var(--brass)}.ga span{position:absolute;transform:translateX(-50%);white-space:nowrap;font:700 17px/1 var(--cond)}
+.fa{display:grid;gap:7px}.fa div{display:grid;grid-template-columns:minmax(0,1fr) 54px 72px;gap:8px;align-items:center;font-size:15.500px;line-height:1.2}.fa b{font:700 18px/1 var(--cond);text-align:right}
+</style>
+<h1>Payer ou se coucher ?</h1>
+<div id="tap"><div class="zo" id="zb" aria-label="Board"></div><div class="zo" id="zm" aria-label="Mes cartes"></div></div>
+<div><div id="cl"></div><div id="co"></div></div>
+<div class="ch"><label>Pot, mise adverse comprise (BB)<input id="pot" type="number" inputmode="decimal" min="0" step="0.1" value="15.2"></label><label>À payer (BB)<input id="pay" type="number" inputmode="decimal" min="0" step="0.1" value="5"></label></div>
+<label class="so">Je pense qu'il a<select id="ran"><option value="V">top paire ou mieux</option><option value="VPD" selected>une paire ou un tirage</option><option value="*">n'importe quoi</option><option value="r">une range que j'écris</option></select></label>
+<input id="txt" placeholder="22+,A2s+,KTo+" aria-label="Range adverse" hidden autocapitalize="characters" autocomplete="off">
+<section id="res" aria-live="polite"><div id="ver"></div><p id="ph"></p><div id="ga"></div><div class="fa" id="fa"></div></section>
+<p class="so">Calcul exact après le flop, estimé avant. Pour une main terminée, jamais pendant une partie.</p></main>
+<script>
+/*BASE_JS*/
+{
+const _=/*DONNEES*/null;
+// Évaluateur 7 cartes : plus le score est grand, meilleure est la main. Carte = rang*4+couleur
+const SU='shdc',id=c=>RG.indexOf(c[0])*4+SU.indexOf(c[1]),cn=new Uint8Array(13),sm=new Uint16Array(4);
+const suite=m=>{for(let h=12;h>=4;h--){const w=31<<(h-4);if((m&w)==w)return h}return(m&0x100F)==0x100F?3:-1};
+const ev=a=>{cn.fill(0);sm.fill(0);let m=0;for(let i=0;i<a.length;i++){const r=a[i]>>2;cn[r]++;m|=1<<r;sm[a[i]&3]|=1<<r}
+ let fl=-1;for(let s=0;s<4;s++){let x=sm[s],k=0;while(x){x&=x-1;k++}if(k>4)fl=s}
+ if(fl>=0){const z=suite(sm[fl]);if(z>=0)return 8e6+z}
+ let q=-1,t=-1,p=-1,p2=-1;for(let r=12;r>=0;r--){const c=cn[r];if(c==4)q=r;else if(c==3){if(t<0)t=r;else if(p<0)p=r}else if(c==2){if(p<0)p=r;else if(p2<0)p2=r}}
+ const kick=(n,...no)=>{let v=0;for(let r=12;r>=0&&n;r--)if(cn[r]&&!no.includes(r)){v=v*13+r;n--}return v};
+ if(q>=0)return 7e6+q*13+kick(1,q);if(t>=0&&(p>=0)){if(p2>p)p=p2;return 6e6+t*13+p}
+ if(fl>=0){let v=0,n=5;for(let r=12;r>=0&&n;r--)if(sm[fl]>>r&1){v=v*13+r;n--}return 5e6+v}
+ const z=suite(m);if(z>=0)return 4e6+z;if(t>=0)return 3e6+t*169+kick(2,t);if(p2>=0)return 2e6+p*169+p2*13+kick(1,p,p2);if(p>=0)return 1e6+p*2197+kick(3,p);return kick(5)};
+const cat=s=>s>=1e6?Math.floor(s/1e6):0;
+// mêmes familles que outils/equite.py
+const genre=(h,b)=>{const r=b.map(c=>c>>2),top=Math.max(...r),s=ev([...h,...b]),x=h.map(c=>c>>2),pr=x.filter(a=>r.includes(a)),pp=x[0]==x[1],k=new Set();
+ if(b.length==5&&s==ev(b))return k;const c=cat(s);if(c>=3||pr.includes(top)||pp&&x[0]>top||c>=2&&new Set(pr).size==2)k.add('V');if(pr.length||pp||c>=3)k.add('P');
+ if(b.length<5){const al=[...h,...b];for(let q=0;q<4;q++)if(al.filter(z=>(z&3)==q).length>=4&&h.some(z=>(z&3)==q))k.add('D');const A=new Set(al.map(z=>z>>2)),B=new Set(r);if(A.has(12))A.add(-1);for(let i=0;i<9;i++)if([0,1,2,3].every(j=>A.has(i+j))&&![0,1,2,3].every(j=>B.has(i+j)))k.add('D')}return k};
+const FA=['Quinte, couleur ou mieux','Brelan ou deux paires','Top paire ou paire supérieure','Top paire et tirage couleur','Paire plus petite','Paire plus petite et tirage couleur','Tirage couleur avec As ou Roi','Petit tirage couleur','Tirage quinte','Rien'];
+const fam=(h,b,k)=>{const c=cat(ev([...h,...b])),al=[...h,...b],fd=b.length<5&&[0,1,2,3].some(q=>al.filter(z=>(z&3)==q).length==4&&h.some(z=>(z&3)==q));
+ if(c>=4&&k.size)return 0;if(c>=2&&k.has('V')&&(b.length<5||ev([...h,...b])>ev(b)))return 1;if(k.has('V'))return fd?3:2;if(k.has('P'))return fd?5:4;if(fd)return h.some(z=>(z>>2)>=11)?6:7;return k.has('D')?8:9};
+const lireRange=t=>{const R=new Set(),add=(a,b,s)=>{for(let x=0;x<4;x++)for(let y=0;y<4;y++)if(a==b?x<y:s==''||(s=='s')==(x==y))R.add([a*4+x,b*4+y].sort((p,q)=>p-q).join())};
+ for(const p of t.replace(/\s/g,'').split(',')){if(!p)continue;const m=/^([2-9TJQKA])([2-9TJQKA])([so]?)(\+|-([2-9TJQKA])([2-9TJQKA])\3)?$/i.exec(p.replace(/[tjqka]/g,c=>c.toUpperCase()));if(!m)return null;let a=RG.indexOf(m[1]),b=RG.indexOf(m[2]);const f=m[4],s=m[3];
+  if(a==b){let hi=f=='+'?12:a,lo=f&&f!='+'?RG.indexOf(m[5]):a;for(let i=Math.min(lo,hi);i<=Math.max(lo,hi);i++)add(i,i,'')}else{if(a<b)[a,b]=[b,a];let hi=f=='+'?a-1:b,lo=f&&f!='+'?RG.indexOf(m[6]):b;for(let i=Math.min(lo,hi);i<=Math.max(lo,hi);i++)add(a,i,s)}}return[...R].map(x=>x.split(',').map(Number))};
+let moi=['Th','Qc'],bo=['7h','9h','Js',null,null],sel=['b',3],rg=null,tour=0;
+const zones=()=>{const z=(L,k)=>L.map((c,j)=>`<button data-z="${k}${j}" class="${sel[0]==k&&sel[1]==j?'on':''}" aria-label="${c?'Changer cette carte':'Ajouter une carte'}">${c?card(c):k=='m'?'moi':['flop','flop','flop','turn','river'][j]}</button>`).join('');$('zb').innerHTML=z(bo,'b');$('zm').innerHTML=z(moi,'m');document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{sel=[b.dataset.z[0],+b.dataset.z[1]];rg=null;zones();clavier()})};
+const pris=()=>new Set([...moi,...bo].filter(Boolean)),cible=()=>sel[0]=='m'?moi:bo;
+const clavier=()=>{$('cl').innerHTML=[...RG].reverse().map(r=>`<button data-r="${r}" aria-pressed="${rg==r}">${r=='T'?'10':r}</button>`).join('');$('co').innerHTML=['s','h','d','c'].map(s=>`<button class="${KC[s]}" data-s="${s}" aria-label="${NS[s]}" ${!rg||pris().has(rg+s)&&cible()[sel[1]]!=rg+s?'disabled':''}>${S[s]}</button>`).join('')+'<button data-x>Effacer</button>';
+ $('cl').querySelectorAll('button').forEach(b=>b.onclick=()=>{rg=b.dataset.r;clavier()});$('co').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>poser(rg+b.dataset.s));$('co').querySelector('[data-x]').onclick=()=>{cible()[sel[1]]=null;zones();clavier();calcul()}};
+const poser=c=>{cible()[sel[1]]=c;rg=null;const O=[['m',0],['m',1],['b',0],['b',1],['b',2],['b',3],['b',4]],v=O.find(([k,j])=>!(k=='m'?moi:bo)[j]);if(v)sel=v;zones();clavier();calcul()};
+const montre=(E,need,pot,pay,fini,F)=>{const g=E*(pot+pay)-pay,ok=E>need+.015,ko=E<need-.015,q=ok?'var(--ok)':ko?'var(--bad)':'var(--mid)';$('res').style.setProperty('--q',q);$('ver').textContent=pay>0?ok?'Payer':ko?'Se coucher':'Très proche':'Checker est gratuit';
+ $('ph').innerHTML=pay>0?`Il te faut ${nf(100*need)} %, tu as environ ${nf(100*E,0)} %. Payer ${g>=0?'rapporte':'coûte'} <b>${nf(Math.abs(g))} BB</b> en moyenne.`:`Tu gagnes environ ${nf(100*E,0)} % du temps.`;
+ $('ga').innerHTML=`<div class="ga"><i style="width:${100*E}%"></i>${pay>0?`<u style="left:${100*need}%"></u><span style="left:${Math.min(86,Math.max(12,100*need))}%;top:-24px;color:var(--brass)">il faut ${nf(100*need,0)} %</span>`:''}<span style="left:${Math.min(90,Math.max(10,100*E))}%;top:25px;color:${q}">tu as ${nf(100*E,0)} %</span></div>`;
+ $('fa').innerHTML=F?F.map((x,k)=>x[1]?`<div><span>${FA[k]}</span><b>${nf(100*x[0]/x[1],0)} %</b><b style="color:var(${x[0]/x[1]*(pot+pay)-pay>=-.05?'--ok':'--bad'})">${x[0]/x[1]*(pot+pay)-pay>=.05?'+':x[0]/x[1]*(pot+pay)-pay<=-.05?'−':''}${nf(Math.abs(x[0]/x[1]*(pot+pay)-pay))} BB</b></div>`:'').join(''):'';if(!fini)$('ph').append(' Calcul en cours.')};
+const dire=t=>{$('res').style.setProperty('--q','#2b5444');$('ver').textContent='';$('ph').textContent=t;$('ga').innerHTML=$('fa').innerHTML=''};
+const calcul=async()=>{const me=++tour,t=$('ran').value;$('txt').hidden=t!='r';const b=bo.filter(Boolean),pot=+$('pot').value||0,pay=+$('pay').value||0,need=pay/(pot+pay)||0;
+ if(moi.includes(null))return dire('Pose tes deux cartes.');if([1,2].includes(b.length)||bo.slice(0,3).includes(null)&&b.length)return dire('Pose les trois cartes du flop.');
+ const M=moi.map(id),B=b.map(id),mort=new Set([...M,...B]),dk=[...Array(52).keys()].filter(c=>!mort.has(c));let L=[];for(let i=0;i<dk.length;i++)for(let j=i+1;j<dk.length;j++)L.push([dk[i],dk[j]]);
+ let rt=null;if(t=='r'){const q=lireRange($('txt').value);if(!q||!q.length)return dire('Écris une range, par exemple 22+,A2s+,KTo+.');rt=new Set(q.map(x=>x.join()))}
+ const z=5-B.length,G=B.length?L.map(h=>{const k=genre(h,B);return[fam(h,B,k),t=='*'||(rt?rt.has(h.join()):[...t].some(x=>k.has(x)))]}):L.map(h=>[9,rt?rt.has(h.join()):true]);if(!G.some(x=>x[1]))return dire('Aucune main ne correspond à cette range.');
+ let RO=[];if(z==0)RO=[[]];else if(z==1)RO=dk.map(c=>[c]);else if(z==2)RO=L.slice();else for(let i=0;i<260;i++){const s=new Set;while(s.size<5)s.add(dk[Math.random()*dk.length|0]);RO.push([...s])}
+ for(let i=RO.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[RO[i],RO[j]]=[RO[j],RO[i]]}
+ let w=0,n=0;const F=FA.map(()=>[0,0]),a=new Array(7);let T0=performance.now();
+ for(let r=0;r<RO.length;r++){const R=RO[r],bd=[...B,...R],me2=ev([...M,...bd]);for(let i=0;i<5;i++)a[i+2]=bd[i];
+  for(let i=0;i<L.length;i++){if(!G[i][1]&&!B.length)continue;const h=L[i];if(R.includes(h[0])||R.includes(h[1]))continue;a[0]=h[0];a[1]=h[1];const v=ev(a),g=me2>v?1:me2==v?.5:0;if(G[i][1]){w+=g;n++}F[G[i][0]][0]+=g;F[G[i][0]][1]++}
+  if(performance.now()-T0>60){if(n)montre(w/n,need,pot,pay,false,B.length?F:null);await new Promise(q=>setTimeout(q));if(me!=tour)return;T0=performance.now()}}
+ montre(w/n,need,pot,pay,true,B.length?F:null);$('res').dataset.e=(100*w/n).toFixed(1)};
+for(const k of['pot','pay','txt'])$(k).oninput=calcul;$('ran').onchange=calcul;zones();clavier();calcul();
+}
+</script></body></html>

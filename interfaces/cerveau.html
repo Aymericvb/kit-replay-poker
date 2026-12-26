@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le cerveau poker</title>
+<meta name="claude:search" content="Bibliothèque de règles de poker : recherche par mot, filtre par thème, niveau de confiance de chaque règle et tirage d'une règle au hasard. Fiches, base de connaissances poker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#2f8f83;--t2:#0f3b37}.ha{display:flex;justify-content:space-between;gap:12px;align-items:end}#q{margin:14px 0 10px;font:500 18px/1.2 Barlow,system-ui,sans-serif;border-radius:26px;padding-left:20px}
+#ha{white-space:nowrap;flex:none}#nb{margin:14px 0 10px}#li{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.f{background:linear-gradient(#fbf6ea 0 38px,#fffdf6 38px);color:#1c1f1e;border-radius:6px;padding:10px 14px 14px;box-shadow:0 5px 12px #0007;border-top:5px solid var(--t);content-visibility:auto;contain-intrinsic-size:150px}.f header{display:flex;justify-content:space-between;font:700 16px/1 var(--cond);color:#12645a;height:24px}.f header span{font-weight:500;color:#5d665f;font-size:15px}.f h3{font:600 18px/1.28 Barlow,system-ui,sans-serif;margin:8px 0 0}.f p{margin-top:6px;font-size:16px;line-height:1.38;color:#454b48}.f footer{margin-top:9px;font-size:14px;color:#5d665f}
+#pl{margin:16px auto 0;display:block}mark{background:#ffe08a;color:inherit}
+</style>
+<div class="ha"><h1 id="ti"></h1><button id="ha">Une au hasard</button></div>
+<input id="q" type="search" placeholder="Cherche : limp, tirage, river, tapis" aria-label="Chercher une règle"><div class="scr" id="th"></div><p class="so" id="nb" aria-live="polite"></p><div id="li"></div><button id="pl">Voir plus de règles</button></main>
+<script>
+/*BASE_JS*/
+{
+const D=/*DONNEES*/null,CF={A:'Dit clairement dans la source',B:'Ordre de grandeur, à confirmer',C:'Complément ajouté'},sa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),IDX=D.r.map(r=>sa(r[0]+' '+r[2]+' '+r[3]+' '+D.s[r[1]][0]));let t=-1,n=30,un=null;
+$('ti').textContent=`${D.r.length} règles pour décider`;
+const net=s=>X(s).replace(/`/g,''),mq=(s,w)=>{let h=net(s);return w.length==1&&w[0].length>2?h.replace(new RegExp('('+w[0].replace(/[^\p{L}\d]/gu,'')+')','giu'),'<mark>$1</mark>'):h};
+const th=()=>{$('th').innerHTML=`<button data-t="-1" aria-pressed="${t<0}">Tout</button>`+D.s.map((s,i)=>`<button data-t="${i}" aria-pressed="${i==t}">${X(s[0].split(' : ')[0])} ${s[1]}</button>`).join('');[...$('th').children].forEach(b=>b.onclick=()=>{t=+b.dataset.t;un=null;n=30;th();dessin()})};
+const dessin=()=>{const w=sa($('q').value).split(/\s+/).filter(Boolean),L=un!=null?[un]:D.r.map((_,i)=>i).filter(i=>(t<0||D.r[i][1]==t)&&w.every(z=>IDX[i].includes(z)||z.length>4&&IDX[i].includes(z.slice(0,-1))));
+ $('nb').textContent=un!=null?'Ta règle du moment':L.length?`${L.length} règle${L.length>1?'s':''}`:'Aucune règle avec ces mots. Essaie un mot plus court.';
+ $('li').innerHTML=L.slice(0,n).map(i=>{const r=D.r[i];return`<article class="f"><header>${r[0]}<span>${X(D.s[r[1]][0].split(' : ')[0]).slice(0,34)}</span></header><h3>${mq(r[2],w)}</h3>${r[3]?`<p>${mq(r[3],w)}</p>`:''}${r[4]?`<footer>${CF[r[4]]}</footer>`:''}</article>`}).join('');$('pl').hidden=L.length<=n};
+$('q').oninput=()=>{un=null;n=30;dessin()};$('ha').onclick=()=>{un=Math.random()*D.r.length|0;$('q').value='';t=-1;th();dessin()};$('pl').onclick=()=>{n+=60;dessin()};th();dessin();
+}
+</script></body></html>

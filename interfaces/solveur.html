@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solution du solveur</title>
+<meta name="claude:search" content="Visualiseur de solution postflop : on suit la main rue par rue, avec la grille des mains en couleur, la fréquence de chaque action et la stratégie de sa propre main. Solveur GTO, analyse de main.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#4a6b82;--t2:#1a2a36}main{display:grid;gap:14px;max-width:1080px}#et button{display:grid;gap:3px;text-align:left;min-height:56px;border-radius:12px;font-size:18px}#et small{font:500 14px/1 var(--cond);opacity:.8}
+#bd{display:flex;gap:5px;align-items:end}#bd .c{width:43px;height:60px;font-size:27px}#bd .c s{font-size:24px}#bd .c em{font-size:12px}#bd .v{width:43px;height:60px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #ffffff2b}#bd .mo{margin-left:auto;display:flex;gap:5px;padding-left:12px}
+.moi{border-radius:16px;padding:14px 16px;background:#0e171e;box-shadow:inset 0 0 0 1.5px var(--brass)}.moi b{font:700 28px/1.05 var(--cond)}.pi{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px;margin:10px 0}.pi i{display:block;min-width:0}.le{display:flex;flex-wrap:wrap;gap:6px 16px;font:600 17px/1.1 var(--cond)}.le span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--k)}
+#g{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;padding:6px;border-radius:12px;background:#0a1116}#g div{aspect-ratio:1;display:grid;place-items:center;border-radius:3px;font:600 clamp(12px,1.700vw,15px)/1 var(--cond);text-shadow:0 1px 2px #000a;background:#141e26;color:#56666f}#g .y{color:#fff}#g .z{outline:3px solid var(--brass);outline-offset:-1px;z-index:1}
+@media(min-width:900px){.du{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}}.du{display:grid;gap:14px}.du>*{min-width:0}
+</style>
+<h1 id="ti"></h1><div class="scr" id="et"></div><div id="bd"></div><div class="du"><div style="display:grid;gap:14px"><section class="moi" id="mo" aria-live="polite"></section><section><h2 id="tr"></h2><div class="pi" id="pt"></div><div class="le" id="lt"></div></section><p class="so" id="no"></p></div><div id="g"></div></div></main>
+<script>
+/*BASE_JS*/
+{
+const D=/*DONNEES*/null,E=D.etapes,u=x=>D.bb?nf(x/D.bb)+' BB':nf(x,0),m=[D.main.slice(0,2),D.main.slice(2)],fl=D.flop.match(/../g),GR=[...Array(169).keys()].map(i=>{const a=12-(i/13|0),b=12-i%13;return a==b?RG[a]+RG[b]:a>b?RG[a]+RG[b]+'s':RG[b]+RG[a]+'o'}),cl=(()=>{const[a,b]=RG.indexOf(m[0][0])>=RG.indexOf(m[1][0])?m:[m[1],m[0]];return a[0]==b[0]?a[0]+b[0]:a[0]+b[0]+(a[1]==b[1]?'s':'o')})();
+const P=e=>e.apres?e.apres.split(','):[],bo=e=>fl.concat(P(e).filter(x=>/^[2-9TJQKA][shdc]$/.test(x))),lire=a=>{const q=/^(\w+)(?:\((\d+)\))?/.exec(a);return{Fold:'Se coucher',Check:'Checker',Call:'Payer',Bet:'Miser',Raise:'Relancer à',AllIn:'Tapis'}[q[1]]+(q[2]&&q[1]!='AllIn'?' '+u(+q[2]):'')};
+const co=(a,k,L)=>/^Fold/.test(a)?'#4d5b60':/^Check/.test(a)?'#6d8fa8':/^Call/.test(a)?'#3fa878':/^AllIn/.test(a)?'#e8674a':L.filter(x=>/^(Bet|Raise)/.test(x)).indexOf(a)?'#c08a26':'#ebc05f';
+const nomE=e=>{const p=P(e),d=p[p.length-1];return!p.length?'Début du flop':/^x$/.test(d)?'Après un check':/^c$/.test(d)?'Après un call':/^a$/.test(d)?'Face au tapis':/^[br]/.test(d)?`Face à ${u(+d.slice(1))}`:'Carte '+(d[0]=='T'?'10':d[0])+S[d[1]]};
+const mienne=E.filter(e=>e.main&&e.joueur==E[E.length-1].joueur);let k=E.length-1;
+$('ti').textContent='La main, vue par le solveur';
+const dessin=()=>{const e=E[k],A=e.actions,B=bo(e),moi=mienne.includes(e);
+ $('et').innerHTML=E.map((x,i)=>`<button data-i="${i}" aria-pressed="${i==k}">${['Flop','Turn','River'][bo(x).length-3]} · ${x.joueur==E[E.length-1].joueur?'toi':'lui'}<small>${nomE(x)}</small></button>`).join('');[...$('et').children].forEach(b=>b.onclick=()=>{k=+b.dataset.i;dessin()});if(!calm||1)$('et').children[k].scrollIntoView({block:'nearest',inline:'center'});
+ $('bd').innerHTML=B.map(c=>card(c)).join('')+'<div class="v"></div>'.repeat(5-B.length)+`<div class="mo">${m.map(c=>card(c)).join('')}</div>`;
+ const bar=f=>f.map((v,i)=>v>=.5?`<i style="flex:${v};background:${co(A[i],i,A)}"></i>`:'').join(''),leg=f=>f.map((v,i)=>v>=.5?`<span style="--k:${co(A[i],i,A)}">${lire(A[i])} ${nf(v,0)} %</span>`:'').join('');
+ if(moi){const f=e.main.frequences,b=f.indexOf(Math.max(...f));$('mo').innerHTML=`<p class="so">Avec ta main, ${cl}</p><b>${lire(A[b])}${f[b]<80?', mais pas toujours':''}</b><div class="pi">${bar(f)}</div><div class="le">${leg(f)}</div><p class="so" style="margin-top:10px">Équité : ${nf(e.main.equite,0)} % contre sa range à ce moment.</p>${e.main.poids<.001?'<p style="margin-top:8px;color:var(--mid);font-size:16px">Le solveur n\'arrive presque jamais ici avec cette main : une action précédente était déjà discutable.</p>':''}`}
+ else $('mo').innerHTML='<p class="so">C\'est à lui de parler</p><b>Voici comment sa range réagit</b>';
+ $('tr').textContent=moi?'Toute ta range':'Toute sa range';$('pt').innerHTML=bar(e.range);$('lt').innerHTML=leg(e.range);
+ const mx=Math.max(...Object.values(e.grille).map(v=>v[0]));
+ $('g').innerHTML=GR.map(h=>{const v=e.grille[h];if(!v||v[0]<.01)return`<div>${h}</div>`;let a=0;const st=v.slice(3).map((q,i)=>`${co(A[i],i,A)} ${a}% ${a+=q}%`).join(',');return`<div class="y ${moi&&h==cl?'z':''}" style="background:linear-gradient(90deg,${st});opacity:${v[0]<mx*.08?.5:1}">${h}</div>`}).join('')};
+$('no').textContent='Le solveur suppose deux joueurs presque parfaits et des ranges de départ estimées. Les cases sombres sont des mains absentes, les cases pâles des mains rares à ce stade.';dessin();
+}
+</script></body></html>

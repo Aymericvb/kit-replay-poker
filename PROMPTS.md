@@ -30,18 +30,22 @@ Ma question sur cette main : [facultatif]
 ## 3. Prendre une leçon
 
 ```
-Voici mon kit poker. Lis INSTRUCTIONS_IA.md, puis la section 0B du cerveau.
-Donne-moi une leçon de 15 minutes sur : [cote et folds postflop / défense de grosse blinde / limp du bouton / river].
-Explique la règle simplement, puis pose-moi 10 questions, une par une. Attends ma réponse avant de corriger. À la fin, donne ma note et la règle à retenir.
+Donne-moi une leçon sur [la cote / la SB quand le bouton limpe / la BB contre un limp / le tête-à-tête en SB / payer un tapis / lire ma main].
 ```
 
-## 4. Suivre mes progrès
+```
+Voici mes mains. Fais-moi une leçon sur mes propres erreurs, puis dis-moi quel thème travailler ensuite.
+```
+
+## 4. Trouver mes fuites et suivre mes progrès
 
 ```
-Voici mon kit poker et mes exports depuis le [date].
-Lis INSTRUCTIONS_IA.md. Compare ces mains avec la section 0B du cerveau : quelles fuites reculent, lesquelles restent, lesquelles sont nouvelles ?
-Dis clairement quand l'échantillon est trop petit pour conclure.
-Ajoute ensuite un point daté dans la section 0B et renvoie-moi le cerveau mis à jour, en un seul fichier, sans rien supprimer.
+Voici mes mains. Trouve mes fuites, classe-les, et donne-moi trois consignes pour ma prochaine session.
+```
+
+```
+Voici mes exports de [mois] et de [mois]. Est-ce que je progresse ? Dis clairement quand l'échantillon est trop petit.
+Ajoute ensuite un point daté dans la section 0B du cerveau et renvoie-le-moi, sans rien supprimer.
 ```
 
 ## 5. Ajouter une vidéo ou un cours au cerveau
@@ -58,4 +62,24 @@ Renvoie le cerveau en un seul fichier et liste ce que tu as ajouté.
 Voici mon kit poker. La page est fabriquée par outils/page.py à partir de outils/modele.html.
 Je veux changer : [vitesse, couleurs, texte, nouvelle fonction].
 Modifie modele.html, refabrique la page avec exemple/mains.json, vérifie-la sur un écran de téléphone, puis renvoie-moi le kit complet en zip.
+```
+
+## 7. Ranges, cote et solveur
+
+```
+Je fais quoi avec [main] en [position] à [profondeur] BB, si [ce qui s'est passé avant] ?
+```
+
+```
+J'ai [mes cartes] sur [le board]. Il mise [x] BB dans [y] BB. Est-ce que je dois payer ?
+```
+
+```
+Passe cette main au solveur et montre-moi la solution rue par rue : [la main].
+```
+
+## 8. Mes adversaires
+
+```
+Voici mes mains. Comment jouent les adversaires sur mes tables, et comment en profiter ?
 ```

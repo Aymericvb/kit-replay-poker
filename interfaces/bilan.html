@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilan de session</title>
+<meta name="claude:search" content="Bilan d'une session de poker, présenté comme une feuille de match : résultats, fuites classées, folds par rue, écarts avec les charts préflop, mains à revoir et consignes. Rapport de leaks.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#c79a48;--t2:#3b2b12}main{padding:0;max-width:820px}
+.pa{background:#f3ecdb;color:#1d1a14;padding:22px 18px 30px;min-height:100vh;--soft:#6a604c;--ok:#1d7a50;--bad:#c23f24;--brass:#8c6418}
+.pa h2{border-top:3px solid #1d1a14;padding-top:10px;margin-top:30px}.pa h1{font-size:38px;margin:4px 0 8px}
+.kp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);border:2px solid #1d1a14;border-radius:4px;margin-top:18px}.kp div{padding:10px 8px;text-align:center}.kp div+div{border-left:1px solid #1d1a1455}.kp b{display:block;white-space:nowrap;font:700 29px/1 var(--cond)}.kp span{font:500 15px/1.15 var(--cond);color:var(--soft)}
+.fu{list-style:none;margin:0;padding:0}.fu li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #1d1a1426}.fu .nb{font:700 38px/1 var(--cond);color:var(--bad);text-align:right}.fu .nb small{display:block;font-size:14px;color:var(--soft);font-weight:500}.fu b{font:700 20px/1.1 var(--cond)}.fu p{font-size:16px;line-height:1.35}
+.br{display:grid;grid-template-columns:52px minmax(0,1fr) 112px;gap:10px;align-items:center;margin:9px 0;font:600 17px/1 var(--cond)}.br i{display:block;height:20px;background:#1d1a1414;border-radius:3px;overflow:hidden}.br i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c,#3f6e86)}.br span:last-child{text-align:right}
+.ma{display:grid;gap:10px}.ma>div{background:#fffaf0;border-radius:8px;padding:10px 12px;box-shadow:0 1px 0 #1d1a1433,0 0 0 1px #1d1a141f}.li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.li span{display:flex;gap:3px}.li b{margin-left:auto;font:700 20px/1 var(--cond)}.ma p{margin-top:6px;font-size:15px;line-height:1.3;color:var(--soft)}
+.co{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;gap:10px}.co li{counter-increment:c;display:grid;grid-template-columns:36px 1fr;align-items:baseline;font-size:18px}.co li::before{content:counter(c);font:700 30px/1 var(--cond);color:var(--brass)}
+</style>
+<div class="pa"><p class="so" id="pe"></p><h1 id="ti"></h1><p id="re"></p><div class="kp" id="kp"></div><div id="fo"></div>
+<h2>Où tu perds des coups</h2><ol class="fu" id="fu"></ol>
+<h2>Tes folds en duel, face à une mise</h2><div id="br"></div><p class="so" id="nf"></p>
+<h2>Mains à revoir en premier</h2><div class="ma" id="ma"></div><p class="so" style="margin-top:10px">Tri automatique : le coût exact se vérifie main par main.</p>
+<div id="co"></div></div></main>
+<script>
+/*BASE_JS*/
+{
+const D=/*DONNEES*/null,m=D.m,x=D.x,[g,n,mi,ga]=m.exp,dt=s=>s.slice(8)+'/'+s.slice(5,7),pc=([a,b])=>b?Math.round(100*a/b):0,sg=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),2);
+const NJ={fold:'tu te couches',Limper:'tu limpes',Payer:'tu paies','Compléter':'tu complètes',check:'tu checkes',relance:'tu relances',tapis:'tu fais tapis'},NB={fold:'te coucher',Limper:'limper',Payer:'payer','Compléter':'compléter',check:'checker',relance:'relancer',tapis:'faire tapis'};
+$('pe').textContent=`Du ${dt(D.p[0])} au ${dt(D.p[1])}, ${nf(m.n,0)} mains lues`;$('ti').textContent=x.titre||(n?`${g} Expresso${g>1?'s':''} gagné${g>1?'s':''} sur ${n}`:'Ta session en un coup d\'œil');
+$('re').textContent=x.resume||(n&&n<100?'Sur si peu de parties, le résultat dépend surtout des cartes. Regarde plutôt tes décisions.':'Voici ce que disent tes décisions, indépendamment de la chance.');
+$('kp').innerHTML=(n?[[(ga-mi).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:'exceptZero'}).replace('-','−')+'\u00a0€','résultat Expresso']]:[[nf(m.n,0),'mains']]).concat([[m.pre[1]?pc(m.pre)+'\u00a0%':'–','de choix hors chart avant le flop'],[m.nets[0],`fold${m.nets[0]>1?'s':''} clairement à payer`]]).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+if(x.forts)$('fo').innerHTML=`<h2>Ce qui marche</h2><ul style="margin:0;padding-left:20px">${x.forts.map(f=>`<li>${X(f)}</li>`).join('')}</ul>`;
+$('fu').innerHTML=D.f.map(f=>`<li><div class="nb">${f.e}<small>sur ${f.n}</small></div><div><b>${X(f.t)}</b><p>Le plus souvent, ${NJ[f.j=='call'?f.c:f.j]} alors qu'il fallait ${NB[f.b=='call'?f.c:f.b]} (${f.v} fois) : ${f.ex.join(', ')}.</p><span class="so">${f.gr}</span></div></li>`).join('')||'<li><span></span><p>Aucune fuite répétée avant le flop sur cet échantillon.</p></li>';
+$('br').innerHTML=[['Flop',m.flop],['Turn',m.turn],['River',m.river]].map(([t,v])=>`<div class="br"><span>${t}</span><i style="--w:${pc(v)}%"></i><span>${pc(v)} %, ${v[1]} cas</span></div>`).join('');$('nf').textContent=Math.min(m.flop[1],m.turn[1],m.river[1])<30?'Moins de 30 cas sur une rue : ce chiffre peut beaucoup bouger.':'';
+$('ma').innerHTML=D.mains.map(h=>`<div><div class="li"><span>${h.c.map(c=>card(c,'m')).join('')}</span>${h.b.length?`<span>${h.b.map(c=>card(c,'m')).join('')}</span>`:''}<b style="color:var(${h.net<0?'--bad':'--ok'})">${sg(h.net)} BB</b></div><p>${h.d}, ${h.p}. ${X(h.r)}</p></div>`).join('');
+if(x.consignes)$('co').innerHTML=`<h2>Pour ta prochaine session</h2><ol class="co">${x.consignes.map(c=>`<li>${X(c)}</li>`).join('')}</ol>`;
+}
+</script></body></html>

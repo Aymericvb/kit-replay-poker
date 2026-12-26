@@ -2,6 +2,9 @@
 // args : range_oop range_ip flop pot tapis tailles_oop tailles_ip ligne main sortie
 use postflop_solver::*;
 use std::fmt::Write;
+use std::collections::BTreeMap;
+fn classe(s:&str)->String{let b:Vec<char>=s.chars().collect();let r="23456789TJQKA";let(mut a,mut c)=((b[0],b[1]),(b[2],b[3]));if r.find(a.0)<r.find(c.0){std::mem::swap(&mut a,&mut c)}
+ if a.0==c.0{format!("{}{}",a.0,c.0)}else{format!("{}{}{}",a.0,c.0,if a.1==c.1{'s'}else{'o'})}}
 fn main(){
  let a:Vec<String>=std::env::args().collect();let pot:i32=a[4].parse().unwrap();let st:i32=a[5].parse().unwrap();
  let b=|x:&str|BetSizeOptions::try_from((x,"2.7x, a")).expect("tailles");let (o,i)=(b(&a[6]),b(&a[7]));
@@ -18,6 +21,11 @@ fn main(){
    if n>0&&out.len()>1{out.push_str(",\n")}
    write!(out,"{{\"apres\":\"{}\",\"joueur\":\"{}\",\"actions\":{:?},\"range\":{:?}",done.join(","),if p==0{"hors de position"}else{"en position"},ac.iter().map(|x|format!("{:?}",x)).collect::<Vec<_>>(),(0..ac.len()).map(|x|((0..k).map(|c|w[c]*s[x*k+c]).sum::<f32>()/tw*1000.).round()/10.).collect::<Vec<_>>()).unwrap();
    if let Some(c)=(0..k).find(|&c|me.iter().all(|m|h[c].contains(m.as_str()))){write!(out,",\"main\":{{\"frequences\":{:?},\"equite\":{:.1},\"ev\":{:.1},\"poids\":{:.4}}}",(0..ac.len()).map(|x|(s[x*k+c]*1000.).round()/10.).collect::<Vec<_>>(),eq[c]*100.,ev[c],w[c]).unwrap()}
+   // moyenne par type de main : poids, équité, EV, fréquence de chaque action
+   let mut m:BTreeMap<String,Vec<f32>>=BTreeMap::new();
+   for c in 0..k{if w[c]<=1e-6{continue}let e=m.entry(classe(&h[c])).or_insert(vec![0.;3+ac.len()]);e[0]+=w[c];e[1]+=w[c]*eq[c];e[2]+=w[c]*ev[c];for x in 0..ac.len(){e[3+x]+=w[c]*s[x*k+c]}}
+   let q:Vec<String>=m.iter().filter(|(_,v)|v[0]/tw>1e-4).map(|(n,v)|format!("\"{}\":[{:.2},{:.1},{:.1}{}]",n,100.*v[0]/tw,100.*v[1]/v[0],v[2]/v[0],v[3..].iter().map(|x|format!(",{:.0}",100.*x/v[0])).collect::<String>())).collect();
+   write!(out,",\"grille\":{{{}}}",q.join(",")).unwrap();
    out.push('}');
   }
   if t.is_empty(){break}

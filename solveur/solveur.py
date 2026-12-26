@@ -6,10 +6,12 @@ import argparse,subprocess,os,json,tempfile
 I=os.path.dirname(os.path.abspath(__file__));B=os.path.join(I,'moteur/target/release/examples/ligne')
 p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
 for x in('oop','ip','flop','pot','tapis','main'):p.add_argument('--'+x,required=True)
-p.add_argument('--ligne',default='');p.add_argument('--tailles-oop',default='33%, 65%, a');p.add_argument('--tailles-ip',default='50%, a');a=p.parse_args()
+p.add_argument('--json',help='garde le résultat pour interfaces.py solveur');p.add_argument('--bb',type=float,default=0);p.add_argument('--ligne',default='');p.add_argument('--tailles-oop',default='33%, 65%, a');p.add_argument('--tailles-ip',default='50%, a');a=p.parse_args()
 if not os.path.exists(B):raise SystemExit('Solveur non installé : sh solveur/installer.sh')
 o=os.path.join(tempfile.mkdtemp(),'s.json');n=lambda x:str(round(float(x)))
 subprocess.run([B,a.oop,a.ip,a.flop.replace(' ',''),n(a.pot),n(a.tapis),a.tailles_oop,a.tailles_ip,a.ligne.replace(' ',''),a.main.replace(' ',''),o],check=True)
-for e in json.load(open(o)):
+E=json.load(open(o))
+if a.json:json.dump(dict(oop=a.oop,ip=a.ip,flop=a.flop.replace(' ',''),pot=float(a.pot),tapis=float(a.tapis),main=a.main.replace(' ',''),ligne=a.ligne,bb=a.bb,etapes=E),open(a.json,'w'))
+for e in E:
     print(f"\nAprès [{e['apres'] or 'début'}], joueur {e['joueur']}\n  toute la range : "+', '.join(f'{x} {y:g} %' for x,y in zip(e['actions'],e['range'])))
     if 'main' in e:m=e['main'];print(f"  {a.main} : "+', '.join(f'{x} {y:g} %' for x,y in zip(e['actions'],m['frequences']))+f" | équité {m['equite']:g} % | EV {m['ev']:g}"+(' | ATTENTION : main presque absente de cette ligne, avis peu fiable' if m['poids']<1e-3 else ''))

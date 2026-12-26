@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes adversaires</title>
+<meta name="claude:search" content="Fiche de repérage des adversaires au poker, en groupe et anonyme : quand ils se couchent selon la taille de la mise, combien ils limpent, comment ils réagissent aux tapis, et comment en profiter. Exploit, pool analysis.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#b4552f;--t2:#4a1f10}#fi{margin-top:14px;display:grid;gap:14px}.b{border-radius:16px;background:#1a0f0b;padding:14px 16px 16px;box-shadow:inset 0 0 0 1px #7a412c66}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-top:14px;align-items:baseline;font-size:16px;line-height:1.2}.r b{white-space:nowrap;font:700 26px/1 var(--cond)}.r small{font:500 14px/1 var(--cond);color:var(--soft)}.r .ba{grid-column:1/-1;position:relative;height:12px;border-radius:6px;background:#3a231b}.r .ba i{display:block;height:100%;border-radius:6px;background:var(--c,#e08a5f)}.r .ba u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--brass)}
+.ad{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--brass);color:#221503;font-size:16px;line-height:1.35}.ad b{font:700 18px/1.1 var(--cond)}
+#on{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+</style>
+<h1>Comment jouent tes adversaires</h1><p class="so" id="so" style="margin-top:8px"></p><div id="fi"></div></main>
+<script>
+/*BASE_JS*/
+{
+const D=/*DONNEES*/null,T=D.t,v=k=>T[k]||[0,0],pc=k=>v(k)[1]?100*v(k)[0]/v(k)[1]:0,ro=n=>n<30?'peu de cas':`${nf(n,0)} cas`;
+$('so').textContent=`Tendances du groupe sur ${nf(D.n,0)} mains, jamais celles d'un joueur précis.`;
+const li=(t,k,s)=>`<div class="r"><span>${t} <small>${ro(v(k)[1])}</small></span><b>${nf(pc(k),0)} %</b><div class="ba" style="${v(k)[1]<30?'opacity:.55;':''}${s&&pc(k)>s?'--c:var(--ok)':''}"><i style="width:${pc(k)}%"></i>${s?`<u style="left:${s}%"></u>`:''}</div></div>`;
+let rue='flop';const SE={petite:29,moyenne:44,grosse:50},TI={petite:'Petite mise, 40 % du pot ou moins',moyenne:'Mise moyenne, 41 à 80 %',grosse:'Grosse mise, plus de 80 %'};
+const cons=()=>{const o=Object.keys(SE).filter(z=>v(`fold|${rue}|${z}`)[1]>=30),b=o.filter(z=>pc(`fold|${rue}|${z}`)>SE[z]+3),p=o.filter(z=>pc(`fold|${rue}|${z}`)<SE[z]-3);return b.length?`<b>Bluffe avec une ${b.map(z=>z=='moyenne'?'mise moyenne':z=='petite'?'petite mise':'grosse mise').join(' ou une ')}.</b> Ils se couchent plus souvent qu'il ne faut pour que ce soit rentable.`:p.length?`<b>Mise pour la valeur, bluffe peu.</b> Ils paient trop souvent pour qu'un bluff sans tirage rapporte.`:`<b>Pas d'avantage clair ici.</b> Joue tes mains normalement.`};
+const dessin=()=>{const lim=pc('limp|Bouton'),jm=pc('jam|8 à 15 BB'),jn=v('jam|8 à 15 BB')[1];
+ $('fi').innerHTML=`<section class="b"><h2>Est-ce qu'ils se couchent ?</h2><div id="on">${['flop','turn','river'].map(r=>`<button data-r="${r}" aria-pressed="${r==rue}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')}</div>${Object.keys(SE).map(z=>li(TI[z],`fold|${rue}|${z}`,SE[z])).join('')}<p class="so" style="margin-top:10px">Trait doré : au-dessus, un bluff pur est rentable même avec la plus grande mise du groupe.</p><p class="ad">${cons()}</p></section>
+ <section class="b"><h2>Est-ce qu'ils limpent ?</h2>${li('Au bouton, à trois','limp|Bouton')}${li('En SB, à trois','limp|SB, 3 joueurs')}${li('En SB, en tête-à-tête','limp|Tête-à-tête, SB')}<p class="ad"><b>${lim>=20?'Prépare ta réponse au limp.':'Ils limpent peu.'}</b> ${lim>=20?"C'est leur jeu habituel : pousse les mains prévues par ta chart, checke ou couche le reste.":'Attends-toi surtout à des relances et des tapis.'}</p></section>
+ <section class="b"><h2>Face à un tapis, ils se couchent</h2>${['Moins de 8 BB','8 à 15 BB','Plus de 15 BB'].map(z=>li(z,'jam|'+z)).join('')}<p class="ad"><b>${jn<30?'Encore trop peu de cas.':jm>=55?'Pousse sans hésiter entre 8 et 15 BB.':'Pousse pour la valeur entre 8 et 15 BB.'}</b> ${jn<30?'Suis ta chart en attendant.':jm>=55?'Joue toute la range prévue par ta chart, ils lâchent plus d\'une fois sur deux.':'Ils paient souvent : ne va pas au-delà de ta chart.'}</p></section>
+ <section class="b"><h2>Quand ils sont en grosse blinde</h2>${li('Ils checkent face à un limp','bbl|BB contre un limp')}${li('Ils se couchent face à une relance','bbr|BB contre une relance')}<p class="ad"><b>${pc('bbl|BB contre un limp')>=65?'Tu peux limper en SB.':'Attention quand tu limpes.'}</b> ${pc('bbl|BB contre un limp')>=65?'Ils te laissent voir le flop la plupart du temps.':'Ils attaquent souvent : limpe des mains qui peuvent payer.'}</p></section>`;
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rue=b.dataset.r;dessin()})};dessin();
+}
+</script></body></html>

@@ -4,3 +4,8 @@ __pycache__/
 /mains.json
 /replay.html
 *.zip
+site/
+*.zip
+solution.json
+!exemple/solution.json
+/*.html

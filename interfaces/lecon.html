@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leçon de poker</title>
+<meta name="claude:search" content="Leçon de poker interactive : trois règles à lire, puis des questions une par une sur un tapis bordeaux, avec cartes, réponse expliquée et score. Quiz et entraînement.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#8d2b3d;--t2:#3d121c}main{min-height:100%;display:flex;flex-direction:column;gap:14px}
+#top{display:flex;align-items:center;gap:12px;min-height:44px}#top b{font:700 20px/1.1 var(--cond);flex:1}#pts{font:700 20px/1 var(--cond);color:var(--brass);white-space:nowrap}
+#bar{display:flex;gap:4px}#bar i{flex:1;height:6px;border-radius:3px;background:#ffffff24}#bar .o{background:var(--ok)}#bar .n{background:var(--bad)}#bar .e{background:var(--brass)}
+.men{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.men button{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:62px;text-align:left;font-size:20px;border-radius:14px;padding:10px 16px}.men span{font:500 15px/1 var(--cond);color:var(--soft);white-space:nowrap}
+.tab{position:relative;border-radius:150px/120px;padding:26px 20px 24px;min-height:230px;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;background:radial-gradient(75% 60% at 50% 35%,var(--t),#4b1521);border:3px solid #a87b32;outline:12px solid #2c1a12;outline-offset:0;margin:14px;box-shadow:0 18px 26px 12px #0008,inset 0 0 40px #21060c}
+.tab h2{margin:0;max-width:15em;text-wrap:balance}.hd{display:flex;gap:5px;justify-content:center}.hd .c:not(.m){width:46px;height:65px;font-size:29px}.hd .c:not(.m) s{font-size:27px}.moi .c:not(.m){width:56px;height:79px;font-size:35px}.moi .c:not(.m) s{font-size:33px}
+.et{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font:600 17px/1.1 var(--cond)}.et b{color:var(--brass)}
+#rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}#rep button{min-height:58px;font-size:20px;border-radius:12px;background:linear-gradient(#5c3039,#3a1b22);box-shadow:0 3px 0 #1a090d,inset 0 1px 0 #ffffff2b}#rep .bon{background:linear-gradient(#2f8a66,#1c5a42);opacity:1}#rep .faux{background:linear-gradient(#a8432f,#6d2517);opacity:1}
+#ex{border-radius:14px;padding:12px 14px;background:#120b0d;box-shadow:inset 0 0 0 1.5px var(--q);animation:u .25s}#ex b{font:700 22px/1.1 var(--cond);color:var(--q)}#ex p{margin-top:4px;font-size:16px}@keyframes u{from{opacity:0;transform:translateY(8px)}}
+.jg{position:relative;height:12px;border-radius:6px;background:#2a1a1e;margin:24px 0 24px}.jg i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--ok)}.jg u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--brass)}.jg span{position:absolute;font:600 14px/1 var(--cond);transform:translateX(-50%);white-space:nowrap}
+.reg{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:r}.reg li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:18px;background:#160d10;border-radius:14px;padding:14px;box-shadow:inset 0 0 0 1px #ffffff1a}.reg li::before{content:counter(r);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 var(--cond);background:radial-gradient(circle,#5a1b28 58%,transparent 60%),repeating-conic-gradient(var(--t) 0 30deg,#fff3e6 0 60deg);color:#fff}
+.sc{font:700 76px/1 var(--cond);color:var(--brass)}.rv{display:grid;gap:8px}.rv>div{display:flex;gap:10px;align-items:center;background:#160d10;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.25}
+</style>
+<div id="top"><button id="ret" aria-label="Retour aux leçons" hidden></button><b id="ti">Leçons</b><span id="pts"></span></div><div id="bar"></div><div id="vue" style="display:contents"></div></main>
+<script>
+/*BASE_JS*/
+{
+const L=/*DONNEES*/null;let l,n,ok,bilan,qs;const V=$('vue');$('ret').innerHTML=I('M15 5l-7 7 7 7');
+const barre=()=>{$('bar').innerHTML=qs?qs.map((_,k)=>`<i class="${k<bilan.length?bilan[k]?'o':'n':k==n?'e':''}"></i>`).join(''):'';$('pts').textContent=qs&&bilan.length?`${ok} sur ${bilan.length}`:''};
+const menu=()=>{qs=null;$('ti').textContent='Choisis ta leçon';$('ret').hidden=true;barre();V.innerHTML=`<p class="so">Trois règles, puis des questions. Tu décides avant de voir la réponse.</p><div class="men">${L.map((x,k)=>`<button data-k="${k}">${X(x.titre)}<span>${x.q.length} questions</span></button>`).join('')}</div>`;V.querySelectorAll('button').forEach(b=>b.onclick=()=>regles(+b.dataset.k))};
+const regles=k=>{l=L[k];qs=null;$('ret').hidden=L.length<2;$('ti').textContent=l.titre;barre();V.innerHTML=`<ol class="reg">${l.regles.map(r=>`<li>${X(r)}</li>`).join('')}</ol><button class="gold big" id="go">Commencer les ${l.q.length} questions</button>`;$('go').onclick=()=>lancer(l.q)};
+const lancer=q=>{qs=q;n=0;ok=0;bilan=[];question()};
+const question=()=>{const q=qs[n];barre();scrollTo(0,0);
+ V.innerHTML=`<div class="tab"><h2>${X(q.sit)}</h2>${q.b?`<div class="hd">${q.b.map(c=>card(c)).join('')}</div>`:''}<div class="hd moi">${q.c.map(c=>card(c)).join('')}</div><div class="et">${q.t=='pre'?`<span>${X(q.gr)}</span><span>Toi : <b>${q.pos}</b></span><span>Tapis : <b>${nf(q.bb)} BB</b></span>`:q.t=='cote'?`<span>Pot avec sa mise : <b>${nf(q.pot)} BB</b></span><span>À payer : <b>${nf(q.payer)} BB</b></span>`:`<span>${q.b.length==5?'River':'Turn'}</span>`}</div></div><div id="rep">${q.ch.map(([t],k)=>`<button data-k="${k}">${X(t)}</button>`).join('')}</div><div id="ap" aria-live="polite" style="display:grid;gap:12px"></div>`;
+ const B=[...$('rep').children];B.forEach(b=>b.onclick=()=>{const g=!!q.ch[+b.dataset.k][1];bilan.push(g);ok+=g;q.j=q.ch[+b.dataset.k][0];B.forEach((x,k)=>{x.disabled=true;if(q.ch[k][1])x.classList.add('bon')});if(!g)b.classList.add('faux');barre();
+  const j=q.t=='cote'?`<div class="jg" role="img" aria-label="Il faut ${q.need} %, tu as entre ${q.lo} et ${q.hi} %"><i style="left:${q.lo}%;width:${Math.max(1.5,q.hi-q.lo)}%"></i><u style="left:${q.need}%"></u><span style="left:${Math.max(12,q.need)}%;top:-22px;color:var(--brass)">il faut ${q.need} %</span><span style="left:${Math.max(17,Math.min(82,(q.lo+q.hi)/2))}%;top:20px;color:var(--ok)">tu as ${q.lo} à ${q.hi} %</span></div>`:'';
+  $('ap').innerHTML=`<div id="ex" style="--q:var(--${g?'ok':'bad'})"><b>${g?'Bien vu':'Raté'}</b>${j}<p>${X(q.ex)}</p>${q.moi?`<p class="so">En partie, ${X(q.moi)}.</p>`:''}</div><button class="gold big" id="suiv">${n<qs.length-1?'Question suivante':'Voir mon score'}</button>`;$('suiv').onclick=()=>{n++;n<qs.length?question():fin()};$('suiv').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})})};
+const fin=()=>{const R=qs.filter((_,k)=>!bilan[k]);barre();scrollTo(0,0);
+ V.innerHTML=`<div class="tab"><div class="sc">${ok}/${qs.length}</div><h2>${ok/qs.length>=.8?'Leçon validée, passe à la suivante.':'Refais tes erreurs avant de passer à la suite.'}</h2></div>${R.length?`<h2 style="margin:0">À retravailler</h2><div class="rv">${R.map(q=>`<div><span class="hd">${q.c.map(c=>card(c,'m')).join('')}</span><span>${X(q.sit)} : ${X(q.ch.filter(c=>c[1]).map(c=>c[0].toLowerCase()).join(' ou '))}</span></div>`).join('')}</div><button class="gold big" id="re">Refaire mes ${R.length} erreurs</button>`:''}<button class="big" id="me">${L.length>1?'Choisir une autre leçon':'Recommencer la leçon'}</button>`;
+ if($('re'))$('re').onclick=()=>lancer(R);$('me').onclick=()=>L.length>1?menu():regles(0)};
+$('ret').onclick=menu;L.length>1?menu():regles(0);
+}
+</script></body></html>
