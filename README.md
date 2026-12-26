@@ -1,28 +1,40 @@
-# Kit Replay Poker
+# Agent coach de poker
 
-## Comment t'en servir
+Un agent qui te demande tes mains, les analyse et te renvoie un replay animé et commenté, avec un avis sur chaque décision.
 
-1. Ouvre une nouvelle conversation Claude.
-2. Joins `Kit_Replay_Poker.zip` et l'export de tes mains (zip ou txt, Betclic ou Winamax).
-3. Colle le prompt 1 de `PROMPTS.md`, puis envoie.
-4. Claude te renvoie une page de replay commentée.
+## Démarrer
 
-À chaque nouvelle session, tu rejoins les deux fichiers et tu colles le même prompt. Pour garder le kit sous la main, tu peux aussi le mettre dans un Projet Claude.
+Dans une conversation Claude qui peut exécuter du code, envoie :
 
-## Ce qu'il y a dedans
+```
+Installe et lance cet agent : https://github.com/Aymericvb/kit-replay-poker
+Lis CLAUDE.md et suis-le.
+```
+
+L'agent te demande l'export de tes mains Betclic ou Winamax (.zip ou .txt). Tu l'envoies, et tu reçois :
+
+1. le bilan de ta session ;
+2. un replay de tes 5 mains les plus instructives, avec voix ;
+3. un avis sur chaque décision, du préflop à la river ;
+4. trois consignes pour la prochaine session.
+
+Tu peux aussi joindre ton export dès le premier message. Pour garder l'agent, colle ces deux lignes dans les instructions d'un Projet Claude.
+
+## Contenu
 
 | Fichier | Rôle |
 |---|---|
-| `PROMPTS.md` | Les prompts à copier-coller |
-| `INSTRUCTIONS_IA.md` | La méthode que Claude doit suivre |
-| `Cerveau_Poker_Aymeric.md` | Tes règles, tes fuites et tes ranges |
-| `exemple/` | Le replay de référence (QTo et A4s) et son contenu |
+| `CLAUDE.md` | Le comportement de l'agent : accueil, demande des mains, suite |
+| `INSTRUCTIONS_IA.md` | La méthode d'analyse détaillée |
+| `Cerveau_Poker_Aymeric.md` | Les règles, les ranges, et les fuites d'Aymeric |
+| `PROMPTS.md` | D'autres demandes : une seule main, une leçon, un suivi |
 | `outils/` | Lecture des mains, calculs, fabrication de la page |
-| `solveur/` | Solveur postflop, installé par Claude si besoin |
-| `donnees/` | Tes charts préflop Expresso |
+| `solveur/` | Installation et usage du solveur postflop |
+| `donnees/` | Charts préflop Expresso |
+| `exemple/` | Un replay terminé |
 
 ## À savoir
 
 - Uniquement pour des parties terminées. L'aide pendant une partie est interdite par les sites.
-- Le kit contient mes charts PST2 et mes statistiques de jeu.
-- Avec une IA qui ne peut pas exécuter de code, seul le cerveau est utilisable : elle ne pourra ni lire un gros export, ni calculer juste.
+- Tes mains restent dans ta conversation, elles ne sont pas ajoutées au dépôt.
+- Le solveur utilisé est [postflop-solver](https://github.com/b-inary/postflop-solver), sous licence AGPL-3.0. Il est téléchargé à l'installation.
