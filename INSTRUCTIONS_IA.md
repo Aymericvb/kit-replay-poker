@@ -90,14 +90,16 @@ Les nombres sont les « no » de la présélection. Tapis, mises, pots et cartes
 - `onglet` : nom court, par exemple « QTo, tapis au flop ».
 - `dire` des étapes `recit` : relis et rends plus naturel. C'est lu à voix haute, une ou deux phrases.
 - Pour **chaque** `decision` : `avis` = `{"note":"B|O|K","dire":"commentaire oral","texte":"preuve chiffrée"}`.
-- Aux moments clés (un à trois par main) : `question` = `{"dire":"...","choix":[["Payer 199",true],["Me coucher",false]]}`, `reponse` = « Il fallait payer. », et si utile `explications` = `[{"dire":"...","visuel":...}]`.
+- Aux moments clés (un à trois par main) : `question` = `{"dire":"...","choix":[["Payer {199}",true],["Me coucher",false]]}`, `reponse` = « Il fallait payer. », et si utile `explications` = `[{"dire":"...","visuel":...}]`.
 - `a_retenir` : une phrase, commençant par une minuscule.
 - Au niveau du fichier : `bilan` (deux phrases sur la session) et `consignes` (trois phrases).
+
+**Montants** : écris-les en jetons entre accolades, par exemple `{199}`, dans tous les textes, choix et formules. La page les affiche en BB par défaut (« 5 BB »), en jetons si le joueur change, et la voix lit « 5 blindes ». N'ajoute pas l'unité toi-même.
 
 Visuels possibles :
 
 ```
-{"type":"calcul","formule":"199 ÷ (607 + 199)","resultat":"25 %","note":"..."}
+{"type":"calcul","formule":"{199} ÷ ({607} + {199})","resultat":"25 %","note":"..."}
 {"type":"cartes","cartes":["8s","8h","Ks"],"note":"..."}
 {"type":"barres","barres":[["Il te faut",25,true],["Contre top paire",40]],"note":"..."}
 ```

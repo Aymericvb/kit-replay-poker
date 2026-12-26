@@ -8,11 +8,12 @@ VAL={'A':'as','K':'roi','Q':'dame','J':'valet','T':'dix','9':'neuf','8':'huit','
 COUL={'h':'cœur','d':'carreau','c':'trèfle','s':'pique'};ART={'A':'un as','Q':'une dame'}
 RUE={'pre':'Préflop','flop':'Flop','turn':'Turn','river':'River'}
 def f(x):return f'{x:.2f}'.replace('.',',') if x%1 else f'{int(x)}'
+def mt(x):return '{'+format(round(x,2),'.10g')+'}' # montant : la page l'affiche en BB ou en jetons
 def carte(c):return ART.get(c[0],'un '+VAL[c[0]])+' de '+COUL[c[1]]
 def prep(h):
     P=h['pos'];bb=h['bb'];nom=lambda n:'Tu' if n==MOI else {'BTN':'Le bouton','SB':'La petite blinde','BB':'La grosse blinde'}.get(P[n],P[n]) if h['n']>2 else 'Il'
     adv=[n for n in h['tapis'] if n!=MOI]
-    ordre=['UTG','UTG+1','UTG+2','LJ','HJ','CO','BTN','SB','BB'];adv.sort(key=lambda n:(ordre.index(P[n]) if P[n] in ordre else 9))
+    ordre=['UTG','UTG+1','UTG+2','LJ','HJ','CO','BTN','SB','BB'];rg=lambda n:ordre.index(P[n]) if P[n] in ordre else 9;adv.sort(key=lambda n:(rg(n)-rg(MOI))%10) # dans le sens de la table, à partir de ma gauche
     # au-delà de 5 adversaires, ne montrer que ceux qui jouent
     if len(adv)>5:
         joue={a[1] for a in h['A'] if a[2]!='F'}|{n for n in adv if P[n] in('SB','BB')};adv=[n for n in adv if n in joue][:5]
@@ -33,7 +34,7 @@ def prep(h):
         nonlocal pot,b,st
         # rendre la part non suivie avant de ramasser
         rendre();pot+=sum(m.values());m.clear();st=s;b={'flop':3,'turn':4,'river':5}[s];c=h['board'][:b]
-        E.append(dict(type='recit',etat=etat(),dire=(f"Le flop : {', '.join(carte(x) for x in c)}." if b==3 else f"{'La turn' if b==4 else 'La river'} : {carte(c[-1])}.")+f" Il y a {f(R(pot))} au milieu."))
+        E.append(dict(type='recit',etat=etat(),dire=(f"Le flop : {', '.join(carte(x) for x in c)}." if b==3 else f"{'La turn' if b==4 else 'La river'} : {carte(c[-1])}.")+f" Il y a {mt(pot)} au milieu."))
     for i,(s,n,k,v,ai) in enumerate(h['A']):
         if s!=st:vide();rue(s)
         avant=etat(MOI)
@@ -44,20 +45,20 @@ def prep(h):
             if n!=MOI and v>x and MOI not in couche and len(h['tapis'])-len(couche)==2:t[n]+=v-x;m[n]=x
         else:
             if k=='F':couche.add(n)
-        mot={'F':'Fold','X':'Check','C':'Limp' if s=='pre' and max([0]+[x[3] for x in h['A'][:i] if x[0]=='pre' and x[2]=='R'])==0 else 'Paie','B':f'Mise {f(v)}','R':f'Relance {f(v)}'}[k]
+        mot={'F':'Fold','X':'Check','C':'Limp' if s=='pre' and max([0]+[x[3] for x in h['A'][:i] if x[0]=='pre' and x[2]=='R'])==0 else 'Paie','B':f'Mise {mt(v)}','R':f'Relance {mt(v)}'}[k]
         if ai:mot='Tapis' if k!='C' else 'Paie à tapis'
         tag=dict(q='moi' if n==MOI else adv.index(n) if n in adv else 0,m=mot)
         if n==MOI:
             vide();E.append(dict(type='decision',rue=RUE[s],action=mot.lower(),avant=avant,apres=etat(MOI,tag),faits={x:y for x,y in D[i].items() if x not in('i',)},question=None,reponse=None,explications=[],avis=None))
         elif k=='F' and s=='pre' and h['n']>3:folds.append(nom(n))
         else:
-            vide();verbe={'F':'se couche','X':'checke','C':'limpe' if mot=='Limp' else 'paie','B':f'mise {f(v)}','R':f'relance à {f(v)}'}[k]
+            vide();verbe={'F':'se couche','X':'checke','C':'limpe' if mot=='Limp' else 'paie','B':f'mise {mt(v)}','R':f'relance à {mt(v)}'}[k]
             if ai:verbe='fait tapis' if k!='C' else 'paie à tapis'
             E.append(dict(type='recit',etat=etat(n,tag),dire=f'{nom(n)} {verbe}.'))
     vide()
     if len(h['board'])>b:rendre();pot+=sum(m.values());m.clear();b=len(h['board']);E.append(dict(type='recit',etat=etat(),dire='Les dernières cartes tombent.'))
     if h['montre']:E.append(dict(type='recit',etat=etat(None,None,h['montre']),dire="L'abattage : "+', '.join(f"{nom(n).replace('Le ','le ').replace('La ','la ').replace('Il','il')} montre {' et '.join(VAL[x[0]] for x in c.split())}" for n,c in h['montre'].items())+'.'))
-    return dict(no=h['no'],onglet=f"{h['main']} {P[MOI]}",info=f"{h['mode']}{' '+f(h['buy'])+' €' if h['buy'] else ''}, blindes {f(bb/2)}/{f(bb)}, {h['date'][8:10]}/{h['date'][5:7]}",moi=dict(nom='Toi, '+P[MOI],cartes=h['cartes'].split()),adv=[P[n] for n in adv],board=h['board'],net_bb=round(h['net']/bb,1),etapes=E,a_retenir=None)
+    return dict(no=h['no'],onglet=f"{h['main']} {P[MOI]}",info=f"{h['mode']}{' '+f(h['buy'])+' €' if h['buy'] else ''}, blindes {f(bb/2)}/{f(bb)}, {h['date'][8:10]}/{h['date'][5:7]}",moi=dict(nom='Toi, '+P[MOI],cartes=h['cartes'].split()),adv=[P[n] for n in adv],board=h['board'],bb=bb,net_bb=round(h['net']/bb,1),gagnants=[['moi' if n==MOI else adv.index(n),R(v)] for n,v in h['gagne'].items() if n==MOI or n in adv],etapes=E,a_retenir=None)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('analyse');p.add_argument('numeros',type=int,nargs='+');p.add_argument('-o',default='mains.json');a=p.parse_args()
     J=json.load(open(a.analyse));M={h['no']:h for h in J['mains']}

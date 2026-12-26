@@ -26,7 +26,14 @@
     "9h",
     "Js"
    ],
+   "bb": 40.0,
    "net_bb": -5.1,
+   "gagnants": [
+    [
+     0,
+     408.0
+    ]
+   ],
    "etapes": [
     {
      "type": "recit",
@@ -73,7 +80,7 @@
     {
      "type": "decision",
      "rue": "Préflop",
-     "action": "relance 120",
+     "action": "relance {120}",
      "avant": {
       "moi": [
        1057.0,
@@ -105,7 +112,7 @@
       "sur": "moi",
       "tag": {
        "q": "moi",
-       "m": "Relance 120"
+       "m": "Relance {120}"
       }
      },
      "faits": {
@@ -185,7 +192,7 @@
     {
      "type": "decision",
      "rue": "Flop",
-     "action": "mise 84",
+     "action": "mise {84}",
      "avant": {
       "moi": [
        977.0,
@@ -217,7 +224,7 @@
       "sur": "moi",
       "tag": {
        "q": "moi",
-       "m": "Mise 84"
+       "m": "Mise {84}"
       }
      },
      "faits": {
@@ -322,10 +329,10 @@
       "net_meme_contre_valeur": true
      },
      "question": {
-      "dire": "Il fait tapis, tu dois ajouter 199. Tu paies ou tu te couches ?",
+      "dire": "Il fait tapis, tu dois ajouter {199}. Tu paies ou tu te couches ?",
       "choix": [
        [
-        "Payer 199",
+        "Payer {199}",
         true
        ],
        [
@@ -337,10 +344,10 @@
      "reponse": "Il fallait payer.",
      "explications": [
       {
-       "dire": "Tu paies 199 pour un pot final de 806. Il te suffit de gagner une fois sur quatre.",
+       "dire": "Tu paies {199} pour un pot final de {806}. Il te suffit de gagner une fois sur quatre.",
        "visuel": {
         "type": "calcul",
-        "formule": "199 ÷ (607 + 199)",
+        "formule": "{199} ÷ ({607} + {199})",
         "resultat": "25 %",
         "note": "À payer, divisé par le pot une fois ton call ajouté."
        }
@@ -390,8 +397,8 @@
      ],
      "avis": {
       "note": "K",
-      "dire": "Dans la partie, tu t'es couché. C'est la seule vraie erreur de la main. Et si tu perdais, il te restait 694 jetons.",
-      "texte": "Contre une range de tapis réaliste, tu gagnes environ 40 %. Payer rapporte environ 120 jetons, soit 3 blindes. Se coucher rapporte 0."
+      "dire": "Dans la partie, tu t'es couché. C'est la seule vraie erreur de la main. Et si tu perdais, il te restait {694}.",
+      "texte": "Contre une range de tapis réaliste, tu gagnes environ 40 %. Payer rapporte environ {120}. Se coucher rapporte 0."
      }
     }
    ],
@@ -409,8 +416,8 @@
     ]
    },
    "adv": [
-    "BTN",
-    "BB"
+    "BB",
+    "BTN"
    ],
    "board": [
     "Jc",
@@ -419,7 +426,14 @@
     "4h",
     "2c"
    ],
+   "bb": 40.0,
    "net_bb": -16.9,
+   "gagnants": [
+    [
+     1,
+     1392.0
+    ]
+   ],
    "etapes": [
     {
      "type": "recit",
@@ -430,12 +444,12 @@
       ],
       "adv": [
        {
-        "t": 734.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 40.0
+       },
+       {
+        "t": 734.0,
+        "m": 0
        }
       ],
       "pot": 0,
@@ -453,19 +467,19 @@
       ],
       "adv": [
        {
-        "t": 694.0,
+        "t": 50.0,
         "m": 40.0
        },
        {
-        "t": 50.0,
+        "t": 694.0,
         "m": 40.0
        }
       ],
       "pot": 0,
       "b": 0,
-      "sur": 0,
+      "sur": 1,
       "tag": {
-       "q": 0,
+       "q": 1,
        "m": "Limp"
       }
      },
@@ -474,7 +488,7 @@
     {
      "type": "decision",
      "rue": "Préflop",
-     "action": "relance 120",
+     "action": "relance {120}",
      "avant": {
       "moi": [
        656.0,
@@ -482,11 +496,11 @@
       ],
       "adv": [
        {
-        "t": 694.0,
+        "t": 50.0,
         "m": 40.0
        },
        {
-        "t": 50.0,
+        "t": 694.0,
         "m": 40.0
        }
       ],
@@ -501,11 +515,11 @@
       ],
       "adv": [
        {
-        "t": 694.0,
+        "t": 50.0,
         "m": 40.0
        },
        {
-        "t": 50.0,
+        "t": 694.0,
         "m": 40.0
        }
       ],
@@ -514,7 +528,7 @@
       "sur": "moi",
       "tag": {
        "q": "moi",
-       "m": "Relance 120"
+       "m": "Relance {120}"
       }
      },
      "faits": {
@@ -542,7 +556,7 @@
      "explications": [],
      "avis": {
       "note": "K",
-      "dire": "Relancer est la bonne idée, mais pas la bonne taille. À tapis, tu gagnes souvent le coup tout de suite. À 120, il paie et tu joues sans la position.",
+      "dire": "Relancer est la bonne idée, mais pas la bonne taille. À tapis, tu gagnes souvent le coup tout de suite. À {120}, il paie et tu joues sans la position.",
       "texte": "À 17 blindes contre un limp, ta chart fait tapis avec A4s à chaque fois."
      }
     },
@@ -555,20 +569,20 @@
       ],
       "adv": [
        {
-        "t": 694.0,
-        "m": 40.0
-       },
-       {
         "t": 50.0,
         "m": 40.0,
         "f": 1
+       },
+       {
+        "t": 694.0,
+        "m": 40.0
        }
       ],
       "pot": 0,
       "b": 0,
-      "sur": 1,
+      "sur": 0,
       "tag": {
-       "q": 1,
+       "q": 0,
        "m": "Fold"
       }
      },
@@ -583,20 +597,20 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 120.0
-       },
-       {
         "t": 50.0,
         "m": 40.0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 120.0
        }
       ],
       "pot": 0,
       "b": 0,
-      "sur": 0,
+      "sur": 1,
       "tag": {
-       "q": 0,
+       "q": 1,
        "m": "Paie"
       }
      },
@@ -611,19 +625,19 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
       "b": 3
      },
-     "dire": "Le flop : un valet de trèfle, un cinq de carreau, un six de cœur. Il y a 280 au milieu."
+     "dire": "Le flop : un valet de trèfle, un cinq de carreau, un six de cœur. Il y a {280} au milieu."
     },
     {
      "type": "decision",
@@ -636,13 +650,13 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
@@ -656,13 +670,13 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
@@ -704,20 +718,20 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
       "b": 3,
-      "sur": 0,
+      "sur": 1,
       "tag": {
-       "q": 0,
+       "q": 1,
        "m": "Check"
       }
      },
@@ -732,13 +746,13 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
@@ -757,13 +771,13 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
@@ -777,13 +791,13 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
@@ -825,20 +839,20 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
       "b": 4,
-      "sur": 0,
+      "sur": 1,
       "tag": {
-       "q": 0,
+       "q": 1,
        "m": "Check"
       }
      },
@@ -853,24 +867,24 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
       "b": 5
      },
-     "dire": "La river : un deux de trèfle. Il y a 280 au milieu."
+     "dire": "La river : un deux de trèfle. Il y a {280} au milieu."
     },
     {
      "type": "decision",
      "rue": "River",
-     "action": "mise 182",
+     "action": "mise {182}",
      "avant": {
       "moi": [
        556.0,
@@ -878,13 +892,13 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
@@ -898,13 +912,13 @@
       ],
       "adv": [
        {
-        "t": 614.0,
-        "m": 0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 614.0,
+        "m": 0
        }
       ],
       "pot": 280.0,
@@ -912,7 +926,7 @@
       "sur": "moi",
       "tag": {
        "q": "moi",
-       "m": "Mise 182"
+       "m": "Mise {182}"
       }
      },
      "faits": {
@@ -929,14 +943,14 @@
       "ma_main": "paire plus petite"
      },
      "question": {
-      "dire": "À toi de parler. Tu checkes ou tu mises 182 ?",
+      "dire": "À toi de parler. Tu checkes ou tu mises {182} ?",
       "choix": [
        [
         "Checker",
         true
        ],
        [
-        "Miser 182",
+        "Miser {182}",
         false
        ]
       ]
@@ -958,20 +972,20 @@
       ],
       "adv": [
        {
-        "t": 58.0,
-        "m": 556.0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 58.0,
+        "m": 556.0
        }
       ],
       "pot": 280.0,
       "b": 5,
-      "sur": 0,
+      "sur": 1,
       "tag": {
-       "q": 0,
+       "q": 1,
        "m": "Tapis"
       }
      },
@@ -988,13 +1002,13 @@
       ],
       "adv": [
        {
-        "t": 58.0,
-        "m": 556.0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 58.0,
+        "m": 556.0
        }
       ],
       "pot": 280.0,
@@ -1008,13 +1022,13 @@
       ],
       "adv": [
        {
-        "t": 58.0,
-        "m": 556.0
-       },
-       {
         "t": 50.0,
         "m": 0,
         "f": 1
+       },
+       {
+        "t": 58.0,
+        "m": 556.0
        }
       ],
       "pot": 280.0,
@@ -1043,10 +1057,10 @@
       "cout_bb": 2.74
      },
      "question": {
-      "dire": "Il fait tapis. Tu dois mettre tes 374 derniers jetons. Tu paies ou tu te couches ?",
+      "dire": "Il fait tapis. Tu dois mettre tes derniers {374}. Tu paies ou tu te couches ?",
       "choix": [
        [
-        "Payer 374",
+        "Payer {374}",
         false
        ],
        [
@@ -1072,14 +1086,14 @@
           20
          ]
         ],
-        "note": "374 ÷ (1 018 + 374) = 27 %"
+        "note": "{374} ÷ ({1018} + {374}) = 27 %"
        }
       }
      ],
      "avis": {
       "note": "K",
       "dire": "Tu as payé avec une paire de quatre. Presque toutes les mains de valeur te battent, et ce type de joueur bluffe rarement ici.",
-      "texte": "Payer coûte environ 95 jetons en moyenne, soit un peu plus de 2 blindes. Le solveur couche cette main presque toujours."
+      "texte": "Payer coûte environ {95} en moyenne. Le solveur couche cette main presque toujours."
      }
     },
     {
@@ -1091,17 +1105,17 @@
       ],
       "adv": [
        {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       },
+       {
         "t": 58.0,
         "m": 556.0,
         "c": [
          "Js",
          "3d"
         ]
-       },
-       {
-        "t": 50.0,
-        "m": 0,
-        "f": 1
        }
       ],
       "pot": 280.0,
