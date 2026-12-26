@@ -50,7 +50,7 @@ def d_ranges():
     return dict(u=U,g=GR,s=[dict(k=k,t=v[0],gr=v[1],c=v[2],d=O[k]) for k,v in SIT.items() if k in O])
 # ---------- leçons ----------
 THEMES={
-'cote':('La cote : payer ou coucher',['Montant à payer ÷ pot final après ton call. C\'est l\'équité minimale.','Mise d\'un tiers du pot : 20 %. Moitié : 25 %. Pot entier : 33 %.','Tirage : cartes utiles × 4 au flop, × 2 à la turn.'],[]),
+'cote':('Face à une mise : payer, relancer ou coucher',['Raconte le coup avant de compter : qui a relancé, qui a le lead, qui a la position, quelle taille.','Compte tes cartes une par une. Certaines te mettent devant, d\'autres aident un peu, d\'autres sont des pièges.','Compare ton équité au prix : montant à payer ÷ pot final. Mise d\'un tiers du pot : 20 %. Moitié : 25 %. Pot : 33 %.'],[]),
 'lecture':('Lire sa main sans rien rater',['Cherche toujours dans le même ordre : couleur, quinte, puis paires.','Ta main, ce sont les 5 meilleures cartes sur 7.','Quatre cartes qui se suivent ou quatre cartes de la même couleur : tu as un tirage.'],[]),
 'limp-bouton':('En SB, le bouton limpe',['Compléter « parce que c\'est pas cher » te coûte des coups sans position.','Couche les mains dépareillées faibles.','Pousse les petites paires et les As assortis quand la chart le demande.'],['sb_vs_btn_limp_3max']),
 'bb-limp':('En BB contre un limp',['Checker est gratuit : tu ne te couches jamais.','Relance pour la valeur, pas avec un Roi ou une Dame moyenne.','Un tapis court prend souvent le pot tout de suite.'],['bb_vs_sb_limp_3max','bb_vs_btn_limp_3max','hu_bb_vs_sb_limp']),
@@ -63,12 +63,24 @@ def cartes(h,rd):
     a='shdc';x=rd.choice(a)
     if h.endswith('s'):return[h[0]+x,h[1]+x]
     y=rd.choice([c for c in a if c!=x]);return[h[0]+x,h[1]+y]
+def autour(spot,eff,main):
+    """la même main à d'autres profondeurs, et les mains voisines à la même"""
+    c=SIT[spot][2];L=sorted((z[2],z[3] or 999,z[4]) for z in charts() if z[0]==spot and z[1]=='Exploit');f=lambda d,m:(lambda x:(MOTS[x.index(max(x))] or c))(norm(d[m],spot)) if m in d else None
+    ici=next((k for k,(lo,hi,_) in enumerate(L) if lo-.01<=eff<=hi+.01),0);P=[];pr=None
+    for k,(lo,hi,d) in enumerate(L):
+        a=f(d,main)
+        if a is None:continue
+        if a==pr:P[-1][0]=P[-1][0].split(' à ')[0]+(f' à {hi} BB' if hi<999 else ' BB et +');P[-1][2]|=k==ici
+        else:P.append([f'{lo} à {hi} BB' if hi<999 else f'{lo} BB et +',a,k==ici])
+        pr=a
+    d=L[ici][2];g=RK.index(main[1]);V=[main[0]+RK[j]+main[2:] if len(main)==3 else RK[j]*2 for j in range(g+2,g-3,-1) if 0<=j<13 and (len(main)==2 or RK[j]!=main[0] and j<RK.index(main[0]))]
+    return dict(prf=P,voi=[[m,f(d,m)] for m in V if f(d,m)])
 def q_pref(spot,eff,main,D,moi=None,rd=random):
     x=norm(D[main],spot);pr=[any(norm(v,spot)[k]>0 for v in D.values()) for k in range(5)];c=SIT[spot][2]
     ch=[[MOTS[k] or c,x[k]] for k in range(5) if pr[k]]
     m=max(ch,key=lambda z:z[1]);n=[z for z in ch if z[1]>=5]
     ex=f"Ta chart joue {main} ainsi : "+', '.join(f"{z[0].lower()} {z[1]:.0f} %" for z in sorted(n,key=lambda z:-z[1]))+'.'
-    return dict(t='pre',sit=SIT[spot][0],gr=SIT[spot][1],bb=eff,main=main,c=cartes(main,rd),ch=[[z[0],1 if z[1]>=25 or z is m else 0] for z in ch],ex=ex,moi=moi,pos='BTN' if spot.startswith('btn') else 'SB' if 'sb_' in spot[:6] else 'BB')
+    return dict(t='pre',sit=SIT[spot][0],gr=SIT[spot][1],bb=eff,main=main,c=cartes(main,rd),ch=[[z[0],1 if z[1]>=25 or z is m else 0] for z in ch],ex=ex,enp=moi,**autour(spot,eff,main),pos='BTN' if spot.startswith('btn') else 'SB' if 'sb_' in spot[:6] else 'BB')
 def voisins(h):
     i=RK.index(h[1]);return[h[0]+RK[j]+h[2:] for j in(i-1,i+1) if 0<=j<13 and RK[j]!=h[0]] if len(h)==3 else[]
 def q_charts(spots,n,rd):
@@ -99,25 +111,38 @@ def q_lecture(n,rd):
         r=sorted({RK.index(c[0]) for c in x});su=max(sum(c[1]==q for c in x) for q in'shdc');suite=max(sum(j in r for j in range(i,i+5)) for i in range(9))
         if not(su>=4 or suite>=4) and rd.random()<.9:continue
         C[m]+=1;au=rd.sample([z for z in T if z!=m],3);pre=[z for z in('Couleur','Quinte') if z!=m];au=(pre+[z for z in au if z not in pre])[:3];ch=[[z,int(z==m)] for z in T if z==m or z in au]
-        O.append(dict(t='lec',sit='Quelle est ta meilleure main ?',c=sorted(x[:2],key=lambda c:-RK.index(c[0])),b=x[2:],ch=ch,ex=f"{m} : les 5 meilleures cartes parmi les {k+2}."+(' Il manque une carte pour la quinte.' if suite==4 and m!='Quinte' else '')+(' Il manque une carte pour la couleur.' if su==4 else '')))
+        best=min(__import__('itertools').combinations(x,5),key=lambda y:ev(*y));O.append(dict(t='lec',five=list(best),sit='Quelle est ta meilleure main ?',c=sorted(x[:2],key=lambda c:-RK.index(c[0])),b=x[2:],ch=ch,ex=f"{m} : les 5 meilleures cartes parmi les {k+2}."+(' Il manque une carte pour la quinte.' if suite==4 and m!='Quinte' else '')+(' Il manque une carte pour la couleur.' if su==4 else '')))
     return O
-def q_cote(n,rd):
-    from equite import D,contre,mains_adverses,genre
-    O=[];V=[0,0]
-    for _ in range(3000):
-        if len(O)>=n:break
-        k=rd.choice([3,3,4]);x=rd.sample(D,2+k);c,b=x[:2],x[2:];g=genre(c,b)
-        if not g or 'V' in g and rd.random()<.8:continue
-        pot=rd.choice([4,6,8,10,12]);f=rd.choice([.33,.5,.75,1]);m=round(pot*f,1);need=100*m/(pot+2*m)
-        lo=contre(c,b,mains_adverses(c,b,'V'),900);hi=contre(c,b,mains_adverses(c,b,'VPD'),900)
-        if lo is None or hi is None:continue
-        lo*=100;hi*=100;p=lo>need+4;q=hi<need-4
-        if not(p or q) or V[p]>=(n+1)//2 or lo>75:continue
-        V[p]+=1;O.append(cq(c,b,pot+m,m,need,lo,hi))
-    return O
-def cq(c,b,pot,m,need,lo,hi,moi=None):
-    p=lo>need;fr=lambda v:f'{v:.1f}'.replace('.0','').replace('.',',')
-    return dict(t='cote',sit='Il mise. Tu paies ou tu te couches ?',c=c,b=b,pot=round(pot,1),payer=round(m,1),ch=[['Payer',int(p)],['Me coucher',int(not p)]],need=round(need),lo=round(lo),hi=round(hi),moi=moi,ex=f"Il faut {need:.0f} % : {fr(m)} ÷ ({fr(pot)} + {fr(m)}). Tu as {lo:.0f} % contre top paire ou mieux, {hi:.0f} % contre toute paire ou tirage.")
+def banque():
+    """situations complètes résolues au solveur (solveur/banque.py)"""
+    p=os.path.join(RAC,'donnees','lecons_cote.json');return json.load(open(p)) if os.path.exists(p) else []
+def fb(x):return f'{x:.1f}'.replace('.0','').replace('.',',')
+def sit_reelle(h,d):
+    """une vraie décision, avec son histoire ; range adverse estimée : toute paire ou tout tirage"""
+    from situations import detail
+    from equite import mains_adverses
+    P=h['pos'];bb=h['bb'];A=h['A'];NM={'BTN':'Le bouton','SB':'La SB','BB':'La BB'};n_=lambda n:'Tu' if n==MOI else NM.get(P[n],P[n]);E=[];st=None;lead=None;mise=collections.Counter(h['posts']);pot=h['ante'];viv=set(h['tapis']);R={'pre':'Préflop','flop':'Flop','turn':'Turn','river':'River'};der=None;chk=set()
+    for s,n,a,v,ai in A[:d['i']]:
+        if s!=st:
+            if st:pot+=sum(mise.values());mise.clear()
+            E.append(dict(r=R[s],l=[]));st=s;chk=set()
+        je=n==MOI;w=lambda x,y:x if je else y;mx=max(mise.values() or [0])
+        if a=='F':viv.discard(n);x=w('te couches','se couche')
+        elif a=='X':chk.add(n);x=w('checkes','checke')
+        elif a=='C':x=(w('complètes','complète') if s=='pre' and mx<=bb and P[n]=='SB' and h['n']>2 and any(z[2]=='C' for z in A[:d['i']] if z[0]=='pre' and P[z[1]]!='SB') else w('limpes','limpe') if s=='pre' and mx<=bb else w('paies ','paie ')+fb(v/bb)+' BB');mise[n]+=v
+        elif a=='B':
+            q=100*v/(pot+sum(mise.values()));x=w('mises ','mise ')+fb(v/bb)+f' BB, {q:.0f} % du pot'+(' : c\'est un c-bet' if s=='flop' and lead==n else ' sans avoir le lead' if s=='flop' and lead else '');mise[n]+=v
+            if s!='flop' or lead!=n:lead=n
+        else:x=(w('fais tapis','fait tapis') if ai else w('relances','relance'))+' à '*(not ai)+(' pour ' if ai else '')+fb(v/bb)+' BB'+(' : c\'est un check-raise' if s!='pre' and n in chk else ' : '+w('tu prends','il prend')+' le lead' if s=='pre' else '');mise[n]=v;lead=n
+        E[-1]['l'].append(n_(n)+' '+x+'.');der=(s,n,a)
+    if E[-1]['r']!=R[d['rue']]:E.append(dict(r=R[d['rue']],l=[]))
+    lui=next((n for n in viv if n!=MOI),None);O=['SB','BB','UTG','UTG+1','UTG+2','LJ','HJ','CO','BTN'];oop=(P[MOI]=='BB') if h['n']==2 else O.index(P[MOI])<O.index(P[lui]) if P[lui] in O and P[MOI] in O else False
+    c,b=h['cartes'].split(),d['board'].split();V={tuple(x):1 for x in mains_adverses(c,b,'VPD')};need=d['besoin'];z=detail(c,b,V,need);e=z['o']['e0'];pt,py=d['pot']/bb,d['payer']/bb;cr='check-raise' in ' '.join(E[-1]['l'][-1:])
+    j=['Tu es hors de position : tu parleras encore avant lui sur la suite, tes tirages rapportent un peu moins.' if oop else 'Tu as la position : tu verras son action avant de décider sur la suite.']
+    j.append('Il a check-raisé : attends-toi à une range plus forte que l\'estimation ci-dessous.' if cr else 'Il avait le lead et il continue de miser : sa range reste large.' if lead==lui else 'Regarde qui avait le lead et la taille de sa mise : plus elle est grosse, plus sa range est tranchée.')
+    if len(b)>3:j.append('À la turn et à la river, une nouvelle mise écarte une partie de ses mains faibles.')
+    net=abs(e-need)>4;return dict(t='sit',gr='Tête-à-tête' if h['n']==2 else f"{h['n']} joueurs",eff=round(d['eff_bb']),moi=P[MOI],lui=P.get(lui,'?'),oop=oop,c=c,b=b,hist=E,pot=round(pt,1),payer=round(py,1),need=round(need,1),ch=[['Me coucher',int(e<need+4)],[f'Payer {fb(py)} BB',int(e>need-4)]],sol=None,enj=j,va=[],
+        ex=f"Tu as environ {e:.0f} % contre toute paire ou tout tirage, il faut {need:.0f} %."+('' if net else ' C\'est serré : les deux se défendent.'),enp='tu t\'étais couché' if d['action']=='F' else 'tu avais payé' if d['action']=='C' else 'tu avais relancé',**z)
 def analyser(E):
     from analyse import decisions,note,bilan
     L=lire(E)
@@ -129,27 +154,27 @@ def q_erreurs(L,n,rd):
         for d in h['decisions']:
             if d['rue']!='pre' and d['adversaires']==1 and d['payer']>0 and d['action']in'FC' and 'eq_valeur' in d:
                 lo,hi,ne=d['eq_valeur'],d['eq_paire_ou_tirage'],d['besoin']
-                if d['action']=='F' and lo>ne+2 or d['action']=='C' and hi<ne-2:O.append(cq(h['cartes'].split(),d['board'].split(),d['pot']/h['bb'],d['payer']/h['bb'],ne,lo,hi,'tu t\'étais couché' if d['action']=='F' else 'tu avais payé'))
+                if d['action']=='F' and lo>ne+2 or d['action']=='C' and hi<ne-5:O.append(sit_reelle(h,d))
             c=d.get('chart')
             if c and c['ecart']=='oui':
                 x=next((z for z in C if z[0]==c['situation'] and z[1]=='Exploit' and z[2]-.01<=d['eff_bb']<=(z[3] or 999)+.01 and h['main'] in z[4]),None)
                 if x:O.append(q_pref(x[0],round(d['eff_bb'],1),h['main'],x[4],{'fold':"tu t'étais couché",'check':'tu avais checké','call':'tu avais payé ou limpé','relance':'tu avais relancé','tapis':'tu avais fait tapis'}[c['joue']],rd))
     vu=collections.Counter();R=[]
     for q in O:
-        k=q['sit'];vu[k]+=1
+        k=q.get('sit','sit');vu[k]+=1
         if vu[k]<=max(2,n//3):R.append(q)
     return R[:n]
 def d_lecon(theme,n=10,L=None,graine=None):
     rd=random.Random(graine);random.seed(graine);t,r,s=THEMES[theme]
-    if theme=='cote':Q=q_cote(n,rd)
+    if theme=='cote':Q=banque()
     elif theme=='lecture':Q=q_lecture(n,rd)
     elif theme=='mes-erreurs':
         if not L:sys.exit('mes-erreurs demande --export')
         Q=q_erreurs(L,n,rd)
     elif theme=='mix':
-        Q=q_charts(s,n-2*(n//3),rd)+q_cote(n//3,rd)+q_lecture(n//3,rd)
+        Q=q_charts(s,n-2*(n//3),rd)+rd.sample(banque(),min(n//3,len(banque())))+q_lecture(n//3,rd)
     else:Q=q_charts(s,n,rd)
-    rd.shuffle(Q);return dict(titre=t,regles=r,q=Q)
+    rd.shuffle(Q);return dict(titre=t,regles=r,q=Q,**({'tir':min(n,8,len(Q))} if theme=='cote' else {}))
 # ---------- bilan, progrès, adversaires ----------
 def pc(a,b):return round(100*a/b) if b else None
 def mesures(L):

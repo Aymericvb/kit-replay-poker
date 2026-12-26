@@ -45,7 +45,15 @@ Le coach choisit tes mains les plus instructives et les rejoue sur une table, av
 
 <img src="images/lecon.jpg" width="300" align="right" alt="Question de leçon sur un tapis bordeaux, avec la cote expliquée">
 
-Trois règles à lire, puis dix questions. La réponse est expliquée tout de suite et tu peux refaire tes erreurs à la fin.
+Trois règles à lire, puis des questions. Chaque réponse est expliquée, et tu peux refaire tes erreurs à la fin.
+
+Face à une mise, la leçon raconte tout le coup : positions, relance, lead, tailles, check-raise. Après ta réponse, elle le décortique en cinq étapes :
+
+1. **Le prix** : l'équité qu'il te faut
+2. **Tes cartes** : les cartes à venir, une par une. Celles qui te mettent devant, celles qui aident, les pièges et les ratés
+3. **Sa range** : avec quoi il fait cette action, et ce que tu bats
+4. **La décision** : ce que rapportent se coucher, payer et relancer, d'après le solveur
+5. **Et si ?** : autre taille, autre turn, joueur qui ne bluffe jamais ou qui attaque tout
 
 **Thèmes :** la cote, lire sa main, la SB quand le bouton limpe, la BB contre un limp, le tête-à-tête en SB, payer un tapis, **tes propres erreurs**, et un entraînement complet.
 

@@ -62,6 +62,7 @@ Chaque demande a **sa propre interface**. Fabrique-la avec la commande, vérifie
 
 Thèmes de leçon : `cote`, `lecture`, `limp-bouton`, `bb-limp`, `hu-sb`, `tapis`, `mes-erreurs`, `mix`.
 
+- Une décision après le flop ne se juge jamais avec la seule cote. Raconte d'abord le coup (position, relance, lead, taille, check-raise), liste les cartes utiles, les pièges et les ratés, décris la range que cette action représente, puis dis ce qui changerait la réponse. `outils/situations.py` fait ces calculs : `detail(cartes, board, range, besoin)`.
 - Question simple (« je fais quoi avec K7o en SB à 12 BB ? ») : réponds d'abord en une phrase avec les données du kit. L'interface vient en complément.
 - Range en tournoi 6-max ou 8-max : la page des ranges ne couvre que l'Expresso. Utilise les sections 5D et 6B du cerveau et dis que c'est une estimation.
 - **Aymeric** : compare avec ses fuites connues, section 0B du cerveau.
