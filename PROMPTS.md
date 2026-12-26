@@ -1,0 +1,61 @@
+# Prompts à copier-coller
+
+Joins toujours `Kit_Replay_Poker.zip`. Ajoute l'export de tes mains pour les prompts 1, 2 et 4.
+
+## 1. Analyser une session et créer le replay
+
+```
+Voici mon kit poker (Kit_Replay_Poker.zip) et l'export de mes dernières mains.
+
+Dézippe le kit et lis INSTRUCTIONS_IA.md en entier avant de commencer. Suis cette méthode à la lettre.
+
+Je veux :
+1. Le bilan de la session : résultats, points forts, fuites, comparaison avec la section 0B du cerveau.
+2. Un replay animé avec voix, au même niveau que exemple/replay.html, sur les 5 mains les plus instructives. Garde au moins une main bien jouée.
+3. Un avis sur chacune de mes décisions, du préflop à la river : bien, correct ou à corriger, avec les chiffres.
+4. Trois consignes pour ma prochaine session.
+
+Calcule tout avec les outils du kit. N'invente aucun chiffre. Juge mes décisions, pas le résultat du coup. Crée la page directement, sans me demander de validation.
+```
+
+## 2. Analyser une seule main
+
+```
+Voici mon kit poker et un export de mains. Lis INSTRUCTIONS_IA.md.
+Analyse seulement cette main : [date et heure, ou mes cartes et le board].
+Fais le replay avec un avis sur chaque décision. Explique aussi ce qui changerait la réponse.
+Ma question sur cette main : [facultatif]
+```
+
+## 3. Prendre une leçon
+
+```
+Voici mon kit poker. Lis INSTRUCTIONS_IA.md, puis la section 0B du cerveau.
+Donne-moi une leçon de 15 minutes sur : [cote et folds postflop / défense de grosse blinde / limp du bouton / river].
+Explique la règle simplement, puis pose-moi 10 questions, une par une. Attends ma réponse avant de corriger. À la fin, donne ma note et la règle à retenir.
+```
+
+## 4. Suivre mes progrès
+
+```
+Voici mon kit poker et mes exports depuis le [date].
+Lis INSTRUCTIONS_IA.md. Compare ces mains avec la section 0B du cerveau : quelles fuites reculent, lesquelles restent, lesquelles sont nouvelles ?
+Dis clairement quand l'échantillon est trop petit pour conclure.
+Ajoute ensuite un point daté dans la section 0B et renvoie-moi le cerveau mis à jour, en un seul fichier, sans rien supprimer.
+```
+
+## 5. Ajouter une vidéo ou un cours au cerveau
+
+```
+Voici mon kit poker et une nouvelle source : [lien ou transcription].
+Lis la section 0 du cerveau. Ajoute les règles qui n'y sont pas encore, avec le même format, un identifiant et un code source à la suite des autres. Signale les contradictions avec les règles existantes.
+Renvoie le cerveau en un seul fichier et liste ce que tu as ajouté.
+```
+
+## 6. Améliorer la page
+
+```
+Voici mon kit poker. La page est fabriquée par outils/page.py à partir de outils/modele.html.
+Je veux changer : [vitesse, couleurs, texte, nouvelle fonction].
+Modifie modele.html, refabrique la page avec exemple/mains.json, vérifie-la sur un écran de téléphone, puis renvoie-moi le kit complet en zip.
+```

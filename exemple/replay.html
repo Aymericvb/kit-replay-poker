@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replay de main commenté</title>
+<meta name="claude:search" content="Replay animé et commenté d'une main de poker en Expresso. Des mains se jouent sur une table bleu pétrole. Chaque décision, du préflop à la river, reçoit un avis chiffré, avec une voix, puis un bilan rue par rue. Coach poker, analyse de main, hand replayer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#071d24;--ink:#f4efe4;--soft:#a9c3c6;--felt:#12697a;--felt2:#0c4d5b;--rail:#5b3423;--rail2:#8a5638;--card:#fffdf6;--hot:#ff7a59;--panel:#0d2d36}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+button{font:600 16px/1.2 Outfit,system-ui,sans-serif;color:inherit;border:0;border-radius:14px;min-height:48px;padding:10px 16px;cursor:pointer;background:#1a4753}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+main{max-width:720px;min-height:100%;margin:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}
+h1{font-size:20px;line-height:1.1;margin:0;font-weight:600}
+header span{color:var(--soft);font-size:14px}
+#tabs{display:flex;gap:8px;overflow-x:auto}#tabs button{flex:1 0 auto;min-height:44px;padding:6px 14px;font-size:15px}#tabs [aria-pressed=true]{background:var(--ink);color:#082129}#bil{margin:0;color:var(--soft);font-size:15px}
+#t{position:relative;flex:none;height:clamp(324px,44vh,470px)}
+.rail{position:absolute;inset:26px 0 30px;border-radius:150px;background:linear-gradient(var(--rail2),var(--rail));box-shadow:0 14px 0 #04141a}
+.felt{position:absolute;inset:12px;border-radius:138px;background:linear-gradient(var(--felt),var(--felt2));box-shadow:inset 0 6px 0 #0a3f4b}
+.felt::after{content:"";position:absolute;inset:18px;border-radius:120px;border:2px solid #ffffff1c}
+.seat{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;z-index:3}
+#sh{bottom:0}
+#ops{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:3}
+.op{position:relative;display:grid;justify-items:center;gap:4px;flex:0 1 128px;transition:opacity .3s}.op.f{opacity:.35}
+.op .hand{gap:3px;height:42px}.op .c{width:31px;height:42px;font-size:17px;padding:2px 4px;border-radius:5px}.op u{font-size:17px}.op .back{border-width:2px}
+.op .plate{min-width:0;width:100%;padding:2px 4px}.op .plate b{font-size:13px}.op .plate i{font-size:16px}
+.op .m{display:flex;align-items:center;gap:5px;font-weight:700;font-size:15px;height:20px}.op .chip{width:15px;height:15px;border-width:3px}
+.op .tag{left:50%;top:30px;transform:translateX(-50%);font-size:13px;padding:2px 8px}
+.solo .op{grid-template-columns:auto auto;flex:none;column-gap:8px;align-items:center}.solo .op .m{grid-column:1/-1}.solo .op .hand{height:58px}.solo .op .c{width:42px;height:58px;font-size:22px}.solo .op u{font-size:24px}.solo .op .plate{padding:5px 14px;min-width:112px}.solo .op .tag{left:auto;right:-20px;top:46px;transform:none}
+.plate{background:#061920;border:2px solid #2a5a66;border-radius:14px;padding:5px 14px;text-align:center;min-width:112px;transition:border-color .2s}
+.plate b{display:block;font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap}
+.plate i{font-style:normal;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.on .plate{border-color:var(--hot)}
+.hand{display:flex;gap:5px}
+.c{width:46px;height:64px;border-radius:7px;background:var(--card);color:#17181c;display:grid;grid-template-rows:auto 1fr;padding:3px 6px;font-weight:700;font-size:24px;line-height:1;box-shadow:0 3px 0 #0006}
+.c u{text-decoration:none;font-size:27px;align-self:end;justify-self:end}
+.h{color:#d3202f}.d{color:#1b62d6}.k{color:#14823f}.s{color:#17181c}
+.back{background:repeating-linear-gradient(45deg,#c65238 0 5px,#e06a4c 5px 10px);border:3px solid var(--card)}
+#board{position:absolute;left:0;right:0;top:calc(50% + 4px);transform:translateY(-50%);display:flex;justify-content:center;gap:6px;z-index:2}
+#board .c,#board .slot{width:50px;height:70px}
+.slot{border:2px dashed #ffffff26;border-radius:7px}
+#pot{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);z-index:2;font-weight:600;white-space:nowrap;background:#06192099;border-radius:20px;padding:2px 12px;font-size:15px}
+.bet{position:absolute;left:20%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;font-weight:700;z-index:2;white-space:nowrap}
+#bh{bottom:72px}
+.chip,.fly{width:20px;height:20px;border-radius:50%;background:var(--hot);border:4px dashed #fff3e6;box-shadow:0 3px 0 #8e3219}
+.fly{position:absolute;z-index:9;pointer-events:none}
+.tag{position:absolute;z-index:4;background:var(--hot);color:#2a0c02;font-weight:700;padding:3px 12px;border-radius:9px;left:calc(50% + 72px);white-space:nowrap}
+#th{bottom:62px}
+#go{position:absolute;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:12px;background:#071d24d9;border-radius:24px;text-align:center;padding:20px}
+#go p{margin:0;max-width:30ch;font-size:18px}
+.main{background:var(--hot);color:#2a0c02}
+</style>
+<header><h1 id="ti"></h1><span id="info"></span></header><div id="tabs"></div>
+<section id="t" aria-label="Table de poker">
+<div class="rail"><div class="felt"></div></div>
+<div id="ops"></div>
+<div id="pot"></div><div id="board"></div>
+<div class="bet" id="bh"><span class="chip"></span><span id="ah"></span></div><div class="tag" id="th" hidden></div>
+<div class="seat" id="sh"><div class="hand" id="ch"></div><div class="plate"><b id="nh"></b><i id="kh"></i></div></div>
+<div id="go"><p>Tu décides aux moments clés. Chaque action reçoit ensuite un avis.</p><button class="main" id="start">Lancer le replay</button></div>
+</section>
+<style>
+#say{margin:0;font-size:18px;line-height:1.4;min-height:2.8em}
+#x{min-height:158px;flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:6px;font-size:14px;line-height:1.25}
+.row b{font-size:17px}
+.bar{grid-column:1/-1;height:12px;border-radius:7px;background:#17404b;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;background:#5fc3cf;transform-origin:left;animation:g .8s ease-out}
+.need .bar i{background:var(--hot)}
+@keyframes g{from{transform:scaleX(0)}}
+.outs{display:flex;flex-wrap:wrap;gap:6px}.outs .c{width:38px;height:54px;font-size:20px;padding:3px 5px;animation:p .35s backwards}.outs u{font-size:21px}
+@keyframes p{from{opacity:0;transform:translateY(12px)}}
+.v{display:inline-block;border-radius:8px;padding:3px 11px;font-weight:700;font-size:15px;color:#082129;background:#5fc3cf}.v.o{background:#ecd9a0}.v.k{background:var(--hot)}
+.vr p{margin:8px 0 0;font-size:16px}
+.rec{display:grid;gap:7px}.rec button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;font-weight:400;font-size:15px;padding:9px 12px;background:var(--panel)}.rec b{font-weight:600}
+.sum{font-size:24px;font-weight:600;margin:0;line-height:1.3}.sum em{font-style:normal;color:var(--hot)}
+.note{color:var(--soft);font-size:14px;margin:6px 0 0}
+#prog{display:flex;gap:4px}#prog i{flex:1;height:5px;border-radius:3px;background:#1a4753}#prog i.f{background:var(--hot)}
+#bas{position:sticky;bottom:0;z-index:15;background:var(--bg);padding:8px 0 10px;margin-bottom:-10px;display:grid;gap:10px}
+nav{display:grid;grid-template-columns:1fr 1.5fr 1fr 1.3fr;gap:8px}nav button{padding:10px 6px;font-size:15px}
+</style>
+<p id="bil"></p>
+<p id="say" aria-live="polite">Active le son si tu veux la voix. Le texte reste affiché.</p>
+<div id="x"></div>
+<div id="bas"><div id="prog" aria-hidden="true"></div>
+<nav><button id="prev">Retour</button><button id="play" class="main">Lecture</button><button id="next">Suite</button><button id="vox" aria-pressed="true">Voix : oui</button></nav></div>
+</main>
+<script>
+{
+const DATA={"t":"Replay commenté","bilan":null,"c":["Avant de coucher un tirage, calcule la cote.","En petite blinde contre un limp, tapis avec tes As assortis sous 20 blindes.","Avec une main moyenne à la river, checke."],"h":[{"o":"QTo, tapis au flop","i":"Expresso 1 €, blindes 20/40, 23/12","m":{"nom":"Toi, BB","cartes":["Qc","Th"]},"adv":["SB"],"b":["7h","9h","Js"],"e":[{"s":{"moi":[1057.0,40.0],"adv":[{"t":383.0,"m":20.0}],"pot":0,"b":0,"sur":"moi"},"d":"Tête-à-tête. Tu es en grosse blinde avec dame-dix dépareillés. Ton adversaire n'a que dix blindes."},{"s":{"moi":[1057.0,40.0],"adv":[{"t":363.0,"m":40.0}],"pot":0,"b":0,"sur":0,"tag":{"q":0,"m":"Limp"}},"d":"Il limpe."},{"s":{"moi":[977.0,120.0],"adv":[{"t":363.0,"m":40.0}],"pot":0,"b":0,"sur":"moi","tag":{"q":"moi","m":"Relance 120"}},"d":"Ta relance est correcte. Checker l'était aussi. Relancer te fait jouer un plus gros pot avec une main souvent devant la sienne.","a":["O","Préflop","relance 120","Ta chart partage à parts égales entre check, relance et tapis avec QTo à 10 blindes."]},{"s":{"moi":[977.0,120.0],"adv":[{"t":283.0,"m":120.0}],"pot":0,"b":0,"sur":0,"tag":{"q":0,"m":"Paie"}},"d":"Il paie."},{"s":{"moi":[977.0,0],"adv":[{"t":283.0,"m":0}],"pot":240.0,"b":3},"d":"Le flop : sept, neuf, valet. Tu as un tirage quinte par les deux bouts."},{"s":{"moi":[893.0,84.0],"adv":[{"t":283.0,"m":0}],"pot":240.0,"b":3,"sur":"moi","tag":{"q":"moi","m":"Mise 84"}},"d":"Bonne mise. Tu peux gagner le coup tout de suite, et il te reste beaucoup de bonnes cartes s'il paie.","a":["B","Flop","mise 84","Le solveur ne checke presque jamais ici. Il mise un tiers du pot ou fait tapis. Contre un joueur qui paie large, le tapis direct est même le premier choix."]},{"s":{"moi":[893.0,84.0],"adv":[{"t":0.0,"m":283.0}],"pot":240.0,"b":3,"sur":0,"tag":{"q":0,"m":"Tapis"}},"d":"Il fait tapis."},{"s":{"moi":[893.0,84.0],"adv":[{"t":0.0,"m":283.0}],"pot":240.0,"b":3,"sur":"moi"},"d":"Il fait tapis, tu dois ajouter 199. Tu paies ou tu te couches ?","q":[["Payer 199",1],["Me coucher",0]]},{"s":{"moi":[893.0,84.0],"adv":[{"t":0.0,"m":283.0}],"pot":240.0,"b":3,"sur":"moi"},"d":"Tu paies 199 pour un pot final de 806. Il te suffit de gagner une fois sur quatre.","v":{"type":"calcul","formule":"199 ÷ (607 + 199)","resultat":"25 %","note":"À payer, divisé par le pot une fois ton call ajouté."},"rep":"Il fallait payer."},{"s":{"moi":[893.0,84.0],"adv":[{"t":0.0,"m":283.0}],"pot":240.0,"b":3,"sur":"moi"},"d":"Quatre huit et quatre rois te donnent la quinte. Huit cartes fois quatre : environ 32 pour cent.","v":{"type":"cartes","cartes":["8s","8h","8d","8c","Ks","Kh","Kd","Kc"],"note":"8 cartes × 4 = environ 32 %, avec deux cartes à venir."}},{"s":{"moi":[893.0,84.0],"adv":[{"t":0.0,"m":283.0}],"pot":240.0,"b":3,"sur":"moi"},"d":"Et s'il a un tirage couleur ? Le huit et le roi de cœur ne sont plus bons pour toi. Mais lui non plus n'a pas encore sa couleur, et ta dame bat souvent sa main.","v":{"type":"barres","barres":[["Il te faut",25,true],["Petit tirage couleur",54],["Tirage couleur avec As ou Roi",31],["Valet et tirage couleur",25]]}},{"s":{"moi":[893.0,84.0],"adv":[{"t":0.0,"m":283.0}],"pot":240.0,"b":3,"sur":"moi","tag":{"q":"moi","m":"Fold"}},"d":"Dans la partie, tu t'es couché. C'est la seule vraie erreur de la main. Et si tu perdais, il te restait 694 jetons.","a":["K","Flop","fold","Contre une range de tapis réaliste, tu gagnes environ 40 %. Payer rapporte environ 120 jetons, soit 3 blindes. Se coucher rapporte 0."]},{"s":{"moi":[893.0,84.0],"adv":[{"t":0.0,"m":283.0}],"pot":240.0,"b":3,"sur":"moi","tag":{"q":"moi","m":"Fold"}},"d":"À retenir : calcule la cote, compte tes cartes, puis compare les deux chiffres.","fin":1}]},{"o":"A4s, jusqu'à la river","i":"Expresso 0,20 €, blindes 20/40, 23/12","m":{"nom":"Toi, SB","cartes":["As","4s"]},"adv":["BTN","BB"],"b":["Jc","5d","6h","4h","2c"],"e":[{"s":{"moi":[656.0,20.0],"adv":[{"t":734.0,"m":0},{"t":50.0,"m":40.0}],"pot":0,"b":0,"sur":"moi"},"d":"À trois joueurs. Tu es en petite blinde avec as-quatre de pique et dix-sept blindes."},{"s":{"moi":[656.0,20.0],"adv":[{"t":694.0,"m":40.0},{"t":50.0,"m":40.0}],"pot":0,"b":0,"sur":0,"tag":{"q":0,"m":"Limp"}},"d":"Le bouton limpe."},{"s":{"moi":[556.0,120.0],"adv":[{"t":694.0,"m":40.0},{"t":50.0,"m":40.0}],"pot":0,"b":0,"sur":"moi","tag":{"q":"moi","m":"Relance 120"}},"d":"Relancer est la bonne idée, mais pas la bonne taille. À tapis, tu gagnes souvent le coup tout de suite. À 120, il paie et tu joues sans la position.","a":["K","Préflop","relance 120","À 17 blindes contre un limp, ta chart fait tapis avec A4s à chaque fois."]},{"s":{"moi":[556.0,120.0],"adv":[{"t":694.0,"m":40.0},{"t":50.0,"m":40.0,"f":1}],"pot":0,"b":0,"sur":1,"tag":{"q":1,"m":"Fold"}},"d":"La grosse blinde se couche."},{"s":{"moi":[556.0,120.0],"adv":[{"t":614.0,"m":120.0},{"t":50.0,"m":40.0,"f":1}],"pot":0,"b":0,"sur":0,"tag":{"q":0,"m":"Paie"}},"d":"Le bouton paie."},{"s":{"moi":[556.0,0],"adv":[{"t":614.0,"m":0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":3},"d":"Le flop : un valet de trèfle, un cinq de carreau, un six de cœur. Il y a 280 au milieu."},{"s":{"moi":[556.0,0],"adv":[{"t":614.0,"m":0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":3,"sur":"moi","tag":{"q":"moi","m":"Check"}},"d":"Tu checkes. C'est acceptable. Une petite mise était possible aussi : elle fait coucher beaucoup de mains qui ont raté.","a":["O","Flop","check","Le solveur mélange check et mise d'un tiers du pot avec cette main. La fréquence exacte dépend des ranges supposées."]},{"s":{"moi":[556.0,0],"adv":[{"t":614.0,"m":0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":3,"sur":0,"tag":{"q":0,"m":"Check"}},"d":"Le bouton checke."},{"s":{"moi":[556.0,0],"adv":[{"t":614.0,"m":0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":4},"d":"La turn est un quatre. Tu as maintenant une petite paire."},{"s":{"moi":[556.0,0],"adv":[{"t":614.0,"m":0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":4,"sur":"moi","tag":{"q":"moi","m":"Check"}},"d":"Tu checkes encore. C'est bien joué avec une main moyenne.","a":["B","Turn","check","Le solveur checke environ deux fois sur trois. Ta paire de 4 veut arriver à l'abattage sans grossir le pot."]},{"s":{"moi":[556.0,0],"adv":[{"t":614.0,"m":0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":4,"sur":0,"tag":{"q":0,"m":"Check"}},"d":"Le bouton checke."},{"s":{"moi":[556.0,0],"adv":[{"t":614.0,"m":0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":5},"d":"La river : un deux de trèfle. Il y a 280 au milieu."},{"s":{"moi":[556.0,0],"adv":[{"t":614.0,"m":0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":5,"sur":"moi"},"d":"À toi de parler. Tu checkes ou tu mises 182 ?","q":[["Checker",1],["Miser 182",0]]},{"s":{"moi":[374.0,182.0],"adv":[{"t":614.0,"m":0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":5,"sur":"moi","tag":{"q":"moi","m":"Mise 182"}},"d":"Tu as misé. Les mains que tu bats se couchent souvent, et celles qui te battent paient ou relancent.","a":["K","River","mise 182","Le solveur checke plus de 9 fois sur 10. Tu es devant environ 7 fois sur 10 si le coup va à l'abattage."],"rep":"Il fallait checker."},{"s":{"moi":[374.0,182.0],"adv":[{"t":58.0,"m":556.0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":5,"sur":0,"tag":{"q":0,"m":"Tapis"}},"d":"Le bouton fait tapis."},{"s":{"moi":[374.0,182.0],"adv":[{"t":58.0,"m":556.0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":5,"sur":"moi"},"d":"Il fait tapis. Tu dois mettre tes 374 derniers jetons. Tu paies ou tu te couches ?","q":[["Payer 374",0],["Me coucher",1]]},{"s":{"moi":[374.0,182.0],"adv":[{"t":58.0,"m":556.0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":5,"sur":"moi"},"d":"Il te faut 27 pour cent. Contre les mains qui font tapis ici, tu gagnes environ une fois sur cinq.","v":{"type":"barres","barres":[["Il te faut",27,true],["Tu gagnes contre sa range",20]],"note":"374 ÷ (1 018 + 374) = 27 %"},"rep":"Il fallait se coucher."},{"s":{"moi":[0.0,556.0],"adv":[{"t":58.0,"m":556.0},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":5,"sur":"moi","tag":{"q":"moi","m":"Paie à tapis"}},"d":"Tu as payé avec une paire de quatre. Presque toutes les mains de valeur te battent, et ce type de joueur bluffe rarement ici.","a":["K","River","paie à tapis","Payer coûte environ 95 jetons en moyenne, soit un peu plus de 2 blindes. Le solveur couche cette main presque toujours."]},{"s":{"moi":[0.0,556.0],"adv":[{"t":58.0,"m":556.0,"c":["Js","3d"]},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":5},"d":"Il montre valet-trois : une quinte jusqu'au six. Même s'il avait bluffé cette fois, le call restait mauvais sur la durée."},{"s":{"moi":[0.0,556.0],"adv":[{"t":58.0,"m":556.0,"c":["Js","3d"]},{"t":50.0,"m":0,"f":1}],"pot":280.0,"b":5},"d":"À retenir : avec une main moyenne à la river, checke. Et si tu mises et qu'on te relance, couche-toi.","fin":1}]}]};
+const $=i=>document.getElementById(i),S={h:'♥',d:'♦',c:'♣',s:'♠'},K={h:'h',d:'d',c:'k',s:'s'};
+const X=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2});
+const card=(c,i=0)=>`<div class="c ${K[c[1]]}" style="animation-delay:${i*60}ms">${c[0]=='T'?'10':X(c[0])}<u>${S[c[1]]||''}</u></div>`,dos='<div class="c back"></div>';
+// Avis : B = bien, O = correct, K = à corriger
+const VN={B:['Bien',''],O:['Correct','o'],K:['À corriger','k']};
+const badge=q=>`<span class="v ${VN[q][1]}">${VN[q][0]}</span>`;
+// Visuels : calcul {formule,resultat,note}, cartes {cartes,note}, barres {barres:[[libellé, %, seuil?]],note}
+const vis=v=>{const n=v.note?`<p class="note">${X(v.note)}</p>`:'';
+ if(v.type=='calcul')return`<p class="sum">${X(v.formule)} = <em>${X(v.resultat)}</em></p>${n}`;
+ if(v.type=='cartes')return`<div class="outs">${v.cartes.map(card).join('')}</div>${n}`;
+ return v.barres.map(([l,p,need])=>`<div class="row ${need?'need':''}"><span>${X(l)}</span><b>${F(p)} %</b><div class="bar"><i style="width:${Math.max(0,Math.min(100,+p))}%"></i></div></div>`).join('')+n};
+let H,steps,i=-1,run=0,playing=false,voice=true,ans={},T=null,P=null;
+const recap=()=>`<div class="rec">${steps.map((s,n)=>s.a?`<button data-n="${n}"><span><b>${X(s.a[1])}</b> : ${X(s.a[2])}</span>${badge(s.a[0])}</button>`:'').join('')}</div>`+(H===DATA.h.at(-1)&&DATA.c.length?`<p class="sum" style="margin-top:14px;font-size:20px">Pour ta prochaine session</p>${DATA.c.map(c=>`<p style="margin:6px 0 0">${X(c)}</p>`).join('')}`:'');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fly=(from,to)=>{if(calm||!from||!to)return;const t=$('t').getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+ for(let n=0;n<4;n++){const e=document.createElement('span');e.className='fly';$('t').append(e);
+ const p=r=>`translate(${r.left+r.width/2-t.left-10}px,${r.top+r.height/2-t.top-10}px)`;
+ e.animate([{transform:p(a)},{transform:p(b)}],{duration:430,delay:n*60,easing:'cubic-bezier(.3,.7,.3,1)',fill:'both'}).onfinish=()=>e.remove()}};
+const draw=s=>{const o=P;P=s;const tg=s.tag||{};
+ $('ops').className=s.adv.length==1?'solo':'';
+ $('ops').innerHTML=s.adv.map((a,k)=>`<div class="op ${a.f?'f':''} ${s.sur===k?'on':''}"><div class="hand">${a.c?a.c.map(card).join(''):dos+dos}</div><div class="plate"><b>${X(H.adv[k])}</b><i>${a.t>0||a.f?F(a.t):'Tapis'}</i></div><div class="m" style="visibility:${a.m?'visible':'hidden'}"><span class="chip"></span>${F(a.m)}</div>${tg.q===k?`<div class="tag">${X(tg.m)}</div>`:''}</div>`).join('');
+ $('kh').textContent=s.moi[0]>0?F(s.moi[0]):'Tapis';$('ah').textContent=F(s.moi[1]);$('bh').style.visibility=s.moi[1]?'visible':'hidden';
+ $('sh').classList.toggle('on',s.sur==='moi');$('th').hidden=tg.q!=='moi';$('th').textContent=tg.q==='moi'?tg.m:'';
+ const ops=$('ops').children;
+ if(o){s.adv.forEach((a,k)=>{const b=o.adv[k].m;if(a.m>b)fly(ops[k].children[1],ops[k].children[2]);if(s.pot>o.pot&&b)fly(ops[k].children[2],$('pot'))});
+  if(s.moi[1]>o.moi[1])fly($('sh'),$('bh'));if(s.pot>o.pot&&o.moi[1])fly($('bh'),$('pot'))}
+ $('pot').textContent='Pot '+F(s.pot+s.moi[1]+s.adv.reduce((x,a)=>x+a.m,0));
+ if(!o||o.b!=s.b){$('board').innerHTML=Array.from({length:5},(_,n)=>n<s.b?card(H.b[n]):'<div class="slot"></div>').join('');
+  if(o&&!calm)[...$('board').querySelectorAll('.c')].slice(o.b).forEach((c,n)=>c.animate([{transform:'translateY(-130px) rotateY(90deg)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:n*170,easing:'ease-out',fill:'backwards'}))}
+};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const local=s=>new Promise((ok,no)=>{const y=window.speechSynthesis,f=y&&y.getVoices().find(v=>/^fr/i.test(v.lang));if(!f)return no();
+ const u=new SpeechSynthesisUtterance(s);u.voice=f;u.lang=f.lang;u.onend=ok;u.onerror=no;y.cancel();y.speak(u)});
+const speak=async s=>{const read=1300+s.length*58,cap=wait(4000+s.length*130);
+ if(voice){try{if(T){await Promise.race([T.speak(s,{language:'fr'}),cap]);return}}catch(e){if(e&&e.code=='not_granted')T=null}
+  try{await Promise.race([local(s),cap]);return}catch(e){}}
+ await wait(read)};
+const hush=()=>{try{T&&T.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
+const bloque=()=>i>=0&&!!steps[i].q&&!(i in ans);
+const label=()=>{$('play').textContent=playing?'Pause':i==steps.length-1?'Revoir':'Lecture';$('prev').disabled=i<1;$('next').disabled=i<0||i==steps.length-1||bloque();$('play').disabled=bloque()};
+const show=async n=>{const me=++run;hush();i=n;const s=steps[n];$('go').hidden=true;$('bil').hidden=true;draw(s.s);
+ const txt=(s.rep?(ans[n-1]?'Bonne réponse. ':'')+s.rep+' ':'')+s.d;
+ $('say').textContent=txt;[...$('prog').children].forEach((e,k)=>e.classList.toggle('f',k<=n));
+ $('x').innerHTML=s.q?`<div class="two">${s.q.map(([l,ok])=>`<button data-ok="${ok}">${X(l)}</button>`).join('')}</div>`:s.fin?recap():s.a?`<div class="vr">${badge(s.a[0])}<p>${X(s.a[3])}</p></div>`:s.v?vis(s.v):'';
+ if(s.q)$('x').querySelectorAll('button').forEach(b=>b.onclick=()=>{ans[n]=+b.dataset.ok;playing=true;show(n+1)});
+ if(s.fin)$('x').querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.n));
+ label();if(!playing)return;
+ await Promise.all([speak(txt),wait(1100)]);if(me!=run||s.q)return;await wait(s.v||s.a?1200:350);if(me!=run||!playing)return;
+ if(n<steps.length-1)show(n+1);else{playing=false;label()}};
+const load=n=>{run++;hush();playing=false;H=DATA.h[n];steps=H.e;i=-1;ans={};P=null;
+ $('info').textContent=H.i;$('nh').textContent=H.m.nom;$('ch').innerHTML=H.m.cartes.map(card).join('');
+ $('prog').innerHTML=steps.map(()=>'<i></i>').join('');$('x').innerHTML='';$('go').hidden=false;
+ $('bil').hidden=!DATA.bilan||n>0;$('bil').textContent=DATA.bilan||'';
+ $('say').textContent='Active le son si tu veux la voix. Le texte reste affiché.';
+ $('tabs').innerHTML=DATA.h.map((h,k)=>`<button aria-pressed="${k==n}">${X(h.o)}</button>`).join('');
+ [...$('tabs').children].forEach((b,k)=>b.onclick=()=>load(k));draw(steps[0].s);label()};
+$('ti').textContent=DATA.t;load(0);
+$('start').onclick=()=>{playing=true;show(0)};
+$('play').onclick=()=>{if(playing){playing=false;run++;hush();label()}else{playing=true;(i==steps.length-1&&(ans={}),show(i<0||i==steps.length-1?0:i))}};
+$('next').onclick=()=>show(i+1);$('prev').onclick=()=>show(i-1);
+$('vox').onclick=()=>{voice=!voice;$('vox').textContent='Voix : '+(voice?'oui':'non');$('vox').setAttribute('aria-pressed',voice);if(playing&&i>=0&&!steps[i].q)show(i);else if(!voice)hush()};
+if(window.claude&&claude.use)claude.use('tts').then(t=>{T=t}).catch(()=>{});
+}
+</script></body></html>

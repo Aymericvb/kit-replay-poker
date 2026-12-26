@@ -1,0 +1,1116 @@
+{
+ "titre": "Replay commenté",
+ "bilan": null,
+ "consignes": [
+  "Avant de coucher un tirage, calcule la cote.",
+  "En petite blinde contre un limp, tapis avec tes As assortis sous 20 blindes.",
+  "Avec une main moyenne à la river, checke."
+ ],
+ "mains": [
+  {
+   "no": 345,
+   "onglet": "QTo, tapis au flop",
+   "info": "Expresso 1 €, blindes 20/40, 23/12",
+   "moi": {
+    "nom": "Toi, BB",
+    "cartes": [
+     "Qc",
+     "Th"
+    ]
+   },
+   "adv": [
+    "SB"
+   ],
+   "board": [
+    "7h",
+    "9h",
+    "Js"
+   ],
+   "net_bb": -5.1,
+   "etapes": [
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       1057.0,
+       40.0
+      ],
+      "adv": [
+       {
+        "t": 383.0,
+        "m": 20.0
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": "moi"
+     },
+     "dire": "Tête-à-tête. Tu es en grosse blinde avec dame-dix dépareillés. Ton adversaire n'a que dix blindes."
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       1057.0,
+       40.0
+      ],
+      "adv": [
+       {
+        "t": 363.0,
+        "m": 40.0
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": 0,
+      "tag": {
+       "q": 0,
+       "m": "Limp"
+      }
+     },
+     "dire": "Il limpe."
+    },
+    {
+     "type": "decision",
+     "rue": "Préflop",
+     "action": "relance 120",
+     "avant": {
+      "moi": [
+       1057.0,
+       40.0
+      ],
+      "adv": [
+       {
+        "t": 363.0,
+        "m": 40.0
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": "moi"
+     },
+     "apres": {
+      "moi": [
+       977.0,
+       120.0
+      ],
+      "adv": [
+       {
+        "t": 363.0,
+        "m": 40.0
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": "moi",
+      "tag": {
+       "q": "moi",
+       "m": "Relance 120"
+      }
+     },
+     "faits": {
+      "rue": "pre",
+      "action": "R",
+      "montant": 120.0,
+      "tapis": false,
+      "pot": 80.0,
+      "payer": 0,
+      "adversaires": 1,
+      "reste": 1057.0,
+      "eff_bb": 10.1,
+      "chart": {
+       "situation": "hu_bb_vs_sb_limp",
+       "frequences": {
+        "check": 34,
+        "tapis": 33,
+        "relance": 33
+       },
+       "joue": "relance",
+       "ecart": "non",
+       "gto": {
+        "check": 100
+       }
+      }
+     },
+     "question": null,
+     "reponse": null,
+     "explications": [],
+     "avis": {
+      "note": "O",
+      "dire": "Ta relance est correcte. Checker l'était aussi. Relancer te fait jouer un plus gros pot avec une main souvent devant la sienne.",
+      "texte": "Ta chart partage à parts égales entre check, relance et tapis avec QTo à 10 blindes."
+     }
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       977.0,
+       120.0
+      ],
+      "adv": [
+       {
+        "t": 283.0,
+        "m": 120.0
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": 0,
+      "tag": {
+       "q": 0,
+       "m": "Paie"
+      }
+     },
+     "dire": "Il paie."
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       977.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 283.0,
+        "m": 0
+       }
+      ],
+      "pot": 240.0,
+      "b": 3
+     },
+     "dire": "Le flop : sept, neuf, valet. Tu as un tirage quinte par les deux bouts."
+    },
+    {
+     "type": "decision",
+     "rue": "Flop",
+     "action": "mise 84",
+     "avant": {
+      "moi": [
+       977.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 283.0,
+        "m": 0
+       }
+      ],
+      "pot": 240.0,
+      "b": 3,
+      "sur": "moi"
+     },
+     "apres": {
+      "moi": [
+       893.0,
+       84.0
+      ],
+      "adv": [
+       {
+        "t": 283.0,
+        "m": 0
+       }
+      ],
+      "pot": 240.0,
+      "b": 3,
+      "sur": "moi",
+      "tag": {
+       "q": "moi",
+       "m": "Mise 84"
+      }
+     },
+     "faits": {
+      "rue": "flop",
+      "action": "B",
+      "montant": 84.0,
+      "tapis": false,
+      "pot": 240.0,
+      "payer": 0,
+      "adversaires": 1,
+      "reste": 977.0,
+      "eff_bb": 10.1,
+      "board": "7h 9h Js",
+      "ma_main": "tirage quinte"
+     },
+     "question": null,
+     "reponse": null,
+     "explications": [],
+     "avis": {
+      "note": "B",
+      "dire": "Bonne mise. Tu peux gagner le coup tout de suite, et il te reste beaucoup de bonnes cartes s'il paie.",
+      "texte": "Le solveur ne checke presque jamais ici. Il mise un tiers du pot ou fait tapis. Contre un joueur qui paie large, le tapis direct est même le premier choix."
+     }
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       893.0,
+       84.0
+      ],
+      "adv": [
+       {
+        "t": 0.0,
+        "m": 283.0
+       }
+      ],
+      "pot": 240.0,
+      "b": 3,
+      "sur": 0,
+      "tag": {
+       "q": 0,
+       "m": "Tapis"
+      }
+     },
+     "dire": "Il fait tapis."
+    },
+    {
+     "type": "decision",
+     "rue": "Flop",
+     "action": "fold",
+     "avant": {
+      "moi": [
+       893.0,
+       84.0
+      ],
+      "adv": [
+       {
+        "t": 0.0,
+        "m": 283.0
+       }
+      ],
+      "pot": 240.0,
+      "b": 3,
+      "sur": "moi"
+     },
+     "apres": {
+      "moi": [
+       893.0,
+       84.0
+      ],
+      "adv": [
+       {
+        "t": 0.0,
+        "m": 283.0
+       }
+      ],
+      "pot": 240.0,
+      "b": 3,
+      "sur": "moi",
+      "tag": {
+       "q": "moi",
+       "m": "Fold"
+      }
+     },
+     "faits": {
+      "rue": "flop",
+      "action": "F",
+      "montant": 0,
+      "tapis": false,
+      "pot": 607.0,
+      "payer": 199.0,
+      "adversaires": 1,
+      "reste": 893.0,
+      "eff_bb": 10.1,
+      "besoin": 24.7,
+      "board": "7h 9h Js",
+      "ma_main": "tirage quinte",
+      "eq_valeur": 35.1,
+      "eq_paire_ou_tirage": 44.4,
+      "cout_bb": 3.97,
+      "net_meme_contre_valeur": true
+     },
+     "question": {
+      "dire": "Il fait tapis, tu dois ajouter 199. Tu paies ou tu te couches ?",
+      "choix": [
+       [
+        "Payer 199",
+        true
+       ],
+       [
+        "Me coucher",
+        false
+       ]
+      ]
+     },
+     "reponse": "Il fallait payer.",
+     "explications": [
+      {
+       "dire": "Tu paies 199 pour un pot final de 806. Il te suffit de gagner une fois sur quatre.",
+       "visuel": {
+        "type": "calcul",
+        "formule": "199 ÷ (607 + 199)",
+        "resultat": "25 %",
+        "note": "À payer, divisé par le pot une fois ton call ajouté."
+       }
+      },
+      {
+       "dire": "Quatre huit et quatre rois te donnent la quinte. Huit cartes fois quatre : environ 32 pour cent.",
+       "visuel": {
+        "type": "cartes",
+        "cartes": [
+         "8s",
+         "8h",
+         "8d",
+         "8c",
+         "Ks",
+         "Kh",
+         "Kd",
+         "Kc"
+        ],
+        "note": "8 cartes × 4 = environ 32 %, avec deux cartes à venir."
+       }
+      },
+      {
+       "dire": "Et s'il a un tirage couleur ? Le huit et le roi de cœur ne sont plus bons pour toi. Mais lui non plus n'a pas encore sa couleur, et ta dame bat souvent sa main.",
+       "visuel": {
+        "type": "barres",
+        "barres": [
+         [
+          "Il te faut",
+          25,
+          true
+         ],
+         [
+          "Petit tirage couleur",
+          54
+         ],
+         [
+          "Tirage couleur avec As ou Roi",
+          31
+         ],
+         [
+          "Valet et tirage couleur",
+          25
+         ]
+        ]
+       }
+      }
+     ],
+     "avis": {
+      "note": "K",
+      "dire": "Dans la partie, tu t'es couché. C'est la seule vraie erreur de la main. Et si tu perdais, il te restait 694 jetons.",
+      "texte": "Contre une range de tapis réaliste, tu gagnes environ 40 %. Payer rapporte environ 120 jetons, soit 3 blindes. Se coucher rapporte 0."
+     }
+    }
+   ],
+   "a_retenir": "calcule la cote, compte tes cartes, puis compare les deux chiffres."
+  },
+  {
+   "no": 276,
+   "onglet": "A4s, jusqu'à la river",
+   "info": "Expresso 0,20 €, blindes 20/40, 23/12",
+   "moi": {
+    "nom": "Toi, SB",
+    "cartes": [
+     "As",
+     "4s"
+    ]
+   },
+   "adv": [
+    "BTN",
+    "BB"
+   ],
+   "board": [
+    "Jc",
+    "5d",
+    "6h",
+    "4h",
+    "2c"
+   ],
+   "net_bb": -16.9,
+   "etapes": [
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       656.0,
+       20.0
+      ],
+      "adv": [
+       {
+        "t": 734.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 40.0
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": "moi"
+     },
+     "dire": "À trois joueurs. Tu es en petite blinde avec as-quatre de pique et dix-sept blindes."
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       656.0,
+       20.0
+      ],
+      "adv": [
+       {
+        "t": 694.0,
+        "m": 40.0
+       },
+       {
+        "t": 50.0,
+        "m": 40.0
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": 0,
+      "tag": {
+       "q": 0,
+       "m": "Limp"
+      }
+     },
+     "dire": "Le bouton limpe."
+    },
+    {
+     "type": "decision",
+     "rue": "Préflop",
+     "action": "relance 120",
+     "avant": {
+      "moi": [
+       656.0,
+       20.0
+      ],
+      "adv": [
+       {
+        "t": 694.0,
+        "m": 40.0
+       },
+       {
+        "t": 50.0,
+        "m": 40.0
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": "moi"
+     },
+     "apres": {
+      "moi": [
+       556.0,
+       120.0
+      ],
+      "adv": [
+       {
+        "t": 694.0,
+        "m": 40.0
+       },
+       {
+        "t": 50.0,
+        "m": 40.0
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": "moi",
+      "tag": {
+       "q": "moi",
+       "m": "Relance 120"
+      }
+     },
+     "faits": {
+      "rue": "pre",
+      "action": "R",
+      "montant": 120.0,
+      "tapis": false,
+      "pot": 100.0,
+      "payer": 20.0,
+      "adversaires": 2,
+      "reste": 656.0,
+      "eff_bb": 16.9,
+      "besoin": 16.7,
+      "chart": {
+       "situation": "sb_vs_btn_limp_3max",
+       "frequences": {
+        "tapis": 100
+       },
+       "joue": "relance",
+       "ecart": "taille"
+      }
+     },
+     "question": null,
+     "reponse": null,
+     "explications": [],
+     "avis": {
+      "note": "K",
+      "dire": "Relancer est la bonne idée, mais pas la bonne taille. À tapis, tu gagnes souvent le coup tout de suite. À 120, il paie et tu joues sans la position.",
+      "texte": "À 17 blindes contre un limp, ta chart fait tapis avec A4s à chaque fois."
+     }
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       556.0,
+       120.0
+      ],
+      "adv": [
+       {
+        "t": 694.0,
+        "m": 40.0
+       },
+       {
+        "t": 50.0,
+        "m": 40.0,
+        "f": 1
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": 1,
+      "tag": {
+       "q": 1,
+       "m": "Fold"
+      }
+     },
+     "dire": "La grosse blinde se couche."
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       556.0,
+       120.0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 120.0
+       },
+       {
+        "t": 50.0,
+        "m": 40.0,
+        "f": 1
+       }
+      ],
+      "pot": 0,
+      "b": 0,
+      "sur": 0,
+      "tag": {
+       "q": 0,
+       "m": "Paie"
+      }
+     },
+     "dire": "Le bouton paie."
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 3
+     },
+     "dire": "Le flop : un valet de trèfle, un cinq de carreau, un six de cœur. Il y a 280 au milieu."
+    },
+    {
+     "type": "decision",
+     "rue": "Flop",
+     "action": "check",
+     "avant": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 3,
+      "sur": "moi"
+     },
+     "apres": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 3,
+      "sur": "moi",
+      "tag": {
+       "q": "moi",
+       "m": "Check"
+      }
+     },
+     "faits": {
+      "rue": "flop",
+      "action": "X",
+      "montant": 0,
+      "tapis": false,
+      "pot": 280.0,
+      "payer": 0,
+      "adversaires": 1,
+      "reste": 556.0,
+      "eff_bb": 16.9,
+      "board": "Jc 5d 6h",
+      "ma_main": "rien"
+     },
+     "question": null,
+     "reponse": null,
+     "explications": [],
+     "avis": {
+      "note": "O",
+      "dire": "Tu checkes. C'est acceptable. Une petite mise était possible aussi : elle fait coucher beaucoup de mains qui ont raté.",
+      "texte": "Le solveur mélange check et mise d'un tiers du pot avec cette main. La fréquence exacte dépend des ranges supposées."
+     }
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 3,
+      "sur": 0,
+      "tag": {
+       "q": 0,
+       "m": "Check"
+      }
+     },
+     "dire": "Le bouton checke."
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 4
+     },
+     "dire": "La turn est un quatre. Tu as maintenant une petite paire."
+    },
+    {
+     "type": "decision",
+     "rue": "Turn",
+     "action": "check",
+     "avant": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 4,
+      "sur": "moi"
+     },
+     "apres": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 4,
+      "sur": "moi",
+      "tag": {
+       "q": "moi",
+       "m": "Check"
+      }
+     },
+     "faits": {
+      "rue": "turn",
+      "action": "X",
+      "montant": 0,
+      "tapis": false,
+      "pot": 280.0,
+      "payer": 0,
+      "adversaires": 1,
+      "reste": 556.0,
+      "eff_bb": 16.9,
+      "board": "Jc 5d 6h 4h",
+      "ma_main": "paire plus petite"
+     },
+     "question": null,
+     "reponse": null,
+     "explications": [],
+     "avis": {
+      "note": "B",
+      "dire": "Tu checkes encore. C'est bien joué avec une main moyenne.",
+      "texte": "Le solveur checke environ deux fois sur trois. Ta paire de 4 veut arriver à l'abattage sans grossir le pot."
+     }
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 4,
+      "sur": 0,
+      "tag": {
+       "q": 0,
+       "m": "Check"
+      }
+     },
+     "dire": "Le bouton checke."
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 5
+     },
+     "dire": "La river : un deux de trèfle. Il y a 280 au milieu."
+    },
+    {
+     "type": "decision",
+     "rue": "River",
+     "action": "mise 182",
+     "avant": {
+      "moi": [
+       556.0,
+       0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 5,
+      "sur": "moi"
+     },
+     "apres": {
+      "moi": [
+       374.0,
+       182.0
+      ],
+      "adv": [
+       {
+        "t": 614.0,
+        "m": 0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 5,
+      "sur": "moi",
+      "tag": {
+       "q": "moi",
+       "m": "Mise 182"
+      }
+     },
+     "faits": {
+      "rue": "river",
+      "action": "B",
+      "montant": 182.0,
+      "tapis": false,
+      "pot": 280.0,
+      "payer": 0,
+      "adversaires": 1,
+      "reste": 556.0,
+      "eff_bb": 16.9,
+      "board": "Jc 5d 6h 4h 2c",
+      "ma_main": "paire plus petite"
+     },
+     "question": {
+      "dire": "À toi de parler. Tu checkes ou tu mises 182 ?",
+      "choix": [
+       [
+        "Checker",
+        true
+       ],
+       [
+        "Miser 182",
+        false
+       ]
+      ]
+     },
+     "reponse": "Il fallait checker.",
+     "explications": [],
+     "avis": {
+      "note": "K",
+      "dire": "Tu as misé. Les mains que tu bats se couchent souvent, et celles qui te battent paient ou relancent.",
+      "texte": "Le solveur checke plus de 9 fois sur 10. Tu es devant environ 7 fois sur 10 si le coup va à l'abattage."
+     }
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       374.0,
+       182.0
+      ],
+      "adv": [
+       {
+        "t": 58.0,
+        "m": 556.0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 5,
+      "sur": 0,
+      "tag": {
+       "q": 0,
+       "m": "Tapis"
+      }
+     },
+     "dire": "Le bouton fait tapis."
+    },
+    {
+     "type": "decision",
+     "rue": "River",
+     "action": "paie à tapis",
+     "avant": {
+      "moi": [
+       374.0,
+       182.0
+      ],
+      "adv": [
+       {
+        "t": 58.0,
+        "m": 556.0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 5,
+      "sur": "moi"
+     },
+     "apres": {
+      "moi": [
+       0.0,
+       556.0
+      ],
+      "adv": [
+       {
+        "t": 58.0,
+        "m": 556.0
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 5,
+      "sur": "moi",
+      "tag": {
+       "q": "moi",
+       "m": "Paie à tapis"
+      }
+     },
+     "faits": {
+      "rue": "river",
+      "action": "C",
+      "montant": 374.0,
+      "tapis": true,
+      "pot": 1018.0,
+      "payer": 374.0,
+      "adversaires": 1,
+      "reste": 374.0,
+      "eff_bb": 16.9,
+      "besoin": 26.9,
+      "board": "Jc 5d 6h 4h 2c",
+      "ma_main": "paire plus petite",
+      "eq_valeur": 0.0,
+      "eq_paire_ou_tirage": 19.0,
+      "cout_bb": 2.74
+     },
+     "question": {
+      "dire": "Il fait tapis. Tu dois mettre tes 374 derniers jetons. Tu paies ou tu te couches ?",
+      "choix": [
+       [
+        "Payer 374",
+        false
+       ],
+       [
+        "Me coucher",
+        true
+       ]
+      ]
+     },
+     "reponse": "Il fallait se coucher.",
+     "explications": [
+      {
+       "dire": "Il te faut 27 pour cent. Contre les mains qui font tapis ici, tu gagnes environ une fois sur cinq.",
+       "visuel": {
+        "type": "barres",
+        "barres": [
+         [
+          "Il te faut",
+          27,
+          true
+         ],
+         [
+          "Tu gagnes contre sa range",
+          20
+         ]
+        ],
+        "note": "374 ÷ (1 018 + 374) = 27 %"
+       }
+      }
+     ],
+     "avis": {
+      "note": "K",
+      "dire": "Tu as payé avec une paire de quatre. Presque toutes les mains de valeur te battent, et ce type de joueur bluffe rarement ici.",
+      "texte": "Payer coûte environ 95 jetons en moyenne, soit un peu plus de 2 blindes. Le solveur couche cette main presque toujours."
+     }
+    },
+    {
+     "type": "recit",
+     "etat": {
+      "moi": [
+       0.0,
+       556.0
+      ],
+      "adv": [
+       {
+        "t": 58.0,
+        "m": 556.0,
+        "c": [
+         "Js",
+         "3d"
+        ]
+       },
+       {
+        "t": 50.0,
+        "m": 0,
+        "f": 1
+       }
+      ],
+      "pot": 280.0,
+      "b": 5
+     },
+     "dire": "Il montre valet-trois : une quinte jusqu'au six. Même s'il avait bluffé cette fois, le call restait mauvais sur la durée."
+    }
+   ],
+   "a_retenir": "avec une main moyenne à la river, checke. Et si tu mises et qu'on te relance, couche-toi."
+  }
+ ]
+}

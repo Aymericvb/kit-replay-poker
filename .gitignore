@@ -1,0 +1,6 @@
+solveur/moteur/
+__pycache__/
+/analyse.json
+/mains.json
+/replay.html
+*.zip
