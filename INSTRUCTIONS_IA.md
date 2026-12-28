@@ -73,6 +73,24 @@ En tête-à-tête et contre le bouton, les blindes parlent en premier après le 
 
 Contre des joueurs récréatifs, applique ensuite l'ajustement des sections 0B.5 et 12 du cerveau.
 
+**Lire sa main et choisir la taille (obligatoire après le flop)**
+
+Pour chaque décision importante après le flop, réponds aux deux questions du joueur, dans cet ordre :
+
+1. **Qu'est-ce qu'il peut avoir ?** Pars de sa range préflop, puis dis ce que chacune de ses actions retire : « avec une top paire il aurait misé, donc il en a moins ». Méthode et chiffres : section 9I du cerveau, exemples en 9J.
+2. **Avec quoi il paie ?** Si le joueur mise, nomme le tas de mains visé et compare les tailles. Phrase modèle : « mise {180} pour faire payer ses brelans ».
+
+```
+python3 outils/lecture.py --moi "Tc Qh" --range "77-22,A9s-A2s,K9o+" --board "Ac Ks Jd Td Ad" --ligne "flop paie .5, turn paie .65" --pot 13.8 --tapis 17.6 --json lecture.json
+```
+
+`--ligne` décrit ce que l'adversaire a fait. `check` : il parle en premier. `check-derriere` : il pouvait miser après le check du joueur. `mise`, `paie` et `relance` complètent. Range préflop : charts et section 0B.5.
+
+- Un check **derrière** réduit beaucoup les bonnes mains. Un check **en premier** presque pas.
+- Réduis un tas, ne le supprime jamais. Écris « presque écarté », pas « impossible ».
+- Les poids sont des estimations : dis-le. Si l'outil et le solveur se contredisent, donne l'avis du solveur contre un bon joueur et l'ajustement contre un joueur occasionnel.
+- Deux joueurs seulement. À trois, raisonne à la main et dis « estimation ».
+
 **Les trois notes**
 
 | Note | Quand |
@@ -101,12 +119,13 @@ Les nombres sont les « no » de la présélection. Tapis, mises, pots et cartes
 Visuels possibles :
 
 ```
+{"type":"lecture","garde":[["Paire plus petite",42],["Hauteur as",32]],"ecarte":[["Rien","couché face à tes deux mises"]],"note":"Estimation, pas un solveur."}
 {"type":"calcul","formule":"{199} ÷ ({607} + {199})","resultat":"25 %","note":"..."}
 {"type":"cartes","cartes":["8s","8h","Ks"],"note":"..."}
 {"type":"barres","barres":[["Il te faut",25,true],["Contre top paire",40]],"note":"..."}
 ```
 
-Ordre d'une décision difficile : la question, la cote, les cartes utiles ou l'équité, puis l'avis. N'annonce pas la réponse avant la question. Modèle complet : `exemple/mains.json`.
+Ordre d'une décision difficile : la question, sa main probable (visuel `lecture`), ce qui paie, la cote, les cartes utiles ou l'équité, puis l'avis. N'annonce pas la réponse avant la question. Modèle complet : `exemple/mains.json`.
 
 ### 6. Fabriquer et livrer
 
@@ -131,4 +150,5 @@ Une réponse courte : résultat de la session, ce qui progresse, les deux ou tro
 - Chaque pourcentage du texte se retrouve dans une sortie d'outil.
 - La cote affichée utilise le pot visible sur la table.
 - Aucun avis « À corriger » ne repose seulement sur le résultat du coup.
+- Chaque main jouée après le flop contient au moins un visuel `lecture`, et chaque mise dit quelles mains elle vise.
 - Aucun pseudo adverse.

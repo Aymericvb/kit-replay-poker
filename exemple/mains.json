@@ -956,7 +956,56 @@
       ]
      },
      "reponse": "Il fallait checker.",
-     "explications": [],
+     "explications": [
+      {
+       "dire": "Qu'est-ce qu'il a ? Il a checké le flop et la turn derrière toi. Avec un valet, il aurait souvent misé.",
+       "visuel": {
+        "type": "lecture",
+        "garde": [
+         [
+          "Rien",
+          55
+         ],
+         [
+          "Paire plus petite",
+          18
+         ],
+         [
+          "Hauteur as",
+          15
+         ],
+         [
+          "Deux paires ou mieux",
+          10
+         ]
+        ],
+        "ecarte": [
+         [
+          "Valet",
+          "il l'aurait souvent misé"
+         ]
+        ],
+        "note": "Estimation, pas un solveur. Le deux de river complète tous ses trois : c'est la surprise."
+       }
+      },
+      {
+       "dire": "Avec quoi il te paie ? À cette taille, trois fois sur dix. Et quand il paie, tu perds plus souvent que tu ne gagnes.",
+       "visuel": {
+        "type": "barres",
+        "barres": [
+         [
+          "Il paie {182}",
+          30
+         ],
+         [
+          "Tu gagnes quand il paie",
+          40
+         ]
+        ],
+        "note": "Estimation. Miser n'apporte presque rien de plus que checker."
+       }
+      }
+     ],
      "avis": {
       "note": "K",
       "dire": "Tu as misé. Les mains que tu bats se couchent souvent, et celles qui te battent paient ou relancent.",
@@ -1071,6 +1120,37 @@
      },
      "reponse": "Il fallait se coucher.",
      "explications": [
+      {
+       "dire": "Il a dormi deux rues, puis il relance à tapis à la river. À ces limites, c'est huit fois sur dix une vraie main.",
+       "visuel": {
+        "type": "lecture",
+        "garde": [
+         [
+          "Deux paires ou mieux",
+          70
+         ],
+         [
+          "Rien",
+          11
+         ],
+         [
+          "Top paire",
+          10
+         ],
+         [
+          "Paire plus petite",
+          6
+         ]
+        ],
+        "ecarte": [
+         [
+          "Bluff",
+          "rare dans cette ligne"
+         ]
+        ],
+        "note": "Estimation, calée sur 26 relances river abattues."
+       }
+      },
       {
        "dire": "Il te faut 27 pour cent. Contre les mains qui font tapis ici, tu gagnes environ une fois sur cinq.",
        "visuel": {

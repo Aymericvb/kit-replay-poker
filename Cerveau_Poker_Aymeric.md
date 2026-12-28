@@ -1,7 +1,7 @@
 # Cerveau Poker : base de règles No-Limit Hold'em
 
-Version 12, 26 décembre 2026. Priorité : tournois (MTT), hors ICM et KO, avec des repères cash game.
-Base tirée de 34 vidéos et de 73 flops calculés au solveur, avec tes charts préflop exactes de PST2, ses solutions GTO à 25 et 12,5 BB, et l'analyse de 7 261 de tes mains d'Expresso Winamax et de 479 mains Betclic (liste en section 15), reformulée et complétée.
+Version 13, 28 décembre 2026. Priorité : tournois (MTT), hors ICM et KO, avec des repères cash game.
+Base tirée de 46 vidéos et de 73 flops calculés au solveur, avec tes charts préflop exactes de PST2, ses solutions GTO à 25 et 12,5 BB, et l'analyse de 7 261 de tes mains d'Expresso Winamax et de 479 mains Betclic (liste en section 15), reformulée et complétée.
 
 ---
 
@@ -15,9 +15,9 @@ Tu es un coach. Le joueur te donne une main **déjà terminée** ou un exercice,
 
 1. Reconstitue la situation avec la fiche 0.3. S'il manque la position, la profondeur effective ou l'action précédente, demande-les. Pour le reste, fais une hypothèse et annonce-la.
 2. Calcule le tapis effectif (EFF-01), le pot, le SPR et la cote.
-3. Estime la range de chaque joueur à partir du préflop, puis resserre-la à chaque action. Raisonne sur des ranges, jamais sur une main unique.
+3. Estime la range de chaque joueur à partir du préflop, puis resserre-la à chaque action avec la méthode 9I.1. Dis ce que chaque action retire et ce qui reste. Raisonne sur des ranges, jamais sur une main unique.
 4. Regarde si la main tombe dans une fuite connue du joueur (section 0B), puis trouve les règles applicables et cite leurs identifiants (exemple : `BB-07`).
-5. Compare au moins deux actions, dont celle jouée. Dis ce que chacune gagne, ce qu'elle risque et le pire scénario.
+5. Pour toute mise, dis quelles mains tu veux faire payer ou coucher, puis choisis la taille (9I.4). Compare au moins deux actions, dont celle jouée. Dis ce que chacune gagne, ce qu'elle risque et le pire scénario.
 6. Donne d'abord l'action de base, puis l'ajustement selon le profil adverse.
 7. Termine par le facteur qui ferait changer la réponse.
 
@@ -37,7 +37,7 @@ Tu es un coach. Le joueur te donne une main **déjà terminée** ou un exercice,
 | **B** | Ordre de grandeur donné à l'oral, ou transcription imparfaite : à confirmer sur une range visuelle |
 | **C** | Complément ajouté à la rédaction (calcul ou connaissance générale), absent des vidéos |
 
-Sources : `V1` ranges préflop, `V2` c-bet bouton, `V3` big blind, `V4` positions et profils, `V5` cotes, `V6` sizing géométrique, `V7` 3-bet, `V8` bataille de blindes, `V9` turn, `V10` c-bet en pot 3-bet, `V11` bluff-catch, `V12` petit tapis, `V13` pots à plusieurs, `V14` joueurs passifs, `V15` à `V20` mains commentées, `V21` à `V34` compléments (6B à 6D, 9E à 9H), `S1` calculs au solveur en tournoi (14C), `S2` et `S3` calculs en Expresso (14D, 14E), `R1` tes charts River et PST2 (5C.1 à 5C.5), `G1` solutions et EV GTO de PST2 (5C.6 à 5C.8), `N1` ranges 6-max et 8-max estimées à partir de `G1` (5D), `M1` tes parties (0B).
+Sources : `V1` ranges préflop, `V2` c-bet bouton, `V3` big blind, `V4` positions et profils, `V5` cotes, `V6` sizing géométrique, `V7` 3-bet, `V8` bataille de blindes, `V9` turn, `V10` c-bet en pot 3-bet, `V11` bluff-catch, `V12` petit tapis, `V13` pots à plusieurs, `V14` joueurs passifs, `V15` à `V20` mains commentées, `V21` à `V34` compléments (6B à 6D, 9E à 9H), `V35` à `V46` lecture de la main adverse et choix de la taille (9I, 9J), `S1` calculs au solveur en tournoi (14C), `S2` et `S3` calculs en Expresso (14D, 14E), `R1` tes charts River et PST2 (5C.1 à 5C.5), `G1` solutions et EV GTO de PST2 (5C.6 à 5C.8), `N1` ranges 6-max et 8-max estimées à partir de `G1` (5D), `M1` tes parties (0B).
 
 ### 0.3 Fiche de main à remplir
 
@@ -78,6 +78,7 @@ Ce que j'ai fait, et pourquoi :
 | Pot 3-bet hors de position | 9E |
 | Turn après un flop checké | 9F |
 | River : quelle taille miser, payer ou non | 9G, puis 9D |
+| **Deviner sa main, ou choisir une taille selon ce qui paie** | 9I, exemples en 9J, outil `outils/lecture.py` |
 | En big blind | 8, ou 8B contre la small blind |
 | Trois joueurs ou plus | 8C en priorité |
 | Flop, pot relancé une fois | 9 |
@@ -3402,6 +3403,163 @@ Fréquence de mise : environ 50 % (V33).
 
 ---
 
+## 9I. Lire sa main, puis choisir sa taille
+
+Sources : V35 à V46, plus les abattages de mes propres adversaires (M1, M2). Deux questions, toujours dans cet ordre : **qu'est-ce qu'il peut avoir ?** puis **avec quoi il me paie ?**
+
+### 9I.1 La méthode, rue par rue
+
+1. **Préflop.** Quelles mains jouent comme ça ? Retire celles qu'il aurait jouées autrement (exemple : ses as, s'il pousse toujours ses as).
+2. **Flop.** Combien de ces mains ont touché ? Range-les en cinq tas : très fort, top paire, petite paire, tirage, rien.
+3. **Son action.** Pour chaque tas, demande : « avec ça, est-ce qu'il aurait fait ça ? » Retire ou réduis le tas si la réponse est non.
+4. **Nouvelle carte.** Quel tas elle améliore, chez lui et chez moi ?
+5. **River.** Compte ce qui reste : combien de mains me battent, combien paient en étant moins bonnes, combien ont raté.
+6. **Ma décision.** Je choisis le tas que je vise, puis la taille qui le fait payer ou se coucher.
+
+Phrase à dire dans sa tête : « Il a fait ça, puis ça. Avec **telle main** il aurait plutôt fait **autre chose**. Il lui reste donc **ceci ou cela**. »
+
+| ID | Règle | Pourquoi | Src |
+|---|---|---|---|
+| LIR-01 | Commencer la lecture avant le flop, pas à la river | Chaque action réduit la range. À la river il reste peu de mains, donc la décision devient plus simple | V36 V38 A |
+| LIR-02 | Raisonner par tas de mains, pas par liste de combos | Une longue liste ne donne pas de décision. « Beaucoup de petites paires, très peu de fort » en donne une | V39 A |
+| LIR-03 | Ne faire la lecture complète que quand elle change la décision | Sur un spot standard au flop, une idée vague suffit | V39 A |
+| LIR-04 | Pencher du côté qui m'arrange le moins, puis vérifier si la décision tient | Si le call reste bon avec une range pessimiste, il l'est vraiment | V38 A |
+| LIR-05 | Une main vue à l'abattage est un indice, deux fois la même chose est une vraie information | Un seul exemple ne prouve pas une habitude | V38 A |
+| LIR-06 | Une main bizarre à l'abattage en annonce d'autres | S'il a bluffé avec 9 haut, il peut aussi le faire avec 8 haut ou 6 haut | V37 A |
+
+### 9I.2 Ce que chaque action dit de sa main
+
+| ID | Ce qu'il fait | Ce que ça dit | Attention | Src |
+|---|---|---|---|---|
+| LIR-07 | Il pousse souvent ses as avant le flop, et cette fois il a checké | Presque pas d'as chez lui | Vrai seulement s'il pousse d'habitude ces mains | V35 V36 A |
+| LIR-08 | Il paie sans relancer sur un flop plein de tirages | Rarement deux paires ou un brelan : il aurait relancé pour se protéger | Sur un flop sec, il cache plus souvent ses grosses mains | V42 A |
+| LIR-09 | Il paie une petite mise au flop | Presque tout reste possible : petite paire, tirage, hauteur as | La petite mise ne trie pas | V41 V42 A |
+| LIR-10 | Il paie une grosse mise à la turn | Les mains vides sont parties. Il reste des paires et des tirages | | V35 V36 A |
+| LIR-11 | Il mise cher au flop, puis checke la turn | Peu de très grosses mains. Souvent une paire moyenne ou un bluff abandonné | | V37 A |
+| LIR-12 | **Il pouvait miser le flop en dernier et il a checké** | La top paire devient plus rare, sans disparaître | Voir 9I.5 | V39 A ; chiffres M1 M2 |
+| LIR-13 | **Il parle en premier et il checke** | Presque aucune information : beaucoup de joueurs checkent tout ici | Ne jamais conclure « il n'a pas top paire » sur ce seul check. S'il avait relancé avant le flop, son check cachait top paire ou mieux 5 fois sur 9 : trop peu de cas, mais méfiance | V36 A ; M1 M2 |
+| LIR-14 | Il mise petit sur un flop dangereux | Souvent pas une main forte : il aurait misé cher pour se protéger | Tendance, pas certitude | V37 A |
+| LIR-15 | Il relance au flop, puis remise la même somme ou moins à la turn | Moins souvent très fort | S'il augmente nettement, le croire | V44 A |
+| LIR-16 | Il mise alors qu'un joueur derrière a l'air d'avoir un tirage | Une vraie main : un tirage aurait pris la carte gratuite | Pots à trois joueurs | V45 A |
+| LIR-17 | Il checke deux fois, puis mise gros à la river | Contre un joueur faible, surtout de la valeur | L'inverse de l'idée courante « il représente quelque chose » | V39 A ; chiffres M1 M2 |
+
+### 9I.3 Est-ce qu'il bluffe ?
+
+Raconte son coup avec la main qu'il représente. **À chaque rue, est-ce que cette main aurait joué comme ça ?** Un seul « non » ne suffit pas. Deux « non » rendent le bluff probable, à condition qu'il ait des bluffs.
+
+| ID | Question | Si oui | Src |
+|---|---|---|---|
+| LIR-18 | Est-ce que je bats au moins une main qu'il mise pour la valeur ? | Le call devient bien plus facile | V41 A |
+| LIR-19 | Est-ce qu'il lui reste des bluffs naturels, comme un tirage raté ? | Le bluff est crédible. Si je dois chercher longtemps, je me couche | V37 V38 A |
+| LIR-20 | Est-ce que je lui ai donné envie de bluffer, en checkant ou en misant petit ? | Il bluffe plus | V41 A |
+| LIR-21 | Est-ce que sa range était large au départ ? | Plus de mains vides, donc plus de bluffs. Pot limpé, bataille de blindes, bouton | V40 V41 A |
+| LIR-22 | Est-ce que la mise est énorme pour lui ? | Moins de bluffs. Les joueurs occasionnels bluffent rarement tout leur tapis | V41 A |
+| LIR-23 | Est-ce qu'il a déjà passé deux rues à payer mes mises ? | Sa range est triée, il lui reste peu de bluffs | V40 A |
+
+**Compter les cartes.** Quand une carte se répète sur le tableau, il en reste moins dans le paquet (calcul exact) :
+
+| Tableau | 10 restants | Mains adverses avec un 10 |
+|---|---|---|
+| Un seul 10 | 3 | environ 13 % |
+| Deux 10 | 2 | environ 9 % |
+| Trois 10 | 1 | environ 4 % |
+
+**Exemple complet.** Pot limpé, j'ai A♥6♣. Flop T♣6♦3♥, je checke, il checke derrière. Turn T♠, tout le monde checke. River T♥, il fait tapis.
+
+- Avant toute action, il a le dernier 10 dans 4 % des cas.
+- Il pouvait miser une paire de 10 au flop, et il ne l'a pas fait : ça tombe vers 2 %.
+- Avec toutes les actions, l'outil l'estime autour de 3 %.
+- Mais trois 10 sur le tableau donnent un full à **toute** paire. La vraie question n'est donc pas « a-t-il le 10 ? » mais « a-t-il une paire plus grosse que mes 6 ? ». Il y en a peu : le call est bon, avec environ 87 % contre la range estimée.
+
+### 9I.4 Choisir ma taille : qui paie quoi ?
+
+Avant de miser, je finis la phrase : « **Je mise tant parce que je veux que … paie** » ou « **… se couche** ». Si je ne trouve pas la fin, je checke.
+
+| ID | Situation | Taille | Pourquoi | Src |
+|---|---|---|---|---|
+| TAI-01 | J'ai une grosse main et il a surtout des mains qui paient tout, comme un brelan | Très grosse, jusqu'au tapis | Il paie pareil à 7 BB qu'à 5 BB : la petite mise perd la différence | V35 A |
+| TAI-02 | J'ai une bonne main et il a surtout des petites paires | Moyenne ou petite | Une grosse mise fait fuir exactement ce que je bats | V42 V43 A |
+| TAI-03 | J'ai une main moyenne à la river | Petite mise ou check | Si seules de meilleures mains paient, la mise ne sert à rien | V43 A |
+| TAI-04 | Il lui reste des tirages (flop, turn) | Grosse, tout de suite | Un tirage paie cher avant la river et plus rien après | V35 V43 A |
+| TAI-05 | Les tirages ont raté à la river | Viser ses paires, pas ses tirages | Les tirages ratés se couchent à toutes les tailles | V35 A |
+| TAI-06 | Je bluffe | La plus petite taille qui fait coucher le tas visé | Miser plus ne fait pas coucher davantage ce qui se couche déjà | V36 V42 A |
+| TAI-07 | Je bluffe et il a surtout des mains très fortes | Pas de bluff | Aucune taille ne marche | V42 A |
+| TAI-08 | Une carte arrive qui m'aide et le gêne (un roi quand je limpe tout et qu'il aurait poussé ses rois) | Bluff plus souvent | Elle abîme ses petites paires et j'ai plus de rois que lui | V36 A |
+| TAI-09 | Contre un joueur occasionnel : la même carte | Rester simple, il regarde surtout ses propres cartes | Représenter une main ne marche que s'il y pense | V36 V37 A |
+| TAI-10 | J'ai le jeu maximum et il ne peut pas avoir une grosse main | Je peux aussi checker une fois | Je lui laisse toucher une paire ou tenter un bluff, puis je mise la river | V37 A |
+| TAI-11 | Je mise la turn en bluff | Prévoir la river avant de miser | S'il paie la turn avec des paires fragiles, il faut souvent une deuxième mise pour les faire coucher | V37 A |
+
+### 9I.5 Vérifié sur mes adversaires
+
+Mains vues à l'abattage, coups à deux joueurs après le flop, tirés de 7 944 mains d'Expresso Winamax et Betclic. **Biais :** on ne voit que les mains allées au bout. Une top paire misée qui m'a fait coucher n'apparaît pas.
+
+| Ce qu'il fait | Cas | Top paire ou mieux | Paire plus petite | Tirage | Hauteur as ou rien |
+|---|---|---|---|---|---|
+| Pot limpé, je checke le flop, il checke derrière | 110 | **8 %** | 9 % | 2 % | 81 % |
+| Il parle en premier au flop et checke | 213 | **16 %** | 21 % | 7 % | 56 % |
+| Il relance au flop | 73 | **60 %** | 14 % | 10 % | 16 % |
+| Il relance à la turn | 21 | **67 %** | 33 % | 0 % | 0 % |
+| Il relance à la river | 26 | **81 %** | 12 % | 0 % | 8 % |
+| Il mise la river et je paie | 82 | **56 %** | 33 % | 0 % | 11 % |
+| Pareil, sans avoir misé ni relancé au flop et à la turn | 40 | **60 %** | 22 % | 0 % | 18 % |
+
+Ce qu'il a quand il paie :
+
+| Ma mise | Cas | Top paire ou mieux | Paire plus petite | Tirage | Hauteur as ou rien |
+|---|---|---|---|---|---|
+| Flop, 40 % du pot ou moins | 77 | 17 % | 25 % | 16 % | **43 %** |
+| Flop, 41 à 80 % | 124 | 32 % | 35 % | 11 % | 22 % |
+| Flop, plus de 80 % | 55 | 36 % | 27 % | 16 % | 20 % |
+| River, 40 % ou moins | 38 | 24 % | **61 %** | 0 % | 16 % |
+| River, 41 à 80 % | 52 | 29 % | 44 % | 0 % | 27 % |
+| River, plus de 80 % | 20 | **70 %** | 25 % | 0 % | 5 % |
+
+| ID | À retenir | Src |
+|---|---|---|
+| LIR-24 | « Il n'a pas misé le flop, donc il n'a pas top paire » est souvent vrai, jamais sûr. S'il a checké **derrière moi**, je peux presque l'écarter. S'il a checké **en premier**, non : une fois sur six il l'avait | M1 M2 A |
+| LIR-25 | Un joueur passif qui se réveille à la river a une vraie main 6 fois sur 10. Dans la moitié de ces cas, il l'a touchée après le flop : regarder ce que la turn et la river ont changé | M1 M2 A |
+| LIR-26 | Leurs relances sont honnêtes, et de plus en plus à chaque rue. À la river, je me couche avec une seule paire, sauf très bonne cote | M1 M2 A |
+| LIR-27 | Une petite mise au flop se fait payer 4 fois sur 10 par une main vide. C'est bon pour ma valeur, mauvais pour mes bluffs | M1 M2 A |
+| LIR-28 | À la river, une petite mise vise ses petites paires, une grosse mise vise ses top paires et mieux. Je choisis selon ce que je bats | M1 M2 A |
+
+Les lignes à moins de 40 cas donnent une direction, pas un chiffre précis.
+
+### 9I.6 L'outil
+
+`outils/lecture.py` applique cette méthode : il part d'une range préflop, la resserre à chaque action, puis compare les tailles de mise selon ce qui paie.
+
+```
+python3 outils/lecture.py --moi "Tc Qh" --range "77-22,A9s-A2s,..." --board "Ac Ks Jd Td Ad" \
+  --ligne "flop paie .5, turn paie .65" --pot 13.8 --tapis 17.6
+```
+
+Ses poids sont des estimations. Contrôle au flop, sur des mains au hasard : il prévoit 32 % de folds face à une mise d'un tiers et 49 % face à 60 % du pot. J'ai mesuré 35 % et 51 % (ADV-06, ADV-07). Il ignore les relances et les mises des rues suivantes : pour une stratégie équilibrée, utiliser le solveur.
+
+---
+
+## 9J. Raisonnements de pros à copier
+
+Chaque ligne suit le même chemin : action, déduction, décision. Reformulé.
+
+| ID | Situation | Ce qu'il en déduit | Sa décision | Src |
+|---|---|---|---|---|
+| RAI-01 | SB limpe avec 97, BB checke. Flop A-J-8, mise payée. Turn 10 : quinte | La BB pousse ses as avant le flop, donc presque pas d'as. Il lui reste des valets, des 8 et des tirages, qui paient presque tous | Mise chère à la turn | V35 A |
+| RAI-02 | Même main, river J | Les valets sont maintenant des brelans et paient tout. Les 8 et les tirages ratés se couchent à toute taille | Tapis : seule la taille contre les valets compte | V35 A |
+| RAI-03 | Tête-à-tête, 9 BB, bouton limpe J9. Flop A-8-4, petite mise payée, turn K | La BB n'a presque ni as ni roi : elle les aurait poussés. Il lui reste des 8, des 4 et des petits tirages | Deuxième mise en bluff, à une taille qui fait coucher les 4 | V36 A |
+| RAI-04 | SB a Q8, check au flop. La BB mise 2,6 BB, checke la turn J, puis mise presque tout sur la river A | S'il avait un roi, il aurait misé la turn. Les deux paires auraient misé avant. Il reste très peu de quintes | Payé avec une petite paire. En face : hauteur 9 | V37 A |
+| RAI-05 | Bouton Q9, petite relance de la BB, flop 9-7-4, elle checke | Elle a surtout de grosses cartes : elles ont raté ce flop. Sur un flop avec une dame, ce serait l'inverse | Mise un tiers du pot pour faire payer ces grosses cartes | V37 A |
+| RAI-06 | Bouton A3 sur K-T-6, petite mise payée. Turn J | Il n'a ni deux paires ni très bon roi : il aurait relancé. Le valet aide plus le bouton | Deuxième mise en bluff, avec des cartes qui améliorent encore | V37 A |
+| RAI-07 | Bouton J7 sur 8-9-T après une petite mise adverse : quinte à la turn | Une petite mise sur ce flop annonce rarement une main forte. Deux mises seront difficiles à faire payer | Check derrière, puis mise à la river | V37 A |
+| RAI-08 | Petite paire. Il mise la turn, puis deux fois le pot à la river | Les tirages logiques sont bloqués par ma main. Il faudrait trouver des bluffs rares | Fold | V37 A |
+| RAI-09 | 98 sur 9-6-3. Il mise les trois rues, la dernière aux trois quarts du pot | Il faut 30 %. Il a environ 109 combos de valeur, il en faut donc près de 47 en bluff. QJ, QT et JT ratés en font déjà 36, plus les autres tirages | Call, même en perdant plus d'une fois sur deux | V38 A |
+| RAI-10 | KK sur T-7-4 avec tirages, payé deux fois, river 8 | Il lui reste beaucoup de 10 et de 7. Peu de mains me battent | Tapis pour la valeur | V43 A |
+| RAI-11 | KK sur Q-8-6, turn qui complète une couleur | Si je mise, peu de mains moins bonnes paient | Check à la turn, puis mise moyenne à la river s'il checke encore | V43 A |
+| RAI-12 | Même coup : il relance à tapis sur ma mise à la river | Le calcul théorique paie, car il suppose des bluffs que peu de joueurs font | Fold contre un joueur normal | V43 A |
+
+**Quand la lecture se trompe.** Dans V45, le coach écarte presque un valet chez la SB, car elle n'a pas relancé avec sur un flop J-J-9. Elle montre J3. Dans une autre main (V46), il écarte KJ, que les deux adversaires avaient. Leçon : on **réduit** un tas, on ne le supprime jamais, surtout contre un joueur occasionnel.
+
+---
+
 ## 10. Cotes et équité
 
 ### 10.1 Table à mémoriser
@@ -3584,6 +3742,8 @@ Plus l'écart VPIP-PFR est grand, plus le joueur est passif.
 | Équilibre | Même taille pour toutes les mains (V7) | Plus cher en value (V7) | Équilibre contre ceux qui s'adaptent, exploitation contre les autres |
 | Relancer AA, KK | Toujours grossir le pot (V7) | Payer à 15 BB en BB (V3) ou KK sous très forte pression ICM (V7) | La règle générale vaut hors de ces deux exceptions |
 | KK et AA sur 7-4-3 | Le solver checke plus KK que AA (V2) | Le coach dit ne pas savoir l'expliquer | Ne pas en tirer de règle |
+| Check au flop | Il exclut presque les grosses mains (V36, V39) | Deux exemples où la grosse main était là (V45, V46) | Le check **derrière** compte beaucoup, le check **en premier** presque pas (9I.5) |
+| Représenter une carte | Miser la carte qui lui fait peur (V36, V37) | Un joueur occasionnel regarde surtout ses cartes (V37) | Bluffer seulement les tas qui se couchent déjà, comme les petites paires sur une carte haute |
 
 ### 12.6 Battre un joueur passif qui paie trop
 
@@ -5635,6 +5795,18 @@ Les fiches main par main de ces 24 flops sont dans la page « Ranges postflop »
 | V32 | [Les bases en Expresso #4 : les concepts du jeu postflop](https://www.youtube.com/watch?v=6txtJ_hoC5M) | Kill Tilt (2019) |
 | V33 | [Les bases en Expresso #5 : focus sur le flop](https://www.youtube.com/watch?v=OzfbIZnBL9A) | Kill Tilt (2019) |
 | V34 | [When and How Much to 3-Bet from Out of Position](https://www.youtube.com/watch?v=pK1Xvno9-dI) | Jonathan Little |
+| V35 | [RANGE, SIZING : comment décrypter une main](https://www.youtube.com/watch?v=xJPiYLxYdhc) | Kill Tilt |
+| V36 | [Lire les ranges et bluffer en Expresso](https://www.youtube.com/watch?v=2nfSDHmiWfc) | Kill Tilt |
+| V37 | [Stratégie Expresso avancée : review à 25 €](https://www.youtube.com/watch?v=4cZIZDH4Vac) | Kill Tilt |
+| V38 | [Coaching avec Shishi : analyser une main](https://www.youtube.com/watch?v=f1eVGDkOb3s) | Kill Tilt |
+| V39 | [Hand reading](https://www.youtube.com/watch?v=ZubT8avEgiE) | Carrot Corner |
+| V40 | [How to Tell When You're Being Bluffed](https://www.youtube.com/watch?v=ADaI99Ml7rU) | Carrot Corner |
+| V41 | [Bluff Busting, 5 Step Guide](https://www.youtube.com/watch?v=bRdF4OUXy4Q) | hungry horse poker |
+| V42 | [You're Sizing Bets Wrong](https://www.youtube.com/watch?v=S9ZuUUG-YBg) | hungry horse poker |
+| V43 | [The Perfect Way To Value Bet](https://www.youtube.com/watch?v=wb2gETwXrF8) | Jonathan Little |
+| V44 | [How Bet Size Tells Expose Opponents' Range](https://www.youtube.com/watch?v=fPmW_y02u7s) | CrushlivePoker |
+| V45 | [Lecture de main à plusieurs joueurs](https://www.youtube.com/watch?v=bMvDV3cjdcw) | CrushlivePoker |
+| V46 | [Apprendre à lire la main adverse](https://www.youtube.com/watch?v=CrhNBQf9dBE) | CrushlivePoker |
 | S1 | [postflop-solver](https://github.com/b-inary/postflop-solver), 15 flops, hypothèses en 14C.1 | Calcul |
 | S2 | Même solveur, 34 flops en Expresso, hypothèses en 14D.1 | Calcul |
 | S3 | Même solveur, 24 flops en Expresso à 13 BB (14E) | Calcul |
@@ -5642,8 +5814,8 @@ Les fiches main par main de ces 24 flops sont dans la page « Ranges postflop »
 | G1 | Solutions GTO de PST2 en cache (3 joueurs à 25 BB, tête-à-tête à 12,5 BB) et table d'EV de 1 à 35 BB. | Calcul PST2 |
 | N1 | Modèle à plusieurs joueurs calé sur G1, contrôles en 5D.7 | Estimation calculée |
 | M1 | Base PST2, 7 261 mains d'Expresso Winamax, 20 août au 22 décembre 2026 | Tes parties |
-| M2 | Export Betclic, 479 mains, 18 au 25 décembre 2026 | Tes parties |
+| M2 | Export Betclic, 479 mains, 18 au 25 décembre 2026. La section 9I.5 ajoute les Expressos du 26 décembre | Tes parties |
 
 ### Pour ajouter une vidéo
 
-Donner le prochain code (V35), reprendre les préfixes existants (OPN, FAC, TBT, BB, BVB, CBT, EQT, GEO, PRO, SHT, MUL, P3B, TRN, RIV, PAS, FOP, OVR, LMP, P3O, PRB, DLY, RVS, XPO, CAS, SOL, RNG, XPF, XPR, GTX, GTR, NMX, NMR, NMJ, SPR, SPN, SPC, MOI, ADV), numéroter à la suite, indiquer la confiance A, B ou C, fusionner les doublons, et noter tout désaccord en 12.5.
+Donner le prochain code (V47), reprendre les préfixes existants (OPN, FAC, TBT, BB, BVB, CBT, EQT, GEO, PRO, SHT, MUL, P3B, TRN, RIV, PAS, FOP, OVR, LMP, P3O, PRB, DLY, RVS, XPO, CAS, SOL, RNG, XPF, XPR, GTX, GTR, NMX, NMR, NMJ, SPR, SPN, SPC, MOI, ADV, LIR, TAI, RAI), numéroter à la suite, indiquer la confiance A, B ou C, fusionner les doublons, et noter tout désaccord en 12.5.

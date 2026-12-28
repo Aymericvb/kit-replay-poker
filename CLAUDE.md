@@ -49,7 +49,7 @@ Chaque demande a **sa propre interface**. Fabrique-la avec la commande, vérifie
 
 | Demande | Commande | Ce que tu ajoutes |
 |---|---|---|
-| Revoir mes mains | méthode complète de `INSTRUCTIONS_IA.md` | Un avis sur chaque décision |
+| Revoir mes mains | méthode complète de `INSTRUCTIONS_IA.md` | Un avis sur chaque décision, et la lecture de la main adverse après le flop |
 | Trouver mes fuites | `python3 outils/interfaces.py bilan --export E.zip --texte texte.json -o bilan.html` | `texte.json` : titre, résumé, points forts, trois consignes. Vérifie les mains citées |
 | Suivre mes progrès | `python3 outils/interfaces.py progres --export A.zip B.zip -o progres.html` | Ce qui bouge vraiment, et ce qui reste dans la marge du hasard |
 | Étudier les adversaires | `python3 outils/interfaces.py adversaires --export E.zip -o adversaires.html` | Un ou deux ajustements concrets |
@@ -63,6 +63,7 @@ Chaque demande a **sa propre interface**. Fabrique-la avec la commande, vérifie
 Thèmes de leçon : `cote`, `lecture`, `limp-bouton`, `bb-limp`, `hu-sb`, `tapis`, `mes-erreurs`, `mix`.
 
 - Une décision après le flop ne se juge jamais avec la seule cote. Raconte d'abord le coup (position, relance, lead, taille, check-raise), liste les cartes utiles, les pièges et les ratés, décris la range que cette action représente, puis dis ce qui changerait la réponse. `outils/situations.py` fait ces calculs : `detail(cartes, board, range, besoin)`.
+- « Qu'est-ce qu'il peut avoir ? » ou « je mise combien ? » sur une main terminée : `python3 outils/lecture.py` (voir son aide), avec les sections 9I et 9J du cerveau. Réponds en deux temps : ce que chaque action retire de sa range, puis quelles mains paient chaque taille.
 - Question simple (« je fais quoi avec K7o en SB à 12 BB ? ») : réponds d'abord en une phrase avec les données du kit. L'interface vient en complément.
 - Range en tournoi 6-max ou 8-max : la page des ranges ne couvre que l'Expresso. Utilise les sections 5D et 6B du cerveau et dis que c'est une estimation.
 - **Aymeric** : compare avec ses fuites connues, section 0B du cerveau.

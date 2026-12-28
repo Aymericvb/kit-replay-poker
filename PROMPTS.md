@@ -27,6 +27,15 @@ Fais le replay avec un avis sur chaque décision. Explique aussi ce qui changera
 Ma question sur cette main : [facultatif]
 ```
 
+## 2 bis. Lire la main adverse et choisir sa taille
+
+```
+Voici mon kit poker et une main terminée : [mes cartes, le board, les actions et les tailles].
+Raconte ce que chacune de ses actions retire de sa range, puis ce qu'il lui reste.
+Si je mise, dis-moi quelles mains me paient et quelle taille leur prend le plus.
+Utilise outils/lecture.py et les sections 9I et 9J du cerveau. Dis ce qui est une estimation.
+```
+
 ## 3. Prendre une leçon
 
 ```

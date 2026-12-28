@@ -31,7 +31,7 @@ def verifier(J):
             for x in e.get('explications',[]):
                 v=x.get('visuel')
                 if not x.get('dire'):P.append(w+' : explication sans dire')
-                if v and v.get('type') not in('calcul','cartes','barres'):P.append(w+' : visuel inconnu')
+                if v and v.get('type') not in('calcul','cartes','barres','lecture'):P.append(w+' : visuel inconnu')
     return P
 def aplatir(J):
     """transforme le contenu en étapes simples pour la page"""
@@ -46,7 +46,7 @@ def aplatir(J):
                 S.append(dict(s=e['avant'],d=x['dire'],v=x.get('visuel'),**({'rep':rep} if rep else {})));rep=None
             S.append(dict(s=e['apres'],d=e['avis']['dire'],a=[e['avis']['note'],e['rue'],e['action'],e['avis']['texte']],**({'rep':rep} if rep else {})))
         S.append(dict(s=S[-1]['s'],d='À retenir : '+h['a_retenir'],fin=1,**({'g':h['gagnants']} if h.get('gagnants') else {})))
-        O.append(dict(o=h['onglet'],i=h['info'],m=h['moi'],adv=h['adv'],b=h['board'],bb=h.get('bb'),e=S))
+        O.append(dict(o=h['onglet'],i=h['info'],m=h['moi'],adv=h['adv'],b=h['board'],bb=h.get('bb'),n=h.get('net_bb'),e=S))
     return dict(t=J['titre'],bilan=J.get('bilan'),c=J.get('consignes') or [],h=O)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('mains');p.add_argument('-o',default='replay.html');a=p.parse_args()

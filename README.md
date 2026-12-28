@@ -31,13 +31,20 @@ Tu peux joindre tout de suite l'export de tes mains Betclic ou Winamax (.zip ou 
 
 ### 1. Revoir mes mains
 
-<img src="images/replay.jpg" width="300" align="right" alt="Table de replay avec la question Payer 5 BB ou Me coucher">
+<img src="images/replay.jpg" width="300" align="right" alt="Table de replay avec la range estimée de l'adversaire à la river">
 
 Le coach choisit tes mains les plus instructives et les rejoue sur une table, avec voix et bruitages. Au moment clé, tu décides avant de voir la réponse. Chaque décision est notée : bien, correct ou à corriger, du préflop à la river.
 
-**À dire :** « Fais le replay de mes 5 mains les plus instructives. »
+Après le flop, le coach répond aussi à deux questions :
 
-**D'où viennent les avis :** charts préflop, calcul d'équité, solveur à deux joueurs, règles du cerveau.
+- **Qu'est-ce qu'il peut avoir ?** Ce que chaque check, mise ou relance retire de sa range
+- **Avec quoi il paie ?** Les mains visées, et la taille qui va avec
+
+Une barre en haut passe d'une main à l'autre, sans tout regarder dans l'ordre.
+
+**À dire :** « Fais le replay de mes 5 mains les plus instructives. » Ou : « Sur cette main, qu'est-ce qu'il peut avoir, et je mise combien ? »
+
+**D'où viennent les avis :** charts préflop, calcul d'équité, solveur à deux joueurs, règles du cerveau. La lecture de sa main est une estimation, réglée sur de vrais abattages à petites limites.
 
 <br clear="right">
 
