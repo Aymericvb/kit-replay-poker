@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz de lecture</title>
+<meta name="claude:search" content="Quiz de poker en mises en situation : des coups d'Expresso racontés rue par rue, où il faut deviner la main adverse, choisir l'action et la taille de mise. Chaque réponse est expliquée avec la range, qui paie et le calcul. Entraînement sur un tapis prune.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#8b3a80;--t2:#33142f;--pan:#1a1019;--li:#ffffff1f}main{display:grid;gap:14px;align-content:start}
+#top{display:flex;align-items:center;gap:10px;min-height:44px}#top b{flex:1;font:700 21px/1.1 var(--cond)}#pts{font:700 20px/1 var(--cond);color:var(--brass);white-space:nowrap}#ret{width:44px;padding:0;display:grid;place-items:center;flex:none}
+#bar{display:flex;gap:5px}#bar i{flex:1;height:6px;border-radius:3px;background:var(--li)}#bar .v2{background:var(--ok)}#bar .v1{background:var(--mid)}#bar .v0{background:var(--bad)}#bar .e{background:var(--brass)}
+#vue{display:grid;gap:14px}
+.tab{position:relative;margin:26px 12px 14px;padding:52px 14px 20px;border-radius:120px;display:grid;justify-items:center;gap:12px;background:radial-gradient(75% 65% at 50% 35%,var(--t),#4a1c44);border:3px solid #a87b32;outline:11px solid #2c1a12;box-shadow:0 18px 26px 10px #0008,inset 0 0 40px #210b1e}
+.lui{position:absolute;top:-30px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px}.dos{display:flex}.dos i{width:38px;height:53px;border-radius:5px;background:repeating-linear-gradient(45deg,#b8452f 0 4px,#98341f 4px 8px);border:3px solid #fff6e6;box-shadow:0 4px 7px #0007;display:grid;place-items:center;font:700 26px/1 var(--cond);font-style:normal;color:#fff}.dos i+i{margin-left:-12px;transform:rotate(8deg)}
+.act{font:700 17px/1.05 var(--cond);background:#fff6e6;color:#2b1228;border-radius:12px;padding:7px 11px;white-space:nowrap}
+.hd{display:flex;gap:5px;justify-content:center}.vid{width:50px;height:70px;border-radius:6px;border:1.5px dashed #ffffff3d}.moi .c{width:58px;height:81px;font-size:36px}.moi .c s{font-size:34px}
+.et{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font:600 17px/1.15 var(--cond);text-align:center}.et b{color:var(--brass)}
+.po{font:600 15px/1.2 var(--cond);color:#ffffffc9;text-align:center}
+.hi{display:grid;gap:8px}.hi>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.35;color:var(--soft)}.hi b{font:700 17px/1.3 var(--cond);color:var(--brass)}.hi .now{color:var(--ink)}
+#d{font:700 26px/1.12 var(--cond);margin:4px 0 0;text-wrap:balance}
+#rep{display:grid;gap:9px}#rep>div{border-radius:12px;background:var(--pan);box-shadow:inset 0 0 0 1px var(--li);overflow:hidden}#rep button{width:100%;min-height:54px;text-align:left;font-size:19px;padding:11px 14px;border-radius:12px;background:linear-gradient(#5b2d55,#401d3b);box-shadow:inset 0 1px 0 #ffffff2b}#rep button:disabled{opacity:1}
+#rep .fini button{background:none;box-shadow:none;min-height:0;padding:12px 14px 3px;display:flex;gap:9px;align-items:start;color:var(--q)}#rep .fini svg{flex:none;margin-top:0}#rep .fini p{padding:0 14px 12px 45px;font-size:16px;line-height:1.38}#rep .fini{box-shadow:inset 0 0 0 1px var(--li)}#rep .choisi{box-shadow:inset 0 0 0 2.5px var(--q)}#rep em{font:600 14px/1 var(--cond);margin-left:auto;flex:none;padding:4px 7px;border-radius:7px;background:#ffffff1a;color:var(--ink);white-space:nowrap}
+.pan{border-radius:14px;background:var(--pan);padding:16px 14px;box-shadow:inset 0 0 0 1px var(--li);display:grid;gap:13px;scroll-margin-top:8px;animation:u .25s}@keyframes u{from{opacity:0;transform:translateY(8px)}}.pan h2,.pan h3{margin:0}.pan h3{font:700 19px/1.15 var(--cond);color:var(--brass)}.pan>p{font-size:17px;line-height:1.45}.pan p strong{color:#fff}
+.vi{display:grid;gap:8px;border-top:1px solid var(--li);padding-top:13px}
+.ra{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr) 86px;gap:10px;align-items:center;font-size:15px;line-height:1.15}.ra u{position:relative;height:16px;border-radius:4px;background:#ffffff14;text-decoration:none;overflow:hidden}.ra u i{position:absolute;inset:0 auto 0 0}.ra .av{background:#ffffff38}.ra .ap{top:5px;bottom:0;background:var(--c,#d58bca)}.ra b{font:700 17px/1 var(--cond);text-align:right;white-space:nowrap}.ra b small{font-weight:500;font-size:15px;color:var(--soft)}
+.me{grid-template-columns:minmax(0,1fr) 34% 48px}.me u{height:12px}.me .ap{top:0}
+.ta{width:100%;border-collapse:collapse;font:600 17px/1.15 var(--cond)}.ta th{font:500 15px/1.1 var(--cond);color:var(--soft);text-align:right;padding:0 0 6px 6px;vertical-align:bottom}.ta td{padding:9px 0 9px 6px;text-align:right;border-top:1px solid var(--li)}.ta :is(td,th):first-child{text-align:left;padding-left:8px}.ta .top td{background:#5fd6a81f;color:#a9f0d4}
+.co{font:700 25px/1.2 var(--cond)}.co em{font-style:normal;color:var(--brass)}
+.si{display:grid;gap:9px}.si div{font-size:16px;line-height:1.4}.si b{display:block;font:700 17px/1.25 var(--cond);color:#eec3e6}
+.ret{border-radius:14px;padding:15px 16px;background:linear-gradient(#f3d58d,#cf9f49);color:#221503;font-size:18px;line-height:1.35;font-weight:500}.ret b{display:block;font:700 19px/1.2 var(--cond)}
+#men{display:grid;gap:8px}#men button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;min-height:58px;font-size:19px;padding:8px 12px;background:var(--pan);box-shadow:inset 0 0 0 1px var(--li)}#men .hd .c{background:#fff}#men small{font:500 15px/1 var(--cond);color:var(--soft);white-space:nowrap}#men .ok{color:var(--ok)}
+.act2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc{font:700 74px/1 var(--cond);color:var(--brass)}
+@media(min-width:700px){#rep.court{grid-template-columns:repeat(3,minmax(0,1fr))}.tab{margin-inline:60px}}
+</style>
+<div id="top"><button id="ret" aria-label="Retour à la liste des coups" hidden></button><b id="ti"></b><span id="pts"></span></div><div id="bar"></div><div id="vue"></div></main>
+<script>
+/*BASE_JS*/
+{
+const L=/*DONNEES*/null,V=$('vue'),NC={lire:'Lire sa main',agir:'Choisir l\'action',taille:'Choisir la taille'},RU={0:'Préflop',3:'Flop',4:'Turn',5:'River'},KE='quiz-lecture';
+let file,n,k,notes,meil={};try{meil=JSON.parse(localStorage.getItem(KE))||{}}catch(e){}
+const G=s=>X(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'),pc=v=>nf(v,0)+'\u00a0%',bb=v=>nf(v,2)+'\u00a0BB',va=h=>[...$('top').parentNode.querySelectorAll(h)];
+$('ret').innerHTML=I('M15 5l-7 7 7 7');
+const IC=['M6 6l12 12M18 6L6 18','M5 12h14','M5 13l5 5 9-11'],CO=['--bad','--mid','--ok'],MO=['Erreur','Acceptable','Meilleur choix'];
+const total=()=>notes.reduce((a,x)=>a+x.s,0);
+const barre=()=>{$('bar').innerHTML=file?file.flatMap((s,a)=>s.q.map((_,b)=>{const r=notes.find(x=>x.a==a&&x.b==b);return`<i class="${r?'v'+r.s:a==n&&b==k?'e':''}"></i>`})).join(''):'';$('pts').textContent=file&&notes.length?`${total()} pts`:''};
+const dos=`<div class="dos" aria-hidden="true"><i>?</i><i>?</i></div>`;
+const menu=()=>{file=null;barre();$('ret').hidden=true;$('ti').textContent='Quiz de lecture';const nq=L.reduce((a,s)=>a+s.q.length,0),faits=L.filter(s=>s.id in meil).length;
+ V.innerHTML=`<div class="tab"><div class="lui">${dos}<span class="act">Qu'est-ce que j'ai ?</span></div><h1 style="text-align:center">Devine sa main, puis choisis ta mise</h1><p class="et">${L.length} coups, ${nq} décisions, chaque réponse expliquée</p></div>
+ <div class="act2"><button class="gold big" id="cinq">5 coups au hasard</button><button class="big" id="tous">Les ${L.length} coups</button></div><p class="so">2 points pour le meilleur choix, 1 pour un choix acceptable. Coups inventés pour l'entraînement, en Expresso, montants en BB.</p>
+ <div id="men">${L.map((s,i)=>`<button data-i="${i}"><span class="hd">${s.moi.map(c=>card(c,'m')).join('')}</span><span>${X(s.titre)}</span><small class="${meil[s.id]==2*s.q.length?'ok':''}">${s.id in meil?`${meil[s.id]} sur ${2*s.q.length}`:`${s.q.length} questions`}</small></button>`).join('')}</div>`;
+ $('men').querySelectorAll('button').forEach(b=>b.onclick=()=>lancer([L[+b.dataset.i]]));$('tous').onclick=()=>lancer(L);
+ // on sert d'abord les coups jamais faits, puis les moins réussis
+ $('cinq').onclick=()=>lancer([...L].map(s=>[(s.id in meil?1+meil[s.id]/(2*s.q.length):0)+Math.random()*.5,s]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1]));scrollTo(0,0)};
+const lancer=f=>{file=f;n=k=0;notes=[];question()};
+const lecture=v=>`<div class="vi"><h3>${X(v.titre)}</h3>${v.rows.map(([l,a,b])=>`<div class="ra" style="--c:${b>a?'#e79bdb':'#8f6f8b'}"><span>${X(l)}</span><u><i class="av" style="width:${a}%"></i><i class="ap" style="width:${b}%"></i></u><b><small>${a} → </small>${pc(b)}</b></div>`).join('')}<p class="so">Bande pâle : avant. Bande de couleur : après. Estimation, pas un solveur.</p></div>`;
+const mesure=v=>`<div class="vi"><h3>${X(v.titre)}</h3>${v.rows.map(([l,a])=>`<div class="ra me"><span>${X(l)}</span><u><i class="ap" style="width:${a}%"></i></u><b>${pc(a)}</b></div>`).join('')}<p class="so">${X(v.note)}</p></div>`;
+const tailles=v=>{const m=Math.max(...v.rows.map(r=>r.d));return`<div class="vi"><h3>Ce que rapporte chaque taille</h3><table class="ta"><thead><tr><th>Mise</th><th>Il paie</th><th>Tu gagnes<br>s'il paie</th><th>Face<br>au check</th></tr></thead><tbody>${v.rows.map(r=>`<tr class="${r.d==m?'top':''}"><td>${r.s?bb(r.s)+(r.tapis?', tapis':''):'Check'}</td><td>${r.s?pc(r.paie):'–'}</td><td>${r.s?pc(r.e):'–'}</td><td>${r.s?(r.d>=0?'+':'−')+nf(Math.abs(r.d),1)+'\u00a0BB':'0'}</td></tr>`).join('')}</tbody></table><p class="so">${v.note?X(v.note)+' ':''}Estimation : elle ignore les relances et les mises suivantes.</p></div>`};
+const cote=v=>{const b=100*v.payer/(v.pot+v.payer);return`<div class="vi"><h3>Le prix</h3><p class="co">${nf(v.payer)} ÷ (${nf(v.pot)} + ${nf(v.payer)}) = <em>${pc(b)}</em></p>${v.eq==null?'':`<div class="ra me"><span>Il te faut</span><u><i class="ap" style="width:${b}%;background:var(--brass)"></i></u><b>${pc(b)}</b></div><div class="ra me"><span>Tu gagnes</span><u><i class="ap" style="width:${v.eq}%;background:var(${v.eq>b?'--ok':'--bad'})"></i></u><b>${pc(v.eq)}</b></div><p class="so">${X(v.lab)}</p>`}</div>`};
+const VI={lecture,mesure,tailles,cote};
+const question=()=>{const s=file[n],q=s.q[k],H=s.q.slice(0,k+1).flatMap((x,i)=>x.hist.map(l=>[...l,i==k])),neuf=H.some(l=>l[2]);barre();$('ret').hidden=false;$('ti').textContent=s.titre;
+ const lu=H[H.length-1][1],bu=q.payer?(/tapis/.test(lu)?'Tapis':'Mise '+bb(q.payer)):/il paie\.$/.test(lu)?'Paie':'Check';
+ const C=q.ch.map((c,i)=>[...c,i]);if(q.comp=='lire'&&!/%/.test(q.ch[0][0]))C.sort(()=>Math.random()-.5);
+ V.innerHTML=`<div class="tab"><div class="lui">${dos}<span class="act">${bu}</span></div><div class="hd">${[0,1,2,3,4].map(i=>i<q.b?card(s.board[i]):'<div class="vid"></div>').join('')}</div><div class="et"><span>Pot : <b>${bb(q.pot)}</b></span>${q.payer?`<span>À payer : <b>${bb(q.payer)}</b></span>`:''}</div><div class="hd moi">${s.moi.map(c=>card(c)).join('')}</div><div class="po">${X(s.pos)}<br>Tapis de départ : ${nf(s.eff)} BB</div></div>
+ <div class="hi">${H.map(([r,t,w])=>`<div class="${w||!neuf?'now':''}"><b>${X(r)}</b><span>${X(t)}</span></div>`).join('')}</div>
+ <h2 id="d" tabindex="-1">${X(q.d)}</h2><div id="rep" class="${C.every(c=>c[0].length<22)?'court':''}">${C.map(c=>`<div><button>${X(c[0])}</button></div>`).join('')}</div><div id="ap" aria-live="polite" style="display:grid;gap:14px"></div>`;
+ scrollTo(0,0);const D=[...$('rep').children];
+ D.forEach((d,j)=>d.firstChild.onclick=()=>{notes.push({a:n,b:k,s:C[j][1],c:q.comp});barre();$('rep').className='';
+  D.forEach((e,i)=>{const[t,g,p]=C[i];e.className='fini'+(i==j?' choisi':'');e.style.setProperty('--q',`var(${CO[g]})`);e.innerHTML=`<button disabled>${I(IC[g])}<span>${X(t)}</span><em>${i==j?'Ton choix':MO[g]}</em></button><p>${G(p)}</p>`});
+  const fin=k==s.q.length-1,der=fin&&n==file.length-1;
+  $('ap').innerHTML=`<section class="pan" id="pan"><h2>${['Pas cette fois','Acceptable, mais il y a mieux','Bien vu'][C[j][1]]}</h2>${q.ex.map(p=>`<p>${G(p)}</p>`).join('')}${q.vis.map(v=>VI[v.t](v)).join('')}${q.si.length?`<div class="vi si"><h3>Et si ?</h3>${q.si.map(([a,b])=>`<div><b>${X(a)}</b>${X(b)}</div>`).join('')}</div>`:''}<p class="so">Règle ${X(q.r)} du cerveau. Compétence : ${NC[q.comp].toLowerCase()}.</p></section>${fin?`<div class="ret"><b>À retenir de ce coup</b>${X(s.ret)}</div>`:''}<button class="gold big" id="su">${der?'Voir mon score':fin?'Coup suivant':'Suite du coup'}</button>`;
+  if(fin){const p=notes.filter(x=>x.a==n).reduce((a,x)=>a+x.s,0);meil[s.id]=Math.max(p,meil[s.id]||0);try{localStorage.setItem(KE,JSON.stringify(meil))}catch(e){}}
+  $('su').onclick=()=>{if(fin){n++;k=0}else k++;n<file.length?question():score()};$('d').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})});
+};
+const score=()=>{const m=2*notes.length,t=total(),F=file,R=F.filter((_,a)=>notes.some(x=>x.a==a&&x.s<2)),P=Object.keys(NC).map(c=>{const x=notes.filter(y=>y.c==c);return[c,x.reduce((a,y)=>a+y.s,0),2*x.length]}).filter(x=>x[2]),f=[...P].sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0];barre();$('ti').textContent='Ton score';
+ V.innerHTML=`<div class="tab"><div class="lui">${dos}</div><div class="sc">${t}/${m}</div><h2 style="text-align:center;margin:0">${t==m?'Sans faute.':t/m>=.75?'Solide. Reprends juste tes erreurs.':'Refais ces coups demain : la méthode vient avec la répétition.'}</h2></div>
+ <section class="pan"><h2>Par compétence</h2>${P.map(([c,a,b])=>`<div class="ra me"><span>${NC[c]}</span><u><i class="ap" style="width:${100*a/b}%;background:var(${a/b>=.75?'--ok':a/b>=.5?'--mid':'--bad'})"></i></u><b>${a}/${b}</b></div>`).join('')}${f[1]<f[2]?`<p>À travailler d'abord : <strong>${NC[f[0]].toLowerCase()}</strong>.</p>`:''}</section>
+ ${R.length?`<section class="pan"><h2>À reprendre</h2>${R.map(s=>`<p><strong>${X(s.titre)}.</strong> ${X(s.ret)}</p>`).join('')}</section><button class="gold big" id="re">Refaire ${R.length>1?`ces ${R.length} coups`:'ce coup'}</button>`:''}<button class="big" id="me">Choisir d'autres coups</button>`;
+ if($('re'))$('re').onclick=()=>lancer(R);$('me').onclick=menu;$('ret').hidden=false;scrollTo(0,0)};
+$('ret').onclick=menu;menu();
+}
+</script></body></html>

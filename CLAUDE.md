@@ -33,6 +33,7 @@ Si un export de mains est déjà joint, ajoute `--export EXPORT.zip` : le bilan,
 > 8. **Calculer une cote** : payer ou se coucher
 > 9. **Demander au solveur** : la meilleure stratégie sur une main
 > 10. **Consulter le cerveau** : toutes les règles, à chercher par mot
+> 11. **Faire le quiz** : devine sa main, puis choisis ta mise
 >
 > Réponds par un numéro ou avec tes mots. Si tu n'es pas Aymeric, dis-le : je n'utiliserai pas ses statistiques.
 
@@ -55,6 +56,7 @@ Chaque demande a **sa propre interface**. Fabrique-la avec la commande, vérifie
 | Étudier les adversaires | `python3 outils/interfaces.py adversaires --export E.zip -o adversaires.html` | Un ou deux ajustements concrets |
 | Leçon | `python3 outils/interfaces.py lecon --theme THEME -o lecon.html` | Le lien avec sa fuite principale |
 | Leçon sur ses erreurs | la même, avec `--theme mes-erreurs --export E.zip` | Pourquoi ces situations reviennent |
+| Quiz de lecture | `python3 outils/interfaces.py quiz -o quiz.html` | Après son score : la compétence à travailler. Nouveaux coups : ajoute-les dans `donnees/quiz.json`, puis lance `python3 outils/quiz.py` pour contrôler les chiffres |
 | Vérifier une range | `python3 outils/interfaces.py ranges -o ranges.html` | La réponse directe à sa question, d'abord |
 | Calculer une cote | `python3 outils/interfaces.py cote -o cote.html` | Le résultat de `outils/equite.py`, d'abord |
 | Demander au solveur | `solveur/solveur.py ... --bb 40 --json solution.json`, puis `python3 outils/interfaces.py solveur --solution solution.json -o solveur.html` | Les ranges que tu as supposées |

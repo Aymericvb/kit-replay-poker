@@ -1,0 +1,1400 @@
+[
+ {
+  "id": "premier",
+  "titre": "Il checke en premier",
+  "moi": "Jd 9c",
+  "board": "Jh 7c 3s",
+  "rg": "55-22,A5o-A2o,K9s-K2s,KTo-K2o,Q9s-Q2s,QTo-Q2o,J9s-J2s,JTo-J2o,T9s-T2s,T9o-T5o,98s-94s,98o-95o,87s-84s,87o-85o,76s-73s,76o-74o,65s-63s,65o-64o,54s-53s,54o,43s",
+  "pos": "Toi en petite blinde, en position",
+  "eff": 20,
+  "ret": "Un check en premier ne dit presque rien. Ne raye pas la top paire, et mise quand même pour la valeur.",
+  "q": [
+   {
+    "comp": "lire",
+    "b": 3,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Tu limpes, il checke."
+     ],
+     [
+      "Flop",
+      "Tu touches la paire de valets. Il parle en premier et il checke."
+     ]
+    ],
+    "pot": 2,
+    "payer": 0,
+    "d": "Que t'apprend son check ?",
+    "ch": [
+     [
+      "Il n'a pas de valet",
+      0,
+      "Trop fort. Parmi les mains montrées, il avait top paire ou mieux une fois sur six après ce check."
+     ],
+     [
+      "Presque rien",
+      2,
+      "Exact. Beaucoup de joueurs checkent ici avec toutes leurs mains, bonnes ou mauvaises, pour te laisser parler."
+     ],
+     [
+      "Il a sûrement un tirage",
+      0,
+      "Rien ne l'indique. Sur valet, sept, trois de trois couleurs, il n'y a presque aucun tirage."
+     ]
+    ],
+    "ex": [
+     "Demande-toi toujours : est-ce qu'il **avait l'occasion naturelle** de miser ? Ici, non. En parlant le premier, checker est l'habitude.",
+     "Compare avec un check **derrière toi** : là, il a vu ta faiblesse, il pouvait miser en dernier, et il a renoncé. Ce check-là parle beaucoup plus."
+    ],
+    "vis": [
+     {
+      "t": "mesure",
+      "titre": "Top paire ou mieux quand il checke le flop",
+      "rows": [
+       [
+        "Il checke en premier",
+        16
+       ],
+       [
+        "Il checke derrière toi",
+        8
+       ]
+      ],
+      "note": "Mains montrées par tes adversaires : 213 et 110 cas. Le second chiffre vient des pots limpés."
+     }
+    ],
+    "si": [
+     [
+      "S'il avait relancé avant le flop",
+      "Méfie-toi : dans les rares cas mesurés, son check cachait top paire ou mieux 5 fois sur 9."
+     ]
+    ],
+    "r": "LIR-13"
+   },
+   {
+    "comp": "agir",
+    "b": 3,
+    "hist": [],
+    "pot": 2,
+    "payer": 0,
+    "d": "Tu fais quoi avec ta paire de valets ?",
+    "ch": [
+     [
+      "Je checke pour le piéger",
+      0,
+      "Tu perds une mise. Il a surtout des mains faibles qui paient une fois maintenant et plus rien ensuite."
+     ],
+     [
+      "Je mise 1 BB pour faire payer ses 7, ses 3 et ses grosses cartes",
+      2,
+      "Oui. Tu sais quelles mains moins bonnes paient : c'est ça, une mise pour la valeur."
+     ],
+     [
+      "Je mise 1 BB pour faire coucher un meilleur valet",
+      0,
+      "Un meilleur valet ne se couche jamais pour 1 BB. La taille est bonne, la raison est fausse."
+     ]
+    ],
+    "ex": [
+     "La phrase à finir avant de miser : **« je mise tant parce que je veux que … paie »**. Ici : ses 7, ses 3, ses as et ses rois.",
+     "Tu gagnes environ 8 fois sur 10 contre toute sa range. Laisser une carte gratuite, c'est offrir une dame, un roi ou un as à ses grosses cartes."
+    ],
+    "vis": [
+     {
+      "t": "tailles",
+      "ligne": "flop check",
+      "b": 3,
+      "pot": 2,
+      "tapis": 19,
+      "s": [
+       0,
+       0.5,
+       1,
+       2
+      ],
+      "note": "Les tailles se valent presque. Le vrai écart est entre miser et checker."
+     }
+    ],
+    "si": [
+     [
+      "S'il relance ta mise",
+      "Ralentis : à ces limites, une relance au flop est top paire ou mieux 6 fois sur 10."
+     ]
+    ],
+    "r": "TAI-02"
+   }
+  ]
+ },
+ {
+  "id": "derriere",
+  "titre": "Il checke derrière toi",
+  "moi": "9c 7c",
+  "board": "Qh 7d 2s 4c",
+  "rg": "66-22,A9s-A2s,A7o-A2o,K9s-K2s,K9o-K4o,Q9s-Q4s,Q9o-Q7o,J9s-J6s,J9o-J8o,T9s-T7s,T9o-T8o,98s-96s,98o,87s-86s,87o,76s-75s,65s,54s",
+  "pos": "Toi en grosse blinde, hors de position",
+  "eff": 16,
+  "ret": "S'il renonce à miser en dernier, sa top paire devient rare. Ta paire moyenne devient une main de valeur.",
+  "q": [
+   {
+    "comp": "lire",
+    "b": 4,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Il limpe au bouton, tu checkes."
+     ],
+     [
+      "Flop",
+      "Dame, sept, deux. Tu checkes ta paire de 7. Il checke derrière."
+     ],
+     [
+      "Turn",
+      "Un quatre. À toi de parler."
+     ]
+    ],
+    "pot": 2,
+    "payer": 0,
+    "d": "Il lui reste combien de dames ?",
+    "ch": [
+     [
+      "Autant qu'avant",
+      0,
+      "Non. Avec une dame, il avait une bonne raison de miser après ton check."
+     ],
+     [
+      "Beaucoup moins, mais il en reste",
+      2,
+      "Oui. On réduit le tas, on ne le supprime pas."
+     ],
+     [
+      "Zéro, il l'aurait misée",
+      1,
+      "Bonne direction, mais trop sûr. Certains joueurs piègent, d'autres ont peur d'une petite dame. Garde-en quelques-unes."
+     ]
+    ],
+    "ex": [
+     "Refais le coup avec la main que tu crains. **Il a une dame, tu checkes : que fait-il ?** Le plus souvent, il mise. Il ne l'a pas fait.",
+     "Il lui reste surtout des mains vides et des hauteurs as. Ta paire de 7 bat presque tout ça."
+    ],
+    "vis": [
+     {
+      "t": "lecture",
+      "ligne": "flop check-derriere",
+      "b": 3,
+      "titre": "Au flop, avant et après son check"
+     },
+     {
+      "t": "mesure",
+      "titre": "Ce qu'il montre après ce check",
+      "rows": [
+       [
+        "Hauteur as ou rien",
+        81
+       ],
+       [
+        "Paire plus petite",
+        9
+       ],
+       [
+        "Top paire ou mieux",
+        8
+       ]
+      ],
+      "note": "110 mains montrées par tes adversaires."
+     }
+    ],
+    "si": [
+     [
+      "S'il avait checké en premier",
+      "Cette lecture ne marche plus : le check ne trierait presque rien."
+     ]
+    ],
+    "r": "LIR-24"
+   },
+   {
+    "comp": "taille",
+    "b": 4,
+    "hist": [],
+    "pot": 2,
+    "payer": 0,
+    "d": "Et maintenant ?",
+    "ch": [
+     [
+      "Je checke, ma paire est moyenne",
+      0,
+      "Elle était moyenne au flop. Après son check, tu es devant environ 8 fois sur 10 : fais payer."
+     ],
+     [
+      "Je mise 1 BB : ses 4, ses 2 et ses as peuvent payer",
+      2,
+      "Oui. La mise est assez petite pour garder des mains moins bonnes, et elle fait payer leurs cartes à venir."
+     ],
+     [
+      "Je mise 1 BB pour faire coucher une dame",
+      0,
+      "Une dame ne se couche pas pour 1 BB. La mise est bonne, mais elle vise les mains que tu bats."
+     ]
+    ],
+    "ex": [
+     "Ta main n'a pas changé, c'est **sa range** qui a changé. C'est elle qui décide si tu mises.",
+     "À cette taille il se couche souvent. C'est bien aussi : ses mains vides ont presque toutes une carte au-dessus de ton 7."
+    ],
+    "vis": [
+     {
+      "t": "tailles",
+      "ligne": "flop check-derriere",
+      "b": 4,
+      "pot": 2,
+      "tapis": 15,
+      "s": [
+       0,
+       0.5,
+       1,
+       1.5
+      ],
+      "note": ""
+     }
+    ],
+    "si": [
+     [
+      "S'il paie et qu'un roi tombe à la river",
+      "Checke. Les mains qui paient deux fois te battent plus souvent."
+     ]
+    ],
+    "r": "LIR-12"
+   }
+  ]
+ },
+ {
+  "id": "kq",
+  "titre": "Top paire, il a déjà payé",
+  "moi": "Kd Qs",
+  "board": "Ks 8h 5d 3c",
+  "rg": "66-22,A9s-A2s,A8o-A2o,K9s-K2s,KJo-K5o,QTs-Q2s,QJo-Q7o,J9s-J5s,JTo-J8o,T9s-T6s,T9o-T8o,98s-96s,98o,87s-85s,87o,76s-74s,65s-64s,54s",
+  "pos": "Toi au bouton, en position",
+  "eff": 20,
+  "ret": "Vise ses paires : elles paient une mise moyenne à la turn. Checker leur offre une carte.",
+  "q": [
+   {
+    "comp": "lire",
+    "b": 4,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Tu relances à 2 BB, il paie."
+     ],
+     [
+      "Flop",
+      "Il checke, tu mises 2 BB, il paie."
+     ],
+     [
+      "Turn",
+      "Un trois. Il checke."
+     ]
+    ],
+    "pot": 8,
+    "payer": 0,
+    "d": "Quel tas est le plus gros dans sa range ?",
+    "ch": [
+     [
+      "Les mains vides",
+      0,
+      "Une bonne partie s'est couchée au flop. Il en reste, mais ce n'est plus le plus gros tas."
+     ],
+     [
+      "Les rois et mieux",
+      0,
+      "Il y en a peu : tu tiens déjà un roi et il y en a un sur le tableau. Il n'en reste que deux."
+     ],
+     [
+      "Les paires plus petites : 8, 5, petites paires",
+      2,
+      "Oui, plus de 4 mains sur 10. C'est ce tas que tu vas viser."
+     ]
+    ],
+    "ex": [
+     "Une mise de la moitié du pot fait coucher les mains sans rien. Ses **paires de 8 et de 5** restent, avec quelques as.",
+     "Compte aussi les cartes : **un roi dans ta main, un sur le tableau, deux dans le paquet**. Il a donc rarement un roi."
+    ],
+    "vis": [
+     {
+      "t": "lecture",
+      "ligne": "flop check, flop paie .5",
+      "b": 3,
+      "titre": "Au flop, avant et après son call"
+     }
+    ],
+    "si": [
+     [
+      "S'il avait relancé au flop",
+      "Tout change : à ces limites, c'est top paire ou mieux 6 fois sur 10."
+     ]
+    ],
+    "r": "LIR-09"
+   },
+   {
+    "comp": "taille",
+    "b": 4,
+    "hist": [],
+    "pot": 8,
+    "payer": 0,
+    "d": "Quelle mise à la turn ?",
+    "ch": [
+     [
+      "Je checke",
+      0,
+      "Tu laisses 2 BB ou plus sur la table, et une carte gratuite à ses as et à ses paires."
+     ],
+     [
+      "2 BB",
+      1,
+      "Mieux que checker, mais trop petit. Ses paires de 8 paient aussi une mise plus chère."
+     ],
+     [
+      "5 BB",
+      2,
+      "Oui. Ses paires paient encore une fois sur deux ou plus, et elles paient cher."
+     ]
+    ],
+    "ex": [
+     "Ses paires pensent souvent être devant ou veulent voir la river. **Fais-leur payer le prix tant qu'elles y croient.**",
+     "L'estimation monte encore avec le tapis, mais elle ignore les relances et la mise que tu peux faire à la river. 5 BB prépare un tapis confortable ensuite."
+    ],
+    "vis": [
+     {
+      "t": "tailles",
+      "ligne": "flop check, flop paie .5, turn check",
+      "b": 4,
+      "pot": 8,
+      "tapis": 16,
+      "s": [
+       0,
+       2,
+       5
+      ],
+      "note": ""
+     }
+    ],
+    "si": [
+     [
+      "Si la turn complète une couleur",
+      "Mise plus petit ou checke : moins de paires paient, et plus de mains te battent."
+     ]
+    ],
+    "r": "TAI-02"
+   }
+  ]
+ },
+ {
+  "id": "quinte",
+  "titre": "La carte qui double",
+  "moi": "6d 4d",
+  "board": "Kc 5h 3s 7d Kh",
+  "rg": "66-22,A9s-A2s,A8o-A2o,K9s-K2s,KJo-K5o,QTs-Q2s,QJo-Q7o,J9s-J5s,JTo-J8o,T9s-T6s,T9o-T8o,98s-96s,98o,87s-85s,87o,76s-74s,65s-64s,54s",
+  "pos": "Toi au bouton, en position",
+  "eff": 25,
+  "ret": "Quand son tas principal devient un brelan, il paie tout : mise très cher.",
+  "q": [
+   {
+    "comp": "lire",
+    "b": 5,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Tu relances à 2 BB, il paie."
+     ],
+     [
+      "Flop",
+      "Roi, cinq, trois. Il checke, tu mises 2 BB avec ton tirage, il paie."
+     ],
+     [
+      "Turn",
+      "Un sept : tu as la quinte. Il checke, tu mises 6 BB, il paie."
+     ],
+     [
+      "River",
+      "Un deuxième roi. Il checke."
+     ]
+    ],
+    "pot": 20,
+    "payer": 0,
+    "d": "Que fait ce deuxième roi à ses mains ?",
+    "ch": [
+     [
+      "Il me fait peur, il a un full",
+      0,
+      "C'est possible mais rare : il lui faudrait roi-sept, roi-cinq, roi-trois ou une petite paire devenue brelan au flop."
+     ],
+     [
+      "Ses rois deviennent des brelans qui ne se couchent plus",
+      2,
+      "Exactement. Il a payé deux fois : ses rois sont encore là, et ils viennent de s'améliorer sans te battre."
+     ],
+     [
+      "Rien, la carte est neutre",
+      0,
+      "Elle change tout pour ta taille : une main qui paie cher vient d'apparaître."
+     ]
+    ],
+    "ex": [
+     "Il a payé deux mises. Un roi aurait **exactement joué comme ça**. Avant la river, c'était une top paire. Maintenant c'est un brelan.",
+     "Ta quinte bat ces brelans. Seuls les fulls te battent, et il y en a peu. Tu gagnes plus de 9 fois sur 10 contre toute sa range."
+    ],
+    "vis": [
+     {
+      "t": "lecture",
+      "ligne": "flop check, flop paie .5, turn check, turn paie .75",
+      "b": 4,
+      "titre": "À la turn, avant et après son call"
+     }
+    ],
+    "si": [
+     [
+      "Si la river était un 8",
+      "Ta quinte tient encore, mais ses rois restent de simples paires : ils paient moins cher."
+     ]
+    ],
+    "r": "RAI-02"
+   },
+   {
+    "comp": "taille",
+    "b": 5,
+    "hist": [],
+    "pot": 20,
+    "payer": 0,
+    "d": "Il te reste 15 BB. Tu mises combien ?",
+    "ch": [
+     [
+      "Je checke, je suis content",
+      0,
+      "Tu ne gagnes que le pot actuel avec une main presque imbattable."
+     ],
+     [
+      "5 BB pour être sûr d'être payé",
+      0,
+      "Le piège classique. Ses brelans auraient payé 15 BB aussi bien que 5 : tu perds 10 BB à chaque fois."
+     ],
+     [
+      "Tapis, 15 BB",
+      2,
+      "Oui. Tu perds quelques petites paires, mais tu prends tout à ses brelans."
+     ]
+    ],
+    "ex": [
+     "Regarde **qui paie**, pas combien de fois. À 5 BB, il paie plus souvent. À 15 BB, il paie moins, mais chaque call vaut trois fois plus.",
+     "C'est la même idée que ta quinte avec QTo : l'as avait doublé, et ses as payaient toutes les tailles."
+    ],
+    "vis": [
+     {
+      "t": "tailles",
+      "ligne": "flop check, flop paie .5, turn check, turn paie .75, river check",
+      "b": 5,
+      "pot": 20,
+      "tapis": 15,
+      "s": [
+       0,
+       5,
+       10,
+       15
+      ],
+      "note": ""
+     }
+    ],
+    "si": [
+     [
+      "S'il lui restait surtout des petites paires",
+      "Une mise moyenne serait meilleure : le tapis les ferait toutes coucher."
+     ]
+    ],
+    "r": "TAI-01"
+   }
+  ]
+ },
+ {
+  "id": "rois",
+  "titre": "Une grosse paire, un flop dangereux",
+  "moi": "Kd Kc",
+  "board": "Th 9h 5s 2c 3d",
+  "rg": "66-22,A9s-A2s,A8o-A2o,K9s-K2s,KJo-K5o,QTs-Q2s,QJo-Q7o,J9s-J5s,JTo-J8o,T9s-T6s,T9o-T8o,98s-96s,98o,87s-85s,87o,76s-74s,65s-64s,54s",
+  "pos": "Toi au bouton, en position",
+  "eff": 20,
+  "ret": "Un tirage paie avant la river, jamais après. Fais-le payer tôt, puis vise les paires.",
+  "q": [
+   {
+    "comp": "taille",
+    "b": 3,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Tu relances à 2 BB, il paie."
+     ],
+     [
+      "Flop",
+      "Dix, neuf, cinq, avec deux cœurs. Il checke."
+     ]
+    ],
+    "pot": 4,
+    "payer": 0,
+    "d": "Quelle mise avec tes rois ?",
+    "ch": [
+     [
+      "Je checke pour le piéger",
+      0,
+      "Le pire choix ici. Cœurs, 8, valet, dame : trop de cartes peuvent te faire perdre ou tuer l'action."
+     ],
+     [
+      "1 BB",
+      1,
+      "Tu prends un peu de valeur, mais un tirage est ravi de payer ce prix."
+     ],
+     [
+      "2,65 BB, les deux tiers du pot",
+      2,
+      "Oui. Ses tirages, ses 10 et ses 9 paient encore, et ils paient le vrai prix."
+     ]
+    ],
+    "ex": [
+     "Compte ce qui peut payer : **des 10, des 9, des 5, des tirages couleur, des tirages quinte**. Ce flop touche beaucoup sa range.",
+     "Un tirage couleur touche environ une fois sur cinq à la carte suivante. Face à une mise des deux tiers du pot, il lui faut 29 % : sur la prochaine carte seule, il paie trop cher."
+    ],
+    "vis": [
+     {
+      "t": "tailles",
+      "ligne": "flop check",
+      "b": 3,
+      "pot": 4,
+      "tapis": 18,
+      "s": [
+       0,
+       1,
+       2.65
+      ],
+      "note": ""
+     }
+    ],
+    "si": [
+     [
+      "Sur un flop roi, sept, deux de trois couleurs",
+      "Une petite mise suffit : il n'a presque aucun tirage à faire payer."
+     ]
+    ],
+    "r": "TAI-04"
+   },
+   {
+    "comp": "agir",
+    "b": 4,
+    "hist": [
+     [
+      "Flop",
+      "Tu mises 2,65 BB, il paie."
+     ],
+     [
+      "Turn",
+      "Un deux noir. Il checke."
+     ]
+    ],
+    "pot": 9.3,
+    "payer": 0,
+    "d": "La turn ne change rien. Tu continues ?",
+    "ch": [
+     [
+      "Je checke pour cacher ma main",
+      0,
+      "C'est la dernière rue où ses tirages paient. Après la river ratée, ils ne donnent plus rien."
+     ],
+     [
+      "Je mise la moitié du pot ou plus",
+      2,
+      "Oui. Environ une main sur cinq est encore en tirage, et ses paires paient aussi."
+     ]
+    ],
+    "ex": [
+     "Une carte neutre est **ta meilleure amie** : tu gagnais, tu gagnes toujours, et il a une chance de moins de toucher.",
+     "S'il avait un brelan ou deux paires, il aurait souvent relancé sur ce flop pour se protéger. Tes rois sont donc presque toujours devant."
+    ],
+    "vis": [
+     {
+      "t": "lecture",
+      "ligne": "flop check, flop paie .66",
+      "b": 3,
+      "titre": "Au flop, avant et après son call"
+     },
+     {
+      "t": "tailles",
+      "ligne": "flop check, flop paie .66, turn check",
+      "b": 4,
+      "pot": 9.3,
+      "tapis": 15.35,
+      "s": [
+       0,
+       2.3,
+       4.65,
+       6.1
+      ],
+      "note": ""
+     }
+    ],
+    "si": [
+     [
+      "Si la turn est un cœur ou un 8",
+      "Prudence : le tirage est rentré. Checke plus souvent, ou mise petit."
+     ]
+    ],
+    "r": "LIR-08"
+   },
+   {
+    "comp": "lire",
+    "b": 5,
+    "hist": [
+     [
+      "Turn",
+      "Tu mises 4,65 BB, il paie."
+     ],
+     [
+      "River",
+      "Un trois noir. Tous les tirages sont ratés. Il checke."
+     ]
+    ],
+    "pot": 18.6,
+    "payer": 0,
+    "d": "Il te reste 10,7 BB. Qui peux-tu encore faire payer ?",
+    "ch": [
+     [
+      "Ses tirages ratés",
+      0,
+      "Non. Un tirage raté se couche à toutes les tailles : tu ne peux plus rien lui prendre."
+     ],
+     [
+      "Ses 10 et ses 9",
+      2,
+      "Oui. Ce sont eux que tu vises, et tu peux miser tout ton tapis."
+     ],
+     [
+      "Personne, je checke",
+      0,
+      "Tu bats plus de 9 mains sur 10. Checker laisse des BB à toutes ses paires."
+     ]
+    ],
+    "ex": [
+     "Oublie les tirages : **choisis ta taille pour ses paires**. Elles ont payé deux fois, et elles voient bien que tu peux avoir raté, toi aussi.",
+     "Ton tapis fait à peine plus de la moitié du pot. C'est un prix normal pour une paire de 10."
+    ],
+    "vis": [
+     {
+      "t": "tailles",
+      "ligne": "flop check, flop paie .66, turn check, turn paie .5, river check",
+      "b": 5,
+      "pot": 18.6,
+      "tapis": 10.7,
+      "s": [
+       0,
+       4.65,
+       10.7
+      ],
+      "note": ""
+     }
+    ],
+    "si": [
+     [
+      "Si la river était le 8 de cœur",
+      "La couleur et des quintes arrivent. Une mise vise encore ses paires, mais un tapis en face devient un fold."
+     ]
+    ],
+    "r": "TAI-05"
+   }
+  ]
+ },
+ {
+  "id": "rate",
+  "titre": "Ton tirage est raté",
+  "moi": "Qs Js",
+  "board": "Kd 8s 4s 2h 6c",
+  "rg": "66-22,A9s-A2s,A8o-A2o,K9s-K2s,KJo-K5o,QTs-Q2s,QJo-Q7o,J9s-J5s,JTo-J8o,T9s-T6s,T9o-T8o,98s-96s,98o,87s-85s,87o,76s-74s,65s-64s,54s",
+  "pos": "Toi au bouton, en position",
+  "eff": 20,
+  "ret": "Avant de bluffer, nomme les mains qui se couchent. Un petit bluff ne fait coucher personne.",
+  "q": [
+   {
+    "comp": "lire",
+    "b": 5,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Tu relances à 2 BB, il paie."
+     ],
+     [
+      "Flop",
+      "Roi, huit, quatre, deux piques. Tu mises 2 BB avec ton tirage couleur, il paie."
+     ],
+     [
+      "Turn",
+      "Un deux. Tu mises 4,8 BB, il paie."
+     ],
+     [
+      "River",
+      "Un six. Tu n'as rien. Il checke."
+     ]
+    ],
+    "pot": 17.6,
+    "payer": 0,
+    "d": "Il a payé deux fois. Il lui reste surtout quoi ?",
+    "ch": [
+     [
+      "Des paires qui n'aiment pas se coucher",
+      2,
+      "Oui. Une grande partie de sa range a au moins une paire, et elle a déjà payé deux mises."
+     ],
+     [
+      "Des tirages ratés comme moi",
+      0,
+      "Il y en a peu, et tu tiens toi-même deux piques : il lui en reste moins."
+     ],
+     [
+      "Du vent, il checke",
+      0,
+      "Les mains vides sont parties sur tes deux mises. Son check veut surtout dire « je te laisse parler »."
+     ]
+    ],
+    "ex": [
+     "Chaque call **durcit** sa range. Après deux mises payées, bluffer revient à demander à une paire de se coucher. Tes adversaires le font peu.",
+     "Tes piques comptent aussi : ils bloquent les tirages ratés, donc les mains que tu voudrais voir en face."
+    ],
+    "vis": [
+     {
+      "t": "lecture",
+      "ligne": "flop check, flop paie .5, turn check, turn paie .6",
+      "b": 4,
+      "titre": "À la turn, avant et après son call"
+     }
+    ],
+    "si": [
+     [
+      "S'il avait checké deux fois sans jamais payer",
+      "Là, un bluff serait bien meilleur : sa range serait pleine de mains vides."
+     ]
+    ],
+    "r": "LIR-23"
+   },
+   {
+    "comp": "agir",
+    "b": 5,
+    "hist": [],
+    "pot": 17.6,
+    "payer": 0,
+    "d": "Il te reste 11,2 BB. Tu fais quoi ?",
+    "ch": [
+     [
+      "Je checke et j'abandonne",
+      2,
+      "Oui. C'est le choix simple et solide contre un joueur qui paie."
+     ],
+     [
+      "Petit bluff de 4,4 BB",
+      0,
+      "Le pire choix. Il faut 20 % de folds, et il se couche moins souvent que ça."
+     ],
+     [
+      "Tapis, 11,2 BB",
+      1,
+      "Défendable. Il faut 39 % de folds, et l'estimation est juste au-dessus. Contre un joueur qui paie trop, tu perds."
+     ]
+    ],
+    "ex": [
+     "Un bluff doit faire coucher **une main précise**. À 4,4 BB, toutes ses paires paient : la mise ne vise personne.",
+     "Folds nécessaires = mise ÷ (pot + mise). Pour 4,4 BB : 4,4 ÷ 22 = **20 %**. Pour 11,2 BB : 11,2 ÷ 28,8 = **39 %**."
+    ],
+    "vis": [
+     {
+      "t": "tailles",
+      "ligne": "flop check, flop paie .5, turn check, turn paie .6, river check",
+      "b": 5,
+      "pot": 17.6,
+      "tapis": 11.2,
+      "s": [
+       0,
+       4.4,
+       11.2
+      ],
+      "note": "Tapis et check sont proches. L'estimation suppose un joueur moyen, pas un joueur qui paie tout."
+     }
+    ],
+    "si": [
+     [
+      "Contre un très bon joueur",
+      "Le tapis devient meilleur : il sait coucher ses 8 et ses 4."
+     ],
+     [
+      "Si la river était un as",
+      "Ton bluff serait plus crédible : l'as fait peur à ses rois et à ses 8."
+     ]
+    ],
+    "r": "TAI-06"
+   }
+  ]
+ },
+ {
+  "id": "reveil",
+  "titre": "Le joueur passif se réveille",
+  "moi": "Ad 3c",
+  "board": "Qd 8s 3h 5d Jc",
+  "rg": "66-22,A9s-A2s,A7o-A2o,K9s-K2s,K9o-K4o,Q9s-Q4s,Q9o-Q7o,J9s-J6s,J9o-J8o,T9s-T7s,T9o-T8o,98s-96s,98o,87s-86s,87o,76s-75s,65s,54s",
+  "pos": "Toi en grosse blinde, hors de position",
+  "eff": 16,
+  "ret": "Un joueur passif qui mise gros à la river a une vraie main 6 fois sur 10. Il te faut plus qu'une petite paire.",
+  "q": [
+   {
+    "comp": "agir",
+    "b": 5,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Il limpe au bouton, tu checkes."
+     ],
+     [
+      "Flop",
+      "Dame, huit, trois. Tu checkes, il checke."
+     ],
+     [
+      "Turn",
+      "Un cinq. Tu checkes, il checke."
+     ],
+     [
+      "River",
+      "Un valet. Tu checkes. Il mise 2 BB, la taille du pot."
+     ]
+    ],
+    "pot": 4,
+    "payer": 2,
+    "d": "Combien de fois dois-tu gagner pour payer ?",
+    "ch": [
+     [
+      "25 %",
+      0,
+      "C'est le prix d'une mise de la moitié du pot."
+     ],
+     [
+      "33 %",
+      2,
+      "Oui : 2 ÷ (4 + 2) = 33 %."
+     ],
+     [
+      "50 %",
+      0,
+      "C'est l'erreur la plus courante : on oublie que le pot est déjà là."
+     ]
+    ],
+    "ex": [
+     "La formule : **ce que tu paies ÷ le pot final**. Le pot contient déjà 4 BB avec sa mise. Tu ajoutes 2 BB, donc 6 BB au total.",
+     "À retenir : quart de pot 17 %, tiers 20 %, moitié 25 %, pot 33 %."
+    ],
+    "vis": [
+     {
+      "t": "cote",
+      "payer": 2,
+      "pot": 4,
+      "eq": null,
+      "lab": "",
+      "note": ""
+     }
+    ],
+    "si": [],
+    "r": "EQT-02"
+   },
+   {
+    "comp": "lire",
+    "b": 5,
+    "hist": [],
+    "pot": 4,
+    "payer": 2,
+    "d": "Tu paies avec ta paire de 3 ?",
+    "ch": [
+     [
+      "Oui, il a checké deux fois, il n'a rien",
+      0,
+      "Logique mais faux dans les chiffres. Dans la moitié de ces cas, il vient de toucher sa main à la turn ou à la river."
+     ],
+     [
+      "Non, je me couche",
+      2,
+      "Oui. Tu ne bats que ses bluffs, et il n'en a pas assez."
+     ],
+     [
+      "Je relance à tapis en bluff",
+      0,
+      "Tu ferais coucher les mains que tu bats, et les autres paieraient."
+     ]
+    ],
+    "ex": [
+     "Ta paire de 3 est un **attrape-bluff** : elle ne bat aucune main qu'il mise pour la valeur. Seule compte la part de bluffs.",
+     "Quand un joueur passif mise la river, il montre 18 % de mains vides. Il t'en faut 33 %. Ses petites paires misées te battent aussi.",
+     "Regarde les dernières cartes : le **valet** complète ses mains comme valet-huit, valet-neuf ou valet-sept."
+    ],
+    "vis": [
+     {
+      "t": "mesure",
+      "titre": "Ce qu'il a quand il se réveille à la river",
+      "rows": [
+       [
+        "Top paire ou mieux",
+        60
+       ],
+       [
+        "Paire plus petite",
+        22
+       ],
+       [
+        "Hauteur as ou rien",
+        18
+       ]
+      ],
+      "note": "40 cas chez tes adversaires : une direction, pas un chiffre exact."
+     },
+     {
+      "t": "cote",
+      "payer": 2,
+      "pot": 4,
+      "eq": 27,
+      "lab": "Estimation de l'outil",
+      "note": ""
+     }
+    ],
+    "si": [
+     [
+      "S'il mise seulement 0,5 BB",
+      "Il ne faut plus que 17 %. Payer devient raisonnable."
+     ],
+     [
+      "Si tu avais une paire de dames",
+      "Tu paies : tu bats ses valets et ses petites paires."
+     ]
+    ],
+    "r": "LIR-25"
+   }
+  ]
+ },
+ {
+  "id": "trois10",
+  "titre": "Trois dix sur le tableau",
+  "moi": "Ah 6c",
+  "board": "Tc 6d 3h Ts Th",
+  "rg": "99-22,A9s-A2s,A7o-A2o,K9s-K2s,K9o-K4o,Q9s-Q4s,Q9o-Q7o,J9s-J6s,J9o-J8o,T9s-T7s,T9o-T8o,98s-96s,98o,87s-86s,87o,76s-75s,65s,54s",
+  "pos": "Toi en grosse blinde, hors de position",
+  "eff": 9,
+  "ret": "Compte ce qui te bat vraiment avant d'avoir peur du tapis.",
+  "q": [
+   {
+    "comp": "lire",
+    "b": 5,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Il limpe au bouton, tu checkes."
+     ],
+     [
+      "Flop",
+      "Dix, six, trois. Tu checkes ta paire de 6, il checke."
+     ],
+     [
+      "Turn",
+      "Un deuxième dix. Check, check."
+     ],
+     [
+      "River",
+      "Un troisième dix. Tu checkes. Il fait tapis pour 8 BB dans un pot de 2 BB."
+     ]
+    ],
+    "pot": 10,
+    "payer": 8,
+    "d": "Tu as un full : dix par les 6. Qu'est-ce qui te bat ?",
+    "ch": [
+     [
+      "Seulement le dernier dix",
+      1,
+      "Il te bat, mais tu oublies les paires plus grosses que 6 : elles font aussi un full, plus haut que le tien."
+     ],
+     [
+      "Le dernier dix, ou une paire au-dessus de 6",
+      2,
+      "Oui, c'est la liste complète. Et elle est courte."
+     ],
+     [
+      "Toute main avec un as",
+      0,
+      "Non. As-roi n'a qu'un brelan de dix. Ton full le bat."
+     ]
+    ],
+    "ex": [
+     "Trois dix sur le tableau transforment **n'importe quelle paire en full**. La vraie question est donc : a-t-il une paire plus grosse que la tienne ?",
+     "**Le dernier dix :** il en reste un seul dans le paquet. Et s'il l'avait eu au flop, il avait une top paire et il pouvait la miser. Il a checké.",
+     "**Une grosse paire :** il l'aurait relancée ou poussée avant le flop, le plus souvent."
+    ],
+    "vis": [
+     {
+      "t": "mesure",
+      "titre": "Chance qu'il ait un dix, avant de regarder ses actions",
+      "rows": [
+       [
+        "Un seul 10 visible",
+        13
+       ],
+       [
+        "Deux 10 visibles",
+        9
+       ],
+       [
+        "Trois 10 visibles",
+        4
+       ]
+      ],
+      "note": "Calcul exact, cartes restantes. Son check au flop réduit encore ces chances."
+     }
+    ],
+    "si": [],
+    "r": "LIR-19"
+   },
+   {
+    "comp": "agir",
+    "b": 5,
+    "hist": [],
+    "pot": 10,
+    "payer": 8,
+    "d": "Tu paies 8 BB ?",
+    "ch": [
+     [
+      "Oui",
+      2,
+      "Oui. Il te faut 44 % et tu gagnes bien plus souvent."
+     ],
+     [
+      "Non, un tapis pareil, c'est le dix",
+      0,
+      "C'est la peur qui parle. Le dix est la main la plus rare ici."
+     ]
+    ],
+    "ex": [
+     "Le prix : 8 ÷ (10 + 8) = **44 %**. L'estimation te donne environ 86 %.",
+     "**Fais le test pessimiste.** Même si les mains qui te battent étaient trois fois plus fréquentes, tu gagnerais encore plus d'une fois sur deux. Quand la décision tient avec une hypothèse défavorable, elle est solide."
+    ],
+    "vis": [
+     {
+      "t": "cote",
+      "payer": 8,
+      "pot": 10,
+      "eq": 86,
+      "lab": "Estimation de l'outil",
+      "note": ""
+     }
+    ],
+    "si": [
+     [
+      "Si tu avais une paire de 3",
+      "Le call devient moins confortable : ses 6 et toutes les paires au-dessus te battent."
+     ],
+     [
+      "S'il avait misé le flop et la turn",
+      "Le dix redevient très possible. La décision serait bien plus serrée."
+     ]
+    ],
+    "r": "LIR-04"
+   }
+  ]
+ },
+ {
+  "id": "mince",
+  "titre": "Une petite mise, puis un tapis",
+  "moi": "9s 8s",
+  "board": "Kc 9d 5h 2s 3d",
+  "rg": "66-22,A9s-A2s,A8o-A2o,K9s-K2s,KJo-K5o,QTs-Q2s,QJo-Q7o,J9s-J5s,JTo-J8o,T9s-T6s,T9o-T8o,98s-96s,98o,87s-85s,87o,76s-74s,65s-64s,54s",
+  "pos": "Toi au bouton, en position",
+  "eff": 20,
+  "ret": "Tu peux miser petit pour la valeur, puis te coucher face à une relance. Les deux vont ensemble.",
+  "q": [
+   {
+    "comp": "taille",
+    "b": 5,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Tu relances à 2 BB, il paie."
+     ],
+     [
+      "Flop",
+      "Roi, neuf, cinq. Il checke, tu mises 1,35 BB, il paie."
+     ],
+     [
+      "Turn",
+      "Un deux. Check, check."
+     ],
+     [
+      "River",
+      "Un trois. Il checke encore."
+     ]
+    ],
+    "pot": 6.7,
+    "payer": 0,
+    "d": "Tu as la deuxième paire. Tu fais quoi ?",
+    "ch": [
+     [
+      "Je checke",
+      1,
+      "Correct et sans risque. Tu laisses juste un peu de valeur à ses 5 et à ses petites paires."
+     ],
+     [
+      "Je mise 1,7 BB",
+      2,
+      "Oui. À ce prix, des 5, des petites paires et parfois un as paient encore."
+     ],
+     [
+      "Je mise 6,7 BB, le pot",
+      0,
+      "Trop cher. Presque toutes les mains que tu bats se couchent, et ses rois paient."
+     ]
+    ],
+    "ex": [
+     "C'est une **mise mince** : tu veux être payé par un peu moins bon. Plus tu mises, plus les mains moins bonnes disparaissent.",
+     "Regarde la colonne « tu gagnes » : à 1,7 BB tu es devant plus d'une fois sur deux quand il paie. À 6,7 BB, tu ne l'es plus."
+    ],
+    "vis": [
+     {
+      "t": "tailles",
+      "ligne": "flop check, flop paie .33, turn check, river check",
+      "b": 5,
+      "pot": 6.7,
+      "tapis": 16.65,
+      "s": [
+       0,
+       1.7,
+       3.35,
+       6.7
+      ],
+      "note": "Les écarts sont petits : le check n'est pas une faute."
+     }
+    ],
+    "si": [
+     [
+      "Si tu avais un roi avec un bon kicker",
+      "Mise plus gros : ses 9 et ses 5 paient, et tu bats aussi ses petits rois."
+     ]
+    ],
+    "r": "TAI-03"
+   },
+   {
+    "comp": "lire",
+    "b": 5,
+    "hist": [
+     [
+      "River",
+      "Tu mises 1,7 BB. Il fait tapis : 15 BB de plus à payer."
+     ]
+    ],
+    "pot": 25,
+    "payer": 15,
+    "d": "Et maintenant ?",
+    "ch": [
+     [
+      "Je paie, il représente quelque chose",
+      0,
+      "Tes adversaires ne « représentent » presque jamais à la river : ils ont."
+     ],
+     [
+      "Je me couche",
+      2,
+      "Oui, vite et sans regret. Tu perds 1,7 BB au lieu de 16,7."
+     ],
+     [
+      "Je paie, j'ai déjà mis de l'argent",
+      0,
+      "Ce qui est dans le pot n'est plus à toi. Seuls comptent le prix et tes chances."
+     ]
+    ],
+    "ex": [
+     "Une relance à la river est la **ligne la plus honnête** de tes limites : top paire ou mieux 81 % du temps.",
+     "Le prix : 15 ÷ (25 + 15) = **37 %**. Avec une paire de 9, tu gagnes environ 15 % du temps.",
+     "Ta petite mise reste bonne : elle gagne contre ses petites paires, et elle ne coûte que 1,7 BB quand il se réveille."
+    ],
+    "vis": [
+     {
+      "t": "mesure",
+      "titre": "Quand il relance, il a top paire ou mieux",
+      "rows": [
+       [
+        "Relance au flop",
+        60
+       ],
+       [
+        "Relance à la turn",
+        67
+       ],
+       [
+        "Relance à la river",
+        81
+       ]
+      ],
+      "note": "73, 21 et 26 cas chez tes adversaires."
+     },
+     {
+      "t": "cote",
+      "payer": 15,
+      "pot": 25,
+      "eq": 15,
+      "lab": "Estimation de l'outil",
+      "note": ""
+     }
+    ],
+    "si": [
+     [
+      "S'il restait seulement 3 BB à payer",
+      "Il ne faudrait plus que 19 % environ : la décision serait à la limite."
+     ]
+    ],
+    "r": "LIR-26"
+   }
+  ]
+ },
+ {
+  "id": "cbet",
+  "titre": "Tu n'as rien, il checke",
+  "moi": "7s 6s",
+  "board": "Kd 8c 2h",
+  "rg": "66-22,A9s-A2s,A8o-A2o,K9s-K2s,KJo-K5o,QTs-Q2s,QJo-Q7o,J9s-J5s,JTo-J8o,T9s-T6s,T9o-T8o,98s-96s,98o,87s-85s,87o,76s-74s,65s-64s,54s",
+  "pos": "Toi au bouton, en position",
+  "eff": 20,
+  "ret": "Une petite mise au flop se rentabilise avec 25 % de folds. S'il paie, tu n'as encore presque rien appris.",
+  "q": [
+   {
+    "comp": "agir",
+    "b": 3,
+    "hist": [
+     [
+      "Préflop",
+      "Tête-à-tête. Tu relances à 2 BB, il paie."
+     ],
+     [
+      "Flop",
+      "Roi, huit, deux de trois couleurs. Il checke."
+     ]
+    ],
+    "pot": 4,
+    "payer": 0,
+    "d": "Tu mises 1,3 BB sans rien. Combien de folds pour que ça passe ?",
+    "ch": [
+     [
+      "25 %",
+      2,
+      "Oui : 1,3 ÷ (4 + 1,3) = 25 %."
+     ],
+     [
+      "33 %",
+      0,
+      "C'est la part du pot que tu mises, pas le nombre de folds nécessaire."
+     ],
+     [
+      "50 %",
+      0,
+      "Ce serait pour une mise de la taille du pot."
+     ]
+    ],
+    "ex": [
+     "La formule du bluff : **mise ÷ (pot + mise)**. Tu risques 1,3 BB pour en gagner 4.",
+     "Tes adversaires se couchent environ **35 %** du temps face à cette taille au flop. C'est plus que 25 % : la mise gagne tout de suite, sans compter tes chances de toucher une paire."
+    ],
+    "vis": [
+     {
+      "t": "mesure",
+      "titre": "Folds nécessaires et folds mesurés",
+      "rows": [
+       [
+        "Il faut",
+        25
+       ],
+       [
+        "Tes adversaires se couchent",
+        35
+       ]
+      ],
+      "note": "Mise d'un tiers du pot au flop."
+     }
+    ],
+    "si": [
+     [
+      "Sur un flop neuf, huit, sept",
+      "Sa range touche bien plus souvent. Il se couche moins et te relance plus : checke davantage."
+     ]
+    ],
+    "r": "EQT-05"
+   },
+   {
+    "comp": "lire",
+    "b": 3,
+    "hist": [
+     [
+      "Flop",
+      "Tu mises 1,3 BB, il paie."
+     ]
+    ],
+    "pot": 6.6,
+    "payer": 0,
+    "d": "Que t'apprend son call ?",
+    "ch": [
+     [
+      "Il a au moins une paire",
+      0,
+      "Non. Près d'une fois sur deux, il paie cette taille avec une hauteur as ou rien."
+     ],
+     [
+      "Presque rien : petite paire, as, rien",
+      2,
+      "Oui. Une petite mise ne trie pas. C'est son prix à payer."
+     ],
+     [
+      "Il a un roi",
+      0,
+      "Un roi existe, mais il n'est qu'une petite partie de ce qui paie 1,3 BB."
+     ]
+    ],
+    "ex": [
+     "**Une petite mise pose une petite question.** Il peut y répondre avec presque tout.",
+     "C'est bon à savoir dans les deux sens : avec une bonne main, tu seras payé par du vent. Avec un bluff, ne t'attends pas à ce que la petite mise suffise toujours."
+    ],
+    "vis": [
+     {
+      "t": "lecture",
+      "ligne": "flop check, flop paie .33",
+      "b": 3,
+      "titre": "Avant et après son call"
+     },
+     {
+      "t": "mesure",
+      "titre": "Ce qu'il montre après avoir payé une petite mise au flop",
+      "rows": [
+       [
+        "Hauteur as ou rien",
+        43
+       ],
+       [
+        "Paire plus petite",
+        25
+       ],
+       [
+        "Top paire ou mieux",
+        17
+       ],
+       [
+        "Tirage",
+        16
+       ]
+      ],
+      "note": "77 cas chez tes adversaires."
+     }
+    ],
+    "si": [
+     [
+      "S'il avait payé une mise du pot",
+      "Là, le call trie : ses mains vides seraient presque toutes parties."
+     ]
+    ],
+    "r": "LIR-27"
+   }
+  ]
+ }
+]

@@ -262,7 +262,7 @@ def d_cerveau(autre=False):
             R.append([m[1],S.index(sec),c[0].replace('**',''),' · '.join(x.replace('**','') for x in c[1:]),g[1] if g else ''])
     n=collections.Counter(r[1] for r in R);garde=[i for i in range(len(S)) if n[i]]
     return dict(s=[[S[i],n[i]] for i in garde],r=[[r[0],garde.index(r[1])]+r[2:] for r in R])
-OUTILS=[('replay','Revoir mes mains'),('lecon','Prendre une leçon'),('bilan','Trouver mes fuites'),('progres','Suivre mes progrès'),('ranges','Vérifier une range'),('cote','Calculer une cote'),('solveur','Demander au solveur'),('adversaires','Étudier les adversaires'),('cerveau','Consulter le cerveau')]
+OUTILS=[('replay','Revoir mes mains'),('lecon','Prendre une leçon'),('quiz','Faire le quiz'),('bilan','Trouver mes fuites'),('progres','Suivre mes progrès'),('ranges','Vérifier une range'),('cote','Calculer une cote'),('solveur','Demander au solveur'),('adversaires','Étudier les adversaires'),('cerveau','Consulter le cerveau')]
 def d_accueil(dispo,ex=True):return dict(dispo=dispo,ex=ex,n=len(d_cerveau()['r']))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('quoi',choices=['tout','accueil']+[k for k,_ in OUTILS if k!='replay']);p.add_argument('-o',required=True);p.add_argument('--export',nargs='+');p.add_argument('--theme',default='mix',choices=list(THEMES));p.add_argument('-n',type=int,default=10);p.add_argument('--autre',action='store_true',help="joueur autre qu'Aymeric : retire ses fuites du cerveau");p.add_argument('--texte');p.add_argument('--solution');p.add_argument('--graine',type=int);a=p.parse_args()
@@ -275,6 +275,7 @@ if __name__=='__main__':
     elif q=='cote':page(q,{},a.o)
     elif q=='cerveau':page(q,d_cerveau(a.autre),a.o)
     elif q=='lecon':page(q,[d_lecon(a.theme,a.n,L,a.graine)],a.o)
+    elif q=='quiz':import quiz;page(q,quiz.preparer(),a.o)
     elif q=='bilan':besoin();page(q,d_bilan(L,txt),a.o)
     elif q=='progres':besoin();page(q,d_progres(L),a.o)
     elif q=='adversaires':besoin();page(q,d_adv(L),a.o)
@@ -284,6 +285,7 @@ if __name__=='__main__':
         f=lambda k:os.path.join(a.o,k+'.html');import shutil;E=os.path.join(RAC,'exemple')
         page('ranges',d_ranges(),f('ranges'));page('cote',{},f('cote'));page('cerveau',d_cerveau(a.autre),f('cerveau'))
         page('lecon',[d_lecon(k,a.n,L,a.graine) for k in THEMES if k!='mes-erreurs' or L],f('lecon'))
+        import quiz;page('quiz',quiz.preparer(),f('quiz'))
         page('solveur',json.load(open(a.solution or os.path.join(E,'solution.json'))),f('solveur'))
         shutil.copy(os.path.join(E,'replay.html'),f('replay'));print('Écrit :',f('replay'),'(exemple)')
         if L:page('bilan',d_bilan(L,txt),f('bilan'));page('progres',d_progres(L),f('progres'));page('adversaires',d_adv(L),f('adversaires'))

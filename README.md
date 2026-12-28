@@ -28,6 +28,7 @@ Tu peux joindre tout de suite l'export de tes mains Betclic ou Winamax (.zip ou 
 | 7 | [Demander au solveur](#7-demander-au-solveur) | non | La meilleure stratégie, rue par rue |
 | 8 | [Étudier les adversaires](#8-étudier-les-adversaires) | oui | Les tendances du groupe et comment en profiter |
 | 9 | [Consulter le cerveau](#9-consulter-le-cerveau) | non | Les règles, à chercher par mot |
+| 10 | [Faire le quiz](#10-faire-le-quiz) | non | Dix coups racontés, sa main à deviner, ta mise à choisir |
 
 ### 1. Revoir mes mains
 
@@ -138,6 +139,16 @@ Toutes les règles en fiches, avec une recherche par mot, un filtre par thème e
 
 <br clear="right">
 
+### 10. Faire le quiz
+
+<img src="images/quiz.jpg" width="300" align="right" alt="Question du quiz sur un tapis prune, avec les cartes adverses cachées">
+
+Dix coups d'Expresso racontés rue par rue. Tu devines ce qu'il peut avoir, tu choisis l'action, puis la taille. Chaque choix est expliqué, avec sa range avant et après, qui paie, le prix et ce qui changerait la réponse. À la fin, un score par compétence et tes coups à reprendre.
+
+**À dire :** « Fais-moi le quiz de lecture. »
+
+<br clear="right">
+
 ## Sans agent
 
 Les pages se fabriquent aussi à la main, avec Python :
@@ -160,7 +171,7 @@ Ouvre ensuite `site/index.html`. Le replay commenté, lui, a besoin du coach pou
 | `interfaces/` | Un modèle de page par outil |
 | `outils/` | Lecture des mains, calculs, fabrication des pages |
 | `solveur/` | Installation et usage du solveur postflop |
-| `donnees/` | Charts préflop Expresso |
+| `donnees/` | Charts préflop Expresso et coups du quiz |
 | `exemple/` | Un replay et une solution du solveur déjà faits |
 
 ## À savoir
