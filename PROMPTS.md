@@ -57,6 +57,15 @@ Voici mes exports de [mois] et de [mois]. Est-ce que je progresse ? Dis claireme
 Ajoute ensuite un point daté dans la section 0B du cerveau et renvoie-le-moi, sans rien supprimer.
 ```
 
+## 4 bis. CEV, bankroll et limites
+
+```
+Voici mon kit poker. Mon CEV corrigé est de [60] sur [474] spins, à [1 €], sur [Winamax], avec [100 €] de bankroll.
+Lis Coaching_Bankroll_CEV.md, puis utilise outils/bankroll.py.
+Dis-moi si mon CEV est fiable, si je peux monter, et ce qui te ferait changer d'avis.
+Donne toujours le risque de perte à côté du gain.
+```
+
 ## 5. Ajouter une vidéo ou un cours au cerveau
 
 ```
