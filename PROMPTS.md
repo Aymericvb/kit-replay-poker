@@ -66,6 +66,27 @@ Dis-moi si mon CEV est fiable, si je peux monter, et ce qui te ferait changer d'
 Donne toujours le risque de perte à côté du gain.
 ```
 
+## 4 ter. Où sont les joueurs les plus faibles
+
+```
+Voici tous mes exports [Winamax et Betclic]. Analyse le niveau des adversaires : où et à quelle heure font-ils le plus d'erreurs ?
+Donne-moi le meilleur créneau, dis si c'est prouvé, et compare avec mon propre jeu.
+```
+
+## 4 quater. Quiz et bloqueurs
+
+```
+Fais-moi un nouveau quiz avec des spots que je n'ai jamais vus, surtout après le flop.
+```
+
+```
+Fais-moi une leçon sur les bloqueurs et les débloqueurs.
+```
+
+```
+Avec [K8s] ou [K9s], laquelle je dois 3-bet face au bouton à [25] BB ? Compte les combos.
+```
+
 ## 5. Ajouter une vidéo ou un cours au cerveau
 
 ```

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Où sont les joueurs faibles</title>
+<meta name="claude:search" content="Niveau des adversaires au poker selon l'heure, le jour et la room : combien leurs erreurs leur coûtent, quand et où jouer pour croiser les joueurs les plus faibles. Fish, réguliers, sélection de table, Expresso.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#2b6f8f;--t2:#0e2f40;--pan:#0f1b21;--li:#ffffff1c}main{display:grid;gap:14px}
+.rp{border-radius:18px;padding:18px;background:linear-gradient(#f3d58d,#d3a550);color:#221503;display:grid;gap:8px}.rp h1{font-size:34px}.rp p{font-size:18px;line-height:1.4}.rp small{font:600 16px/1.2 var(--cond)}
+.pan{border-radius:14px;background:var(--pan);padding:16px 14px;box-shadow:inset 0 0 0 1px var(--li);display:grid;gap:12px}.pan h2{margin:0}
+.on{display:flex;flex-wrap:wrap;gap:7px}.on button{flex:1 1 auto}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding-top:11px;border-top:1px solid var(--li);align-items:baseline;font-size:17px;line-height:1.25}.r>b{font:700 25px/1 var(--cond);white-space:nowrap}.r>b small{font-weight:500;font-size:15px;color:var(--soft)}
+.ba{grid-column:1/-1;position:relative;height:13px;border-radius:7px;background:#ffffff14;margin:3px 0}.ba i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--c,#5aa9cc)}.ba u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--brass)}
+.r p{grid-column:1/-1;font-size:15px;color:var(--soft);line-height:1.35}.r p b{color:var(--ink);font-weight:600}.net{color:var(--ok)}.tendance{color:var(--mid)}
+.di{display:flex;gap:3px;height:46px}.di span{flex:var(--n) 1 0;min-width:0;background:var(--c);display:grid;place-items:center;font:700 19px/1 var(--cond);color:#10181b}.di span:first-child{border-radius:8px 0 0 8px}.di span:last-child{border-radius:0 8px 8px 0}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font:600 16px/1.3 var(--cond)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--c)}
+.j{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:11px 0;border-top:1px solid var(--li)}.j>b{font:700 26px/1 var(--cond);color:var(--c);min-width:52px}.j span{font:600 18px/1.2 var(--cond)}.j small{grid-column:2;color:var(--soft);font-size:15px;line-height:1.35}
+</style>
+<section class="rp" id="rp"></section><section class="pan" id="cr"></section><section class="pan" id="fa"></section><section class="pan" id="jo"></section><section class="pan so" id="me"></section></main>
+<script>
+/*BASE_JS*/
+{
+const D=/*DONNEES*/null,[vd,,m]=D.rep,g=v=>nf(v,1),VU={moment:'Jour ou soir',heure:'Heure',creneau:'Heure et jour',jour:'Semaine',room:'Room'},CN={'Très faible':'#5fd6a8',Faible:'#b9d98a',Moyen:'#ecd38f',Solide:'#ff8266'},bas=s=>s[0].toLowerCase()+s.slice(1);
+const autre=m&&D.vues.moment.includes(m)?null:0,op=m&&D.vues.moment.find(o=>o.g!=m.g);
+$('rp').innerHTML=m?`<small>${{net:'Résultat net',tendance:'Tendance, pas encore une preuve',rien:'Rien de prouvé pour l\'instant'}[vd]}</small><h1>${vd=='rien'?'Aucun créneau ne se détache':'Joue plutôt : '+X(bas(m.g))}</h1><p>${vd=='rien'?`Le meilleur en moyenne : ${X(bas(m.g))}. `:''}Leurs erreurs visibles y coûtent <b>${g(m.taux)} BB pour 100 mains</b>, contre ${g(m.taux-m.ecart>0&&D.vues.moment.some(o=>o.g==m.g)?op.taux:D.moy)} ${D.vues.moment.some(o=>o.g==m.g)?'le reste du temps':'en moyenne'}.${m.manque?` Il faut encore environ ${nf(m.manque,0)} parties sur ce créneau pour en être sûr.`:''}</p>`:`<h1>Pas encore assez de parties</h1><p>Il en faut au moins 8 par créneau pour comparer.</p>`;
+let vu='moment';const mx=()=>Math.max(...D.vues[vu].filter(o=>o.ecart!=null).map(o=>o.taux),D.moy)*1.12;
+const crea=()=>{const M=mx();$('cr').innerHTML=`<h2>Quand et où ils font le plus d'erreurs</h2><div class="on">${Object.entries(VU).map(([k,t])=>`<button data-v="${k}" aria-pressed="${k==vu}">${t}</button>`).join('')}</div>${D.vues[vu].map(o=>`<div class="r" style="${o.ecart==null?'opacity:.6':''}"><span>${X(o.g)}</span><b>${g(o.taux)} <small>BB</small></b><div class="ba"><i style="width:${Math.min(100,Math.max(0,100*o.taux/M))}%"></i><u style="left:${100*D.moy/M}%"></u></div><p><b class="${o.verdict}">${X(o.verdict[0].toUpperCase()+o.verdict.slice(1))}</b>. ${nf(o.parties,0)} parties${o.toi==null?'':`, toi : ${g(o.toi)}`}${o.ecart==null?'':`. Écart avec le reste : entre ${o.lo>0?'+':''}${g(o.lo)} et ${o.hi>0?'+':''}${g(o.hi)}`}</p></div>`).join('')}<p class="so">BB perdues en erreurs visibles, pour 100 mains. Trait doré : la moyenne. « Toi » : la même mesure sur ton jeu. Heure de Paris.${vu=='room'?'':' Les écarts sont calculés à room et limite égales.'}</p>`;$('cr').querySelectorAll('button').forEach(b=>b.onclick=()=>{vu=b.dataset.v;crea()})};crea();
+const F=Math.max(...D.fam.map(f=>f[1]));$('fa').innerHTML=`<h2>Ce qui leur coûte le plus</h2>${[...D.fam].sort((a,b)=>b[1]-a[1]).map(([t,v])=>`<div class="r"><span>${X(t)}</span><b>${g(v)} <small>BB</small></b><div class="ba"><i style="width:${100*Math.max(0,v)/F}%"></i></div></div>`).join('')}<p style="font-size:17px">${D.fam.reduce((a,b)=>b[1]>a[1]?b:a)[0]=='Il paie sans la cote'?'Ils paient trop : mise tes bonnes mains, et plus cher. Bluffe peu.':'Regarde la première ligne : c\'est elle qu\'il faut viser.'}</p>`;
+const n=D.dist.reduce((a,d)=>a+d[1],0);let li=0;
+const jou=()=>{const L=li?[...D.joueurs].reverse():D.joueurs;$('jo').innerHTML=`<h2>Le classement des joueurs croisés</h2><div class="di">${D.dist.filter(d=>d[1]).map(([k,v])=>`<span style="--n:${v};--c:${CN[k]}">${v/n>.07?Math.round(100*v/n)+' %':''}</span>`).join('')}</div><div class="lg">${D.dist.map(([k,v])=>`<span style="--c:${CN[k]}"><i></i>${k} : ${v}</span>`).join('')}</div><div class="on"><button aria-pressed="${!li}">Les plus faibles</button><button aria-pressed="${!!li}">Les plus solides</button></div><div>${L.slice(0,12).map(j=>`<div class="j" style="--c:${CN[j.niv]}"><b>${g(j.note)}</b><span>${j.niv}, ${j.n} mains</span><small>${X(j.q)}, ${X(j.s)}</small>${j.err.length?`<small>${j.err.map(e=>X(e[2][0].toUpperCase()+e[2].slice(1))+` (${g(e[1])} BB)`).join('. ')}.</small>`:'<small>Aucune erreur visible.</small>'}</div>`).join('')}</div>`;$('jo').querySelectorAll('.on button').forEach((b,i)=>b.onclick=()=>{li=i;jou()})};jou();
+$('me').innerHTML=`<h2 style="color:var(--ink)">Comment lire ces chiffres</h2><p>${nf(D.adv,0)} adversaires, ${nf(D.parties,0)} parties, du ${D.p[0]} au ${D.p[1]}. Moyenne : ${g(D.moy)} BB d'erreurs pour 100 mains. Toi, mesuré pareil : ${g(D.toi)}.</p><p>Une erreur compte selon son coût : payer un tapis avec 32 pèse lourd, limper une fois ne pèse presque rien. On ne voit ses cartes qu'à l'abattage, donc une partie des erreurs reste cachée, à toutes les heures.</p><p>La note d'un seul joueur est fragile, car tu ne le croises qu'une dizaine de mains. Elle est donc rapprochée de la moyenne. Fie-toi aux créneaux, pas à un nom.</p>`;
+}
+</script></body></html>

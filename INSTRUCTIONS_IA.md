@@ -91,6 +91,19 @@ python3 outils/lecture.py --moi "Tc Qh" --range "77-22,A9s-A2s,K9o+" --board "Ac
 - Les poids sont des estimations : dis-le. Si l'outil et le solveur se contredisent, donne l'avis du solveur contre un bon joueur et l'ajustement contre un joueur occasionnel.
 - Deux joueurs seulement. À trois, raisonne à la main et dis « estimation ».
 
+**Bloqueurs (bluffs, calls limites à la river, 3-bets et 4-bets légers)**
+
+Une phrase par décision concernée : la carte, ce qu'elle enlève, et si ça change l'avis. Méthode et règles BLQ : section 9K du cerveau.
+
+```
+python3 outils/bloqueurs.py groupes --moi "Ah Ts" --board "Kh 8h 3c 5s 2d" --valeur "KQ,KJ,AK,88" --bluffs "QhJh,JhTh,Jh9h,JTo"
+python3 outils/bloqueurs.py preflop K8s K9s A5s --eff 25 --pos BB
+```
+
+- Ne compte que les mains encore possibles après toutes ses actions.
+- Un bloqueur départage deux choix proches. Il ne justifie jamais seul un gros call ou un gros bluff.
+- Contre un joueur récréatif, dis d'abord s'il bluffe ou s'il se couche.
+
 **Les trois notes**
 
 | Note | Quand |

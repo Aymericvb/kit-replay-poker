@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quiz de lecture</title>
+<title>Quiz de poker</title>
 <meta name="claude:search" content="Quiz de poker en mises en situation : des coups d'Expresso racontés rue par rue, où il faut deviner la main adverse, choisir l'action et la taille de mise. Chaque réponse est expliquée avec la range, qui paie et le calcul. Entraînement sur un tapis prune.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -30,7 +30,7 @@
 .co{font:700 25px/1.2 var(--cond)}.co em{font-style:normal;color:var(--brass)}
 .si{display:grid;gap:9px}.si div{font-size:16px;line-height:1.4}.si b{display:block;font:700 17px/1.25 var(--cond);color:#eec3e6}
 .ret{border-radius:14px;padding:15px 16px;background:linear-gradient(#f3d58d,#cf9f49);color:#221503;font-size:18px;line-height:1.35;font-weight:500}.ret b{display:block;font:700 19px/1.2 var(--cond)}
-#men{display:grid;gap:8px}#men button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;min-height:58px;font-size:19px;padding:8px 12px;background:var(--pan);box-shadow:inset 0 0 0 1px var(--li)}#men .hd .c{background:#fff}#men small{font:500 15px/1 var(--cond);color:var(--soft);white-space:nowrap}#men .ok{color:var(--ok)}
+#fi{display:flex;flex-wrap:wrap;gap:7px}#fi button{flex:1 1 auto}#men{display:grid;gap:8px}#men button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;min-height:58px;font-size:19px;padding:8px 12px;background:var(--pan);box-shadow:inset 0 0 0 1px var(--li)}#men .hd .c{background:#fff}#men small{font:500 15px/1 var(--cond);color:var(--soft);white-space:nowrap}#men .ok{color:var(--ok)}
 .act2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc{font:700 74px/1 var(--cond);color:var(--brass)}
 @media(min-width:700px){#rep.court{grid-template-columns:repeat(3,minmax(0,1fr))}.tab{margin-inline:60px}}
 </style>
@@ -38,18 +38,26 @@
 <script>
 /*BASE_JS*/
 {
-const L=/*DONNEES*/null,V=$('vue'),NC={lire:'Lire sa main',agir:'Choisir l\'action',taille:'Choisir la taille'},RU={0:'Préflop',3:'Flop',4:'Turn',5:'River'},KE='quiz-lecture';
-let file,n,k,notes,meil={};try{meil=JSON.parse(localStorage.getItem(KE))||{}}catch(e){}
+const DD=/*DONNEES*/null,L=DD.fixe,HA=DD.hasard,V=$('vue'),NC={lire:'Lire sa main',agir:'Choisir l\'action',taille:'Choisir la taille'},RU={0:'Préflop',3:'Flop',4:'Turn',5:'River'},KE='quiz-lecture';
+let file,n,k,notes,meil={},vus=[],fil='tout';try{vus=JSON.parse(localStorage.getItem(KE+'-vus'))||[]}catch(e){}try{meil=JSON.parse(localStorage.getItem(KE))||{}}catch(e){}
 const G=s=>X(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'),pc=v=>nf(v,0)+'\u00a0%',bb=v=>nf(v,2)+'\u00a0BB',va=h=>[...$('top').parentNode.querySelectorAll(h)];
 $('ret').innerHTML=I('M15 5l-7 7 7 7');
 const IC=['M6 6l12 12M18 6L6 18','M5 12h14','M5 13l5 5 9-11'],CO=['--bad','--mid','--ok'],MO=['Erreur','Acceptable','Meilleur choix'];
 const total=()=>notes.reduce((a,x)=>a+x.s,0);
 const barre=()=>{$('bar').innerHTML=file?file.flatMap((s,a)=>s.q.map((_,b)=>{const r=notes.find(x=>x.a==a&&x.b==b);return`<i class="${r?'v'+r.s:a==n&&b==k?'e':''}"></i>`})).join(''):'';$('pts').textContent=file&&notes.length?`${total()} pts`:''};
 const dos=`<div class="dos" aria-hidden="true"><i>?</i><i>?</i></div>`;
-const menu=()=>{file=null;barre();$('ret').hidden=true;$('ti').textContent='Quiz de lecture';const nq=L.reduce((a,s)=>a+s.q.length,0),faits=L.filter(s=>s.id in meil).length;
- V.innerHTML=`<div class="tab"><div class="lui">${dos}<span class="act">Qu'est-ce que j'ai ?</span></div><h1 style="text-align:center">Devine sa main, puis choisis ta mise</h1><p class="et">${L.length} coups, ${nq} décisions, chaque réponse expliquée</p></div>
- <div class="act2"><button class="gold big" id="cinq">5 coups au hasard</button><button class="big" id="tous">Les ${L.length} coups</button></div><p class="so">2 points pour le meilleur choix, 1 pour un choix acceptable. Coups inventés pour l'entraînement, en Expresso, montants en BB.</p>
+// un tirage : jamais vus d'abord, réponses et rues variées, couleurs de cartes permutées
+const mel=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const FI={tout:['Tout',()=>1],pre:['Préflop',s=>s.g=='pre'],flop:['Flop',s=>s.g=='flop'],turn:['Turn',s=>s.g=='turn'],river:['River',s=>s.g=='river'],bluff:['Attaquer ou non',s=>s.g!='pre'&&!s.q[s.q.length-1].payer],payer:['Payer ou coucher',s=>s.g!='pre'&&s.q[s.q.length-1].payer>0]};
+const coul=s=>{const m=Object.fromEntries(['s','h','d','c'].map((x,i)=>[x,mel.o[i]])),f=a=>a.map(c=>c[0]+m[c[1]]);return{...s,moi:f(s.moi),board:f(s.board),al:1}};
+const tirer=(nb=10)=>{const S=mel(HA.filter(FI[fil][1])).sort((a,b)=>vus.includes(a.id)-vus.includes(b.id)),O=[],c={};for(const st of[1,0]){for(const s of S){if(O.length>=nb)break;if(O.includes(s))continue;const r=s.g+s.a,m=st&&((c[s.a]||0)>=nb*.4||fil=='tout'&&(c[s.g]||0)>=nb*.4);if(m)continue;c[s.a]=(c[s.a]||0)+1;c[s.g]=(c[s.g]||0)+1;O.push(s)}}
+ vus=[...vus.filter(i=>!O.some(s=>s.id==i)),...O.map(s=>s.id)].slice(-Math.floor(HA.length*.8));try{localStorage.setItem(KE+'-vus',JSON.stringify(vus))}catch(e){}return mel(O).map(s=>{mel.o=mel(['s','h','d','c']);return coul(s)})};
+const menu=()=>{file=null;barre();$('ret').hidden=true;$('ti').textContent='Quiz de poker';const nq=L.reduce((a,s)=>a+s.q.length,0),faits=L.filter(s=>s.id in meil).length;
+ V.innerHTML=`<div class="tab"><div class="lui">${dos}<span class="act">Qu'est-ce que j'ai ?</span></div><h1 style="text-align:center">Devine sa main, puis choisis ta mise</h1></div>
+ ${HA.length?`<section class="pan"><h2>Spots au hasard</h2><p>${nf(HA.length,0)} spots inventés, corrigés au solveur ou par tes charts. Un tirage différent à chaque fois.</p><div id="fi">${Object.entries(FI).filter(([k,f])=>HA.filter(f[1]).length>=5).map(([k,f])=>`<button data-f="${k}" aria-pressed="${k==fil}">${f[0]}</button>`).join('')}</div><button class="gold big" id="has">Nouveau quiz : 10 spots</button></section>`:''}
+ <h2 style="margin:8px 0 0">Coups racontés, avec toute la méthode</h2><div class="act2"><button class="big" id="cinq">5 coups au hasard</button><button class="big" id="tous">Les ${L.length} coups</button></div><p class="so">2 points pour le meilleur choix, 1 pour un choix acceptable. Coups inventés pour l'entraînement, en Expresso, montants en BB.</p>
  <div id="men">${L.map((s,i)=>`<button data-i="${i}"><span class="hd">${s.moi.map(c=>card(c,'m')).join('')}</span><span>${X(s.titre)}</span><small class="${meil[s.id]==2*s.q.length?'ok':''}">${s.id in meil?`${meil[s.id]} sur ${2*s.q.length}`:`${s.q.length} questions`}</small></button>`).join('')}</div>`;
+ if($('has')){$('has').onclick=()=>lancer(tirer());$('fi').querySelectorAll('button').forEach(b=>b.onclick=()=>{fil=b.dataset.f;$('fi').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))})}
  $('men').querySelectorAll('button').forEach(b=>b.onclick=()=>lancer([L[+b.dataset.i]]));$('tous').onclick=()=>lancer(L);
  // on sert d'abord les coups jamais faits, puis les moins réussis
  $('cinq').onclick=()=>lancer([...L].map(s=>[(s.id in meil?1+meil[s.id]/(2*s.q.length):0)+Math.random()*.5,s]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1]));scrollTo(0,0)};
@@ -58,25 +66,26 @@ const lecture=v=>`<div class="vi"><h3>${X(v.titre)}</h3>${v.rows.map(([l,a,b])=>
 const mesure=v=>`<div class="vi"><h3>${X(v.titre)}</h3>${v.rows.map(([l,a])=>`<div class="ra me"><span>${X(l)}</span><u><i class="ap" style="width:${a}%"></i></u><b>${pc(a)}</b></div>`).join('')}<p class="so">${X(v.note)}</p></div>`;
 const tailles=v=>{const m=Math.max(...v.rows.map(r=>r.d));return`<div class="vi"><h3>Ce que rapporte chaque taille</h3><table class="ta"><thead><tr><th>Mise</th><th>Il paie</th><th>Tu gagnes<br>s'il paie</th><th>Face<br>au check</th></tr></thead><tbody>${v.rows.map(r=>`<tr class="${r.d==m?'top':''}"><td>${r.s?bb(r.s)+(r.tapis?', tapis':''):'Check'}</td><td>${r.s?pc(r.paie):'–'}</td><td>${r.s?pc(r.e):'–'}</td><td>${r.s?(r.d>=0?'+':'−')+nf(Math.abs(r.d),1)+'\u00a0BB':'0'}</td></tr>`).join('')}</tbody></table><p class="so">${v.note?X(v.note)+' ':''}Estimation : elle ignore les relances et les mises suivantes.</p></div>`};
 const cote=v=>{const b=100*v.payer/(v.pot+v.payer);return`<div class="vi"><h3>Le prix</h3><p class="co">${nf(v.payer)} ÷ (${nf(v.pot)} + ${nf(v.payer)}) = <em>${pc(b)}</em></p>${v.eq==null?'':`<div class="ra me"><span>Il te faut</span><u><i class="ap" style="width:${b}%;background:var(--brass)"></i></u><b>${pc(b)}</b></div><div class="ra me"><span>Tu gagnes</span><u><i class="ap" style="width:${v.eq}%;background:var(${v.eq>b?'--ok':'--bad'})"></i></u><b>${pc(v.eq)}</b></div><p class="so">${X(v.lab)}</p>`}</div>`};
-const VI={lecture,mesure,tailles,cote};
+const evs=v=>{const m=Math.max(...v.rows.map(r=>r[1]));return`<div class="vi"><h3>Ce que rapporte chaque choix</h3><table class="ta"><thead><tr><th>Choix</th><th>Gain moyen</th><th>Le solveur<br>le fait</th></tr></thead><tbody>${v.rows.map(r=>`<tr class="${r[1]>=m-.005?'top':''}"><td>${X(r[0])}</td><td>${r[1]>0?'+':r[1]<0?'−':''}${nf(Math.abs(r[1]),2)}\u00a0BB</td><td>${pc(r[2])}</td></tr>`).join('')}</tbody></table><p class="so">Gain moyen à partir de maintenant, ta part du pot comprise. Se coucher vaut 0.</p></div>`};
+const VI={lecture,mesure,tailles,cote,ev:evs};
 const question=()=>{const s=file[n],q=s.q[k],H=s.q.slice(0,k+1).flatMap((x,i)=>x.hist.map(l=>[...l,i==k])),neuf=H.some(l=>l[2]);barre();$('ret').hidden=false;$('ti').textContent=s.titre;
- const lu=H[H.length-1][1],bu=q.payer?(/tapis/.test(lu)?'Tapis':'Mise '+bb(q.payer)):/il paie\.$/.test(lu)?'Paie':'Check';
+ const lu=H[H.length-1][1],bu=q.bu||(q.payer?(/tapis/.test(lu)?'Tapis':'Mise '+bb(q.payer)):/il paie\.$/.test(lu)?'Paie':'Check');
  const C=q.ch.map((c,i)=>[...c,i]);if(q.comp=='lire'&&!/%/.test(q.ch[0][0]))C.sort(()=>Math.random()-.5);
- V.innerHTML=`<div class="tab"><div class="lui">${dos}<span class="act">${bu}</span></div><div class="hd">${[0,1,2,3,4].map(i=>i<q.b?card(s.board[i]):'<div class="vid"></div>').join('')}</div><div class="et"><span>Pot : <b>${bb(q.pot)}</b></span>${q.payer?`<span>À payer : <b>${bb(q.payer)}</b></span>`:''}</div><div class="hd moi">${s.moi.map(c=>card(c)).join('')}</div><div class="po">${X(s.pos)}<br>Tapis de départ : ${nf(s.eff)} BB</div></div>
+ V.innerHTML=`<div class="tab"><div class="lui">${dos}<span class="act">${bu}</span></div><div class="hd">${[0,1,2,3,4].map(i=>i<q.b?card(s.board[i]):'<div class="vid"></div>').join('')}</div><div class="et">${q.pot==null?'':`<span>Pot : <b>${bb(q.pot)}</b></span>`}${q.payer?`<span>À payer : <b>${bb(q.payer)}</b></span>`:''}</div><div class="hd moi">${s.moi.map(c=>card(c)).join('')}</div><div class="po">${X(s.pos)}<br>Tapis de départ : ${nf(s.eff)} BB</div></div>
  <div class="hi">${H.map(([r,t,w])=>`<div class="${w||!neuf?'now':''}"><b>${X(r)}</b><span>${X(t)}</span></div>`).join('')}</div>
  <h2 id="d" tabindex="-1">${X(q.d)}</h2><div id="rep" class="${C.every(c=>c[0].length<22)?'court':''}">${C.map(c=>`<div><button>${X(c[0])}</button></div>`).join('')}</div><div id="ap" aria-live="polite" style="display:grid;gap:14px"></div>`;
  scrollTo(0,0);const D=[...$('rep').children];
  D.forEach((d,j)=>d.firstChild.onclick=()=>{notes.push({a:n,b:k,s:C[j][1],c:q.comp});barre();$('rep').className='';
   D.forEach((e,i)=>{const[t,g,p]=C[i];e.className='fini'+(i==j?' choisi':'');e.style.setProperty('--q',`var(${CO[g]})`);e.innerHTML=`<button disabled>${I(IC[g])}<span>${X(t)}</span><em>${i==j?'Ton choix':MO[g]}</em></button><p>${G(p)}</p>`});
   const fin=k==s.q.length-1,der=fin&&n==file.length-1;
-  $('ap').innerHTML=`<section class="pan" id="pan"><h2>${['Pas cette fois','Acceptable, mais il y a mieux','Bien vu'][C[j][1]]}</h2>${q.ex.map(p=>`<p>${G(p)}</p>`).join('')}${q.vis.map(v=>VI[v.t](v)).join('')}${q.si.length?`<div class="vi si"><h3>Et si ?</h3>${q.si.map(([a,b])=>`<div><b>${X(a)}</b>${X(b)}</div>`).join('')}</div>`:''}<p class="so">Règle ${X(q.r)} du cerveau. Compétence : ${NC[q.comp].toLowerCase()}.</p></section>${fin?`<div class="ret"><b>À retenir de ce coup</b>${X(s.ret)}</div>`:''}<button class="gold big" id="su">${der?'Voir mon score':fin?'Coup suivant':'Suite du coup'}</button>`;
-  if(fin){const p=notes.filter(x=>x.a==n).reduce((a,x)=>a+x.s,0);meil[s.id]=Math.max(p,meil[s.id]||0);try{localStorage.setItem(KE,JSON.stringify(meil))}catch(e){}}
+  $('ap').innerHTML=`<section class="pan" id="pan"><h2>${['Pas cette fois','Acceptable, mais il y a mieux','Bien vu'][C[j][1]]}</h2>${q.ex.map(p=>`<p>${G(p)}</p>`).join('')}${q.vis.map(v=>VI[v.t](v)).join('')}${q.si.length?`<div class="vi si"><h3>Et si ?</h3>${q.si.map(([a,b])=>`<div><b>${X(a)}</b>${X(b)}</div>`).join('')}</div>`:''}<p class="so">${q.src?X(q.src):`Règle ${X(q.r)} du cerveau`}. Compétence : ${NC[q.comp].toLowerCase()}.</p></section>${fin?`<div class="ret"><b>À retenir de ce coup</b>${X(s.ret)}</div>`:''}<button class="gold big" id="su">${der?'Voir mon score':fin?'Coup suivant':'Suite du coup'}</button>`;
+  if(fin&&!s.al){const p=notes.filter(x=>x.a==n).reduce((a,x)=>a+x.s,0);meil[s.id]=Math.max(p,meil[s.id]||0);try{localStorage.setItem(KE,JSON.stringify(meil))}catch(e){}}
   $('su').onclick=()=>{if(fin){n++;k=0}else k++;n<file.length?question():score()};$('d').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})});
 };
 const score=()=>{const m=2*notes.length,t=total(),F=file,R=F.filter((_,a)=>notes.some(x=>x.a==a&&x.s<2)),P=Object.keys(NC).map(c=>{const x=notes.filter(y=>y.c==c);return[c,x.reduce((a,y)=>a+y.s,0),2*x.length]}).filter(x=>x[2]),f=[...P].sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0];barre();$('ti').textContent='Ton score';
  V.innerHTML=`<div class="tab"><div class="lui">${dos}</div><div class="sc">${t}/${m}</div><h2 style="text-align:center;margin:0">${t==m?'Sans faute.':t/m>=.75?'Solide. Reprends juste tes erreurs.':'Refais ces coups demain : la méthode vient avec la répétition.'}</h2></div>
  <section class="pan"><h2>Par compétence</h2>${P.map(([c,a,b])=>`<div class="ra me"><span>${NC[c]}</span><u><i class="ap" style="width:${100*a/b}%;background:var(${a/b>=.75?'--ok':a/b>=.5?'--mid':'--bad'})"></i></u><b>${a}/${b}</b></div>`).join('')}${f[1]<f[2]?`<p>À travailler d'abord : <strong>${NC[f[0]].toLowerCase()}</strong>.</p>`:''}</section>
- ${R.length?`<section class="pan"><h2>À reprendre</h2>${R.map(s=>`<p><strong>${X(s.titre)}.</strong> ${X(s.ret)}</p>`).join('')}</section><button class="gold big" id="re">Refaire ${R.length>1?`ces ${R.length} coups`:'ce coup'}</button>`:''}<button class="big" id="me">Choisir d'autres coups</button>`;
+ ${R.length?`<section class="pan"><h2>À reprendre</h2>${R.map(s=>`<p><strong>${X(s.titre)}.</strong> ${X(s.ret)}</p>`).join('')}</section><button class="big" id="re">Refaire ${R.length>1?`ces ${R.length} coups`:'ce coup'}</button>`:''}${F[0].al?'<button class="gold big" id="en">Encore 10 nouveaux spots</button>':''}<button class="big" id="me">Retour au menu</button>`;if($('en'))$('en').onclick=()=>lancer(tirer());
  if($('re'))$('re').onclick=()=>lancer(R);$('me').onclick=menu;$('ret').hidden=false;scrollTo(0,0)};
 $('ret').onclick=menu;menu();
 }

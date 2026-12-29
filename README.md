@@ -28,8 +28,9 @@ Tu peux joindre tout de suite l'export de tes mains Betclic ou Winamax (.zip ou 
 | 7 | [Demander au solveur](#7-demander-au-solveur) | non | La meilleure stratégie, rue par rue |
 | 8 | [Étudier les adversaires](#8-étudier-les-adversaires) | oui | Les tendances du groupe et comment en profiter |
 | 9 | [Consulter le cerveau](#9-consulter-le-cerveau) | non | Les règles, à chercher par mot |
-| 10 | [Faire le quiz](#10-faire-le-quiz) | non | Dix coups racontés, sa main à deviner, ta mise à choisir |
+| 10 | [Faire le quiz](#10-faire-le-quiz) | non | Des spots au hasard corrigés au solveur, différents à chaque fois |
 | 11 | [Parler bankroll et limites](#11-parler-bankroll-et-limites) | au choix | Ce que vaut ton CEV, quand monter, combien de tables |
+| 12 | [Trouver les joueurs faibles](#12-trouver-les-joueurs-faibles) | oui | L'heure et la room où ils font le plus d'erreurs |
 
 ### 1. Revoir mes mains
 
@@ -150,11 +151,19 @@ Dix coups d'Expresso racontés rue par rue. Tu devines ce qu'il peut avoir, tu c
 
 <br clear="right">
 
+La page contient aussi des spots inventés : flops, profondeurs et mains tirés au sort, puis résolus. « Nouveau quiz » en tire dix que tu n'as pas vus. `python3 solveur/spots.py -n 5` en fabrique d'autres.
+
 ### 11. Parler bankroll et limites
 
 Une base à part, `Coaching_Bankroll_CEV.md`, et un calculateur, `outils/bankroll.py`, sur les grilles officielles Winamax. L'agent dit si ton CEV est fiable, ce qu'il rapporte, quelle bankroll il faut, quand monter ou descendre, et si une deuxième table vaut le coup. Il donne toujours le risque avec le gain.
 
 **À dire :** « J'ai 60 de CEV sur 500 spins et 100 € : je peux passer en 2 € ? »
+
+### 12. Trouver les joueurs faibles
+
+`outils/niveau.py` additionne ce que coûtent les erreurs visibles de tes adversaires : tapis payés sans la cote, folds de trop, mains hors chart, bonnes mains oubliées. Il compare ensuite les horaires, les jours, les rooms et les limites, avec une marge d'erreur. Il dit clairement quand l'écart n'est pas prouvé. Aucun pseudo n'est gardé.
+
+**À dire :** « Voici tous mes exports. Où et quand sont les joueurs les plus faibles ? »
 
 ## Sans agent
 

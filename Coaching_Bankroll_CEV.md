@@ -29,6 +29,7 @@ Version 1, 29 décembre 2026. Les règles des mains restent dans `Cerveau_Poker_
 | Et si je joue 50 parties par jour ? | 8 | la même avec `--par-jour 50 --rester` |
 | Une ou deux tables ? | 9 | formule de la section 9 |
 | Je perds tout le temps, c'est normal ? | 4, 10 | `fiable`, puis le tableau de la section 4 |
+| Quand jouer, et où sont les joueurs faibles ? | 7 | `python3 outils/niveau.py EXPORT.zip` |
 | Comment faire monter mon CEV ? | 11 | `outils/interfaces.py bilan` sur son export |
 
 **À ne pas faire**
@@ -221,7 +222,9 @@ Trois conditions sur quatre : reste et travaille celle qui manque.
 - **ADV-03 [Vidéo B4]** À petite limite, l'argent vient surtout des mises pour la valeur : ils n'aiment pas se coucher. Miser trop peu souvent, et trop petit, est l'erreur la plus chère selon un coach qui a suivi plus de 200 élèves.
 - **ADV-04 [Vidéo B7]** Marque les joueurs occasionnels dès le premier signe (limp puis fold avec un petit tapis, call absurde). Prends l'habitude en 1 €, elle servira plus haut.
 - **ADV-05 [Vidéo B7]** Contre un occasionnel, le jeu équilibré rapporte moins qu'un ajustement simple. Contre un régulier, le préflop solide est ta protection.
-- **ADV-06 [Avis]** Le soir et le week-end amènent sans doute plus d'occasionnels. C'est une idée répandue, non mesurée ici : compare ton CEV par tranche horaire quand tu auras 1 000 spins.
+- **ADV-06 [Mesure]** Le soir amène des joueurs plus faibles, mais l'écart n'est pas encore prouvé. Sur 474 parties d'Aymeric (948 adversaires, août à décembre 2026), leurs erreurs visibles coûtent 6,9 BB pour 100 mains entre 17 h et 7 h, contre 5,5 en journée. Le week-end ne se distingue pas de la semaine. À refaire avec `outils/niveau.py` sur les exports du joueur.
+- **ADV-08 [Mesure]** Sur Winamax, les adversaires font moins d'erreurs à 1 € (4,9) qu'à 0,50 € (8,0). Betclic à 1 € est à 7,2 : c'est une piste, avec seulement 41 parties.
+- **ADV-09 [Avis]** Le bon créneau est celui où **leurs** erreurs sont hautes **et les tiennes basses**. Compare toujours les deux colonnes : jouer tard contre des joueurs faibles ne sert à rien si tu fais deux fois plus d'erreurs.
 
 **ADV-07 [Calcul]** Combien de CEV peut-on perdre en montant, pour le même gain ? Pour 0,06 € par spin hors gros lots : 71 en 2 €, 55 en 5 €, 51 en 10 €. Attention, près du seuil les creux explosent. **Vise au moins 60 à 65 après la montée.**
 

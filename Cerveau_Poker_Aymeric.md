@@ -1,7 +1,7 @@
 # Cerveau Poker : base de règles No-Limit Hold'em
 
-Version 13, 28 décembre 2026. Priorité : tournois (MTT), hors ICM et KO, avec des repères cash game.
-Base tirée de 46 vidéos et de 73 flops calculés au solveur, avec tes charts préflop exactes de PST2, ses solutions GTO à 25 et 12,5 BB, et l'analyse de 7 261 de tes mains d'Expresso Winamax et de 479 mains Betclic (liste en section 15), reformulée et complétée.
+Version 14, 29 décembre 2026. Priorité : tournois (MTT), hors ICM et KO, avec des repères cash game.
+Base tirée de 59 vidéos et de 75 flops calculés au solveur, avec tes charts préflop exactes de PST2, ses solutions GTO à 25 et 12,5 BB, et l'analyse de 7 261 de tes mains d'Expresso Winamax et de 479 mains Betclic (liste en section 15), reformulée et complétée.
 
 ---
 
@@ -79,6 +79,8 @@ Ce que j'ai fait, et pourquoi :
 | Turn après un flop checké | 9F |
 | River : quelle taille miser, payer ou non | 9G, puis 9D |
 | **Deviner sa main, ou choisir une taille selon ce qui paie** | 9I, exemples en 9J, outil `outils/lecture.py` |
+| **Choisir un bluff, un 3-bet léger ou un call limite** | 9K, bloqueurs et débloqueurs, outil `outils/bloqueurs.py` |
+| À quelle heure et sur quelle room jouer | outil `outils/niveau.py` |
 | En big blind | 8, ou 8B contre la small blind |
 | Trois joueurs ou plus | 8C en priorité |
 | Flop, pot relancé une fois | 9 |
@@ -243,6 +245,7 @@ Mesuré avec les EV GTO de PST2 : combien la main couchée aurait rapporté face
 4. Quelle est la range de celui qui a relancé, vu sa position et son profil ?
 5. Ma main veut-elle un gros pot, un petit pot, ou faire coucher ?
 6. Si je relance et qu'on me fait tapis, qu'est-ce que je fais ? Suis-je en train de gâcher une bonne main ?
+7. Pour un 3-bet léger : mes cartes bloquent-elles ce qui continue, et laissent-elles ce qui se couche ? (9K)
 
 ### 1.2 Post-flop
 
@@ -252,6 +255,7 @@ Mesuré avec les EV GTO de PST2 : combien la main couchée aurait rapporté face
 4. Quel est le SPR, et est-ce que je veux jouer tout le tapis ?
 5. Quelles cartes de la turn m'aident, et lesquelles me gênent ?
 6. Mon adversaire fait-il l'erreur qui justifie de m'écarter de la base ?
+7. À la river : mes cartes bloquent-elles ses calls, ses folds ou ses bluffs ? (9K)
 
 ---
 
@@ -3561,6 +3565,141 @@ Chaque ligne suit le même chemin : action, déduction, décision. Reformulé.
 
 ---
 
+## 9K. Bloqueurs et débloqueurs
+
+Sources : V47 à V59, le solveur (S4) et les charts, comptés combo par combo avec `outils/bloqueurs.py`.
+
+**Bloquer** : mes cartes enlèvent des mains à l'adversaire. **Débloquer** : mes cartes lui laissent toutes ses mains d'un certain type. Aucune carte n'est bonne ou mauvaise en soi : tout dépend de ce que je veux qu'il ait.
+
+### 9K.1 La méthode en quatre questions
+
+1. **Qu'est-ce que je veux ?** Qu'il se couche, qu'il paie, ou qu'il soit en bluff.
+2. **Quelles mains a-t-il vraiment ici ?** Une main sortie de sa range ne se bloque pas.
+3. **Lesquelles mes deux cartes enlèvent-elles ?** Compter les combos des deux côtés.
+4. **Est-ce que ça suffit pour changer d'avis ?** Seulement si deux actions se valent presque.
+
+| Je veux | Mes cartes doivent bloquer | Mes cartes doivent laisser |
+|---|---|---|
+| Bluffer | Les mains qui paient | Les mains qui se couchent |
+| Payer un bluff possible | Ses mains de valeur | Ses bluffs, surtout les tirages ratés |
+| Être payé avec une bonne main | Rien d'utile, si possible | Les mains moins bonnes qui paient |
+
+**Compter vite [Calcul]**
+
+| Sa main | Sans bloqueur | J'ai une de ces cartes | J'ai les deux |
+|---|---|---|---|
+| Une paire (AA) | 6 | 3 | 1 si j'ai la même paire |
+| Non assortie (AKo) | 12 | 9 | 7 si mes deux cartes sont dépareillées |
+| Assortie (AKs) | 4 | 3 | 2 si mes deux cartes sont dépareillées |
+| Les deux ensemble (AK) | 16 | 12 | 9 |
+
+### 9K.2 Règles générales
+
+| ID | Règle | Pourquoi | Src |
+|---|---|---|---|
+| BLQ-01 | Un bloqueur ne compte que s'il touche des mains que l'adversaire peut avoir après toutes ses actions | S'il a seulement payé avant le flop, il a rarement AA : mon as n'y bloque presque rien | V50 V55 A |
+| BLQ-02 | Regarder les deux côtés : ce que j'enlève à ses calls **et** à ses folds | Une même carte peut bloquer une top paire et trois tirages ratés | V55 A |
+| BLQ-03 | Pour bluffer, bloquer les calls et débloquer les folds | Il se couche plus souvent | V47 V50 V56 A |
+| BLQ-04 | Pour payer, débloquer ses bluffs passe avant bloquer sa valeur | Les bluffs sont moins nombreux : en enlever un pèse plus lourd | V47 V58 A |
+| BLQ-05 | Plus sa range est étroite, plus un bloqueur compte : 4-bet, river, pot déjà gros | Enlever 3 combos sur 20 change tout, 3 sur 300 rien | V51 V55 V56 A |
+| BLQ-06 | Au flop dans un pot relancé une fois, décider d'abord avec la force, l'équité et la position | Les ranges sont trop larges | V51 V56 A |
+| BLQ-07 | Le bloqueur départage, il ne décide pas. L'utiliser en dernier | Il déplace le gain de peu, sauf range très étroite | V51 V57 A |
+| BLQ-08 | La tendance du joueur passe avant. S'il ne bluffe pas, je me couche même avec le bloqueur parfait. S'il ne se couche pas, je ne bluffe pas | Dans une simulation, 1 à 2 points de bluffs en trop suffisent à rendre payants presque tous les calls limites | V56 V57 A |
+| BLQ-09 | Avoir **deux** mauvais bloqueurs est bien pire que d'en avoir un | Un seul se pardonne parfois, faute de meilleurs bluffs | V56 A ; S4 |
+
+### 9K.3 Avant le flop : pourquoi K8 plutôt que K9
+
+**L'idée.** Le bouton ouvre. Je cherche une main pour 3-bet en bluff. Une bonne candidate a une grosse carte qui bloque ce qui continue (AK, KQ, KK) et une petite carte absente des mains qu'il va coucher (Q9, J9, T9, K9).
+
+**Le compte exact, bouton à 25 BB, je fais tapis [Calcul]**
+
+| Ma main | Il se couche, charts contre un récréatif | Il se couche, charts contre un bon joueur |
+|---|---|---|
+| Sans bloqueur | 75,8 % | 68,1 % |
+| A8o | 77,5 % | 69,8 % |
+| A5s | 77,2 % | 69,7 % |
+| K8o | 76,1 % | 68,6 % |
+| Q8o | 76,1 % | 68,4 % |
+| K9o | 75,5 % | 67,9 % |
+| Q9o | 75,6 % | 67,7 % |
+| T9s | 74,9 % | 67,0 % |
+
+**Ce que ça dit.** Le sens est bon : K8 fait plus coucher que K9, et Q8 plus que Q9. Mais l'écart est de 0,5 à 0,7 point. **L'as** est le seul gros bloqueur : environ 1,5 point.
+
+**Le piège.** Pour un tapis avec K8s ou K9s en BB à 25 BB contre un bon joueur, le bloqueur rapporte environ 0,08 BB à K8s. Mais K9s gagne plus souvent quand il est payé, ce qui vaut environ 0,26 BB. Le tapis de K9s rapporte donc **plus** (+0,59 contre +0,40 BB). Si la chart pousse K8s et paie avec K9s, c'est surtout parce que **K9s est assez bon pour payer**. K8s l'est moins : il ne perd rien à devenir un bluff.
+
+| ID | Règle | Pourquoi | Src |
+|---|---|---|---|
+| BLQ-10 | Prendre comme bluffs les mains **juste sous** celles qui paient bien, avec un As ou un Roi | Elles ne gâchent pas un bon call, et elles bloquent | V48 A ; charts |
+| BLQ-11 | Entre deux mains voisines, préférer celle dont la petite carte n'est pas dans ses folds : K8 ou K7 plutôt que K9, Q8 plutôt que Q9 | 0,5 à 0,7 point de folds en plus. Sert à départager, rien de plus | Calcul ; V48 A |
+| BLQ-12 | L'As est le meilleur bloqueur avant le flop : AA passe de 6 à 3 combos, AK de 16 à 12 | Presque tout ce qui continue contient un As | V48 V52 V53 V54 A |
+| BLQ-13 | A5s et A4s sont les meilleurs bluffs de 4-bet : l'As bloque, le 5 ne gêne aucun fold, et la main fait quinte ou couleur | Trois qualités à la fois. Contre AA-QQ et AK, A5s bloque environ un cinquième des combos | V48 V56 V59 A |
+| BLQ-14 | Éviter QJ, JT et T9 en 4-bet bluff | Elles n'enlèvent rien à AA, KK, AK, et prennent des mains qu'il aurait couchées | V56 V59 A |
+| BLQ-15 | Un bloqueur ne transforme pas un fold en 3-bet. K8o en SB face au bouton à 25 BB reste un fold dans les deux charts | L'équité une fois payé et la position comptent plus | Charts R1 |
+| BLQ-16 | En poussant à 8 BB en tête-à-tête, un As gagne 2 points de folds, une petite main comme 87 en perd 1 | A2o pousse, 87o et K2o limpent | Calcul ; R1 |
+| BLQ-17 | L'ordre de grandeur change peu entre 13 et 25 BB : 1 à 2 points de folds pour un As, moins d'un point pour les autres cartes | Retenir l'As, oublier les détails | Calcul |
+
+### 9K.4 La river : deux coups résolus
+
+Expresso, 25 BB, le bouton ouvre à 2, la BB paie. Il mise un tiers du pot au flop, 60 % à la turn. River : tapis de 17 BB dans 16,5, ou check. Une main « vide » a moins de 22 % d'équité.
+
+**La couleur rate : K♥ 8♥ 3♣ 5♠ 2♦ (S4)**
+
+| Main vide du bouton | Part de tapis |
+|---|---|
+| Aucun cœur | 94 % |
+| Un cœur | 53 % |
+| Deux cœurs | 41 % |
+| J♣T♣ | 98 % |
+| J♥T♥ | 0 % |
+
+Pourquoi : ses cœurs ratés sont justement les mains qui se couchent. Si je les ai, il lui reste plus de rois.
+
+**La couleur arrive : K♠ 9♠ 4♦ 2♣ 7♠ (S4)**
+
+| Main vide du bouton | Part de tapis |
+|---|---|
+| Un pique | 94 % |
+| Aucun pique | 7 % |
+| A♠5♦ | 100 % |
+| A♥5♦ | 0 % |
+| Q♠J♦ | 100 % |
+| Q♥J♦ | 0 % |
+
+Pourquoi : maintenant ce sont les couleurs qui paient. Un pique en enlève. Et du côté de la BB, avec une paire de 9 sans pique elle paie 2 % du temps, avec un pique 57 %.
+
+| ID | Règle | Pourquoi | Src |
+|---|---|---|---|
+| BLQ-18 | Tirage couleur raté : bluffer avec les mains **sans** cette couleur | 94 % de tapis contre 41 % | S4 ; V47 V55 V56 V59 A |
+| BLQ-19 | Couleur arrivée : bluffer avec **une** carte de cette couleur, l'as en premier | 94 % de tapis contre 7 % | S4 ; V54 V59 A |
+| BLQ-20 | Exception : les toutes pires mains bluffent même avec deux cartes de la couleur ratée. 7♥6♥ fait tapis 100 % du temps | Elles ne gagnent jamais au check, et bloquent moins de folds que les grosses cartes | S4 |
+| BLQ-21 | Exception : si le coup a été checké jusqu'à la river, le tirage raté redevient un bon bluff | Les tirages auraient misé avant : ils sont rares des deux côtés | V49 A |
+| BLQ-22 | Exception : si je n'ai presque que des tirages ratés comme bluffs, je bluffe avec | Il faut bien quelques bluffs, sinon il me lit | V56 A |
+| BLQ-23 | Pour payer un tapis quand la couleur a raté, choisir la paire **sans** carte de cette couleur | Je lui laisse ses bluffs. A4 vaut alors mieux que A9 si ses tirages contiennent des 9 | V47 V59 A |
+| BLQ-24 | Une main nettement bonne paie toujours : le bloqueur ne la fait pas coucher | Sur le premier coup, une paire de rois paie à 100 %, avec ou sans cœur. Le cœur lui coûte quand même 1,3 BB | S4 |
+| BLQ-25 | Entre deux bluffs, préférer celui qui partage une carte avec mes mains de valeur | L'adversaire ne peut pas s'adapter sans payer mes bonnes mains | V49 A |
+
+### 9K.5 Pour la valeur
+
+| ID | Règle | Pourquoi | Src |
+|---|---|---|---|
+| BLQ-26 | Avec une main énorme, vérifier que je ne tiens pas toutes les cartes qui paient | KK sur K-8-3 : sur 88 combos de Kx et de brelans qui paient, il en reste 33 | Calcul ; CBT-10 |
+| BLQ-27 | Miser plus volontiers une bonne main qui laisse ses top paires intactes | Plus de mains à faire payer | Logique de BLQ-26 |
+
+### 9K.6 Dans une review
+
+Pour chaque bluff, chaque call à la river et chaque 3-bet ou 4-bet léger, écrire **une** phrase : la carte, ce qu'elle enlève, et si ça change la décision. Exemples :
+
+- « Ton 8♥ bloque ses cœurs ratés : c'est une raison de plus de te coucher. »
+- « Ton as de pique lui enlève la meilleure couleur. Bon bluff, contre un joueur capable de coucher. »
+- « Ton roi bloque AK, mais ici ça ne change rien : la main est trop faible pour 3-bet. »
+
+Ne pas parler de bloqueurs au flop, sur une value évidente, ou quand l'écart est minuscule. Contre les joueurs récréatifs, rappeler d'abord s'ils se couchent ou s'ils bluffent (0B.5, 9I.3, 12).
+
+**Désaccord entre sources.** V49 trouve qu'un bon adversaire compense en partie, donc que débloquer les tirages ratés compte moins que choisir des bluffs rares. V47, V55, V56 et V59 le placent au premier rang. Dans les deux coups S4, l'effet est très fort. À petite limite, l'adversaire ne compense pas : suivre BLQ-18 et BLQ-19.
+
+---
+
 ## 10. Cotes et équité
 
 ### 10.1 Table à mémoriser
@@ -5808,9 +5947,23 @@ Les fiches main par main de ces 24 flops sont dans la page « Ranges postflop »
 | V44 | [How Bet Size Tells Expose Opponents' Range](https://www.youtube.com/watch?v=fPmW_y02u7s) | CrushlivePoker |
 | V45 | [Lecture de main à plusieurs joueurs](https://www.youtube.com/watch?v=bMvDV3cjdcw) | CrushlivePoker |
 | V46 | [Apprendre à lire la main adverse](https://www.youtube.com/watch?v=CrhNBQf9dBE) | CrushlivePoker |
+| V47 | [Comment jouer les blockers au poker ?](https://www.youtube.com/watch?v=UJDqlW7FJWM) | Kill Tilt (2021) |
+| V48 | [Why is A5s the Solver's Favorite Hand?](https://www.youtube.com/watch?v=F8iaGHVq0fE) | GTO Wizard |
+| V49 | [How to Find Good Bluffs in Poker?](https://www.youtube.com/watch?v=JbyOha1Q7m8) | GTO Wizard |
+| V50 | [Poker Blockers and Unblockers](https://www.youtube.com/watch?v=sQcHKtnFLWU) | Poker Made Clear |
+| V51 | [Intro to Blockers and Unblockers](https://www.youtube.com/watch?v=AWOyC9nD4u0) | GTOx (VTCheck) |
+| V52 | [The Power of Preflop Blockers](https://www.youtube.com/watch?v=DIEoHOkBe6U) | SplitSuit, The Poker Bank |
+| V53 | [Bluff 3-Betting With Blockers Preflop](https://www.youtube.com/watch?v=Mmt-e_9doaE) | SplitSuit, The Poker Bank |
+| V54 | [Les blockers](https://www.youtube.com/watch?v=SV7Wq3p1RD4) | Tuto-Poker |
+| V55 | [Evaluating Blockers](https://www.youtube.com/watch?v=F6Fp6hen0hk) | Guerrilla Poker |
+| V56 | [Do Blockers Really Matter?](https://www.youtube.com/watch?v=J77mikR7Vrs) | Upswing Poker |
+| V57 | [How Blockers REALLY Work In Poker](https://www.youtube.com/watch?v=4dxS8iTqLVI) | BluffTheSpot |
+| V58 | [The Real Reason Blockers Matter](https://www.youtube.com/watch?v=4kyknpR9HZ8) | 2 Card Confidence |
+| V59 | [Poker Blockers Explained in 10 Minutes](https://www.youtube.com/watch?v=3PSSChQjxh0) | High Stakes Hands |
 | S1 | [postflop-solver](https://github.com/b-inary/postflop-solver), 15 flops, hypothèses en 14C.1 | Calcul |
 | S2 | Même solveur, 34 flops en Expresso, hypothèses en 14D.1 | Calcul |
 | S3 | Même solveur, 24 flops en Expresso à 13 BB (14E) | Calcul |
+| S4 | Même solveur, 2 rivers d'Expresso à 25 BB résolues combo par combo (9K.4), précision 0,8 % du pot | Calcul |
 | R1 | Appli River et charts PST2, versions Exploit et GTO. | Tes ranges |
 | G1 | Solutions GTO de PST2 en cache (3 joueurs à 25 BB, tête-à-tête à 12,5 BB) et table d'EV de 1 à 35 BB. | Calcul PST2 |
 | N1 | Modèle à plusieurs joueurs calé sur G1, contrôles en 5D.7 | Estimation calculée |
@@ -5819,4 +5972,4 @@ Les fiches main par main de ces 24 flops sont dans la page « Ranges postflop »
 
 ### Pour ajouter une vidéo
 
-Donner le prochain code (V47), reprendre les préfixes existants (OPN, FAC, TBT, BB, BVB, CBT, EQT, GEO, PRO, SHT, MUL, P3B, TRN, RIV, PAS, FOP, OVR, LMP, P3O, PRB, DLY, RVS, XPO, CAS, SOL, RNG, XPF, XPR, GTX, GTR, NMX, NMR, NMJ, SPR, SPN, SPC, MOI, ADV, LIR, TAI, RAI), numéroter à la suite, indiquer la confiance A, B ou C, fusionner les doublons, et noter tout désaccord en 12.5.
+Donner le prochain code (V60), reprendre les préfixes existants (OPN, FAC, TBT, BB, BVB, CBT, EQT, GEO, PRO, SHT, MUL, P3B, TRN, RIV, PAS, FOP, OVR, LMP, P3O, PRB, DLY, RVS, XPO, CAS, SOL, RNG, XPF, XPR, GTX, GTR, NMX, NMR, NMJ, SPR, SPN, SPC, MOI, ADV, LIR, TAI, RAI, BLQ), numéroter à la suite, indiquer la confiance A, B ou C, fusionner les doublons, et noter tout désaccord en 12.5.

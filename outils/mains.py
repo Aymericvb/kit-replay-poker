@@ -115,8 +115,32 @@ def bilan_winamax(t):
     f=lambda p:(re.search(p,t) or [0,None])[1]
     b=f(r'Buy-In : (.*)');p=f(r'You finished in (\d+)');g=f(r'You won ([\d.]+)€')
     if p:return m[1].strip(),sum(float(z) for z in re.findall(r'([\d.]+)€',b or '')),int(p),float(g or 0)
+def base_pst(chemin):
+    """base .duckdb de Poker Spin Tracker 2 : seulement les tables des mains, en lecture seule"""
+    try:import duckdb
+    except ImportError:sys.exit('Installer : pip install duckdb --break-system-packages')
+    c=duckdb.connect(chemin,read_only=True);pl=collections.defaultdict(list);ac=collections.defaultdict(list)
+    for r in c.execute('select hand_id,seat,is_hero,position,starting_stack_bb,hole_cards from hand_players order by hand_id,seat').fetchall():pl[r[0]].append(r[1:])
+    for r in c.execute('select hand_id,street,seat,action_type,amount_bb,is_all_in from hand_actions order by hand_id,order_no').fetchall():ac[r[0]].append(r[1:])
+    for i,src,bd,t,tid,room,buy,cev in c.execute('select h.hand_id,h.source_hand_id,h.board,h.played_at_utc,h.tournament_id,t.room,t.total_buy_in_cents,t.cev_chips from hands h join tournaments t on t.id=h.tournament_id').fetchall():
+        nm={s:MOI if m else f'J{s}' for s,m,*_ in pl[i]};h=dict(site=room,id=str(src).lstrip('#'),partie=f'pst {tid}',nom='Expresso',mode='Expresso',date=t.strftime('%Y-%m-%d %H:%M'),bb=1.,ante=0,n=len(nm),tapis={},pos={},montre={},posts={},antes={},A=[],buy=(buy or 0)/100,board=list(bd or []),cev=cev)
+        for s,m,p,st,hc in pl[i]:
+            n=nm[s];h['tapis'][n]=st;h['pos'][n]='BTN' if p=='BTN' else 'SB' if p.startswith(('SB','HU_SB')) else 'BB'
+            if hc and hc[0]:h['montre'][n]=' '.join(hc)
+        h['cartes']=h['montre'].pop(MOI,None)
+        if not h['cartes']:continue
+        h['main']=lab(h['cartes']);r0='pre';put=collections.Counter();inv=collections.Counter()
+        for r,s,a,v,ai in ac[i]:
+            if r!=r0:put.clear();r0=r
+            n=nm[s];put[n]+=v;inv[n]+=v
+            if a=='post_ante':h['ante']+=v;h['antes'][n]=v;put[n]-=v
+            elif a[:4]=='post':h['posts'][n]=v
+            else:h['A'].append([{'preflop':'pre'}.get(r,r),n,dict(fold='F',check='X',call='C',bet='B',**{'raise':'R'})[a],v if a in('call','bet') else put[n] if a=='raise' else 0,bool(ai)])
+        h['inv']=dict(inv);h['net']=0;h['ok']=True;yield h
 def lire(chemins):
-    M={};R={}
+    M={};R={};B=[c for c in chemins if c.endswith('.duckdb')];chemins=[c for c in chemins if c not in B]
+    for c in B:
+        for h in base_pst(c):M[h['site'],h['id']]=h
     for n,t in textes(chemins):
         if '*** HEADER ***' in t:L=betclic(t)
         elif 'HandId' in t:L=winamax(t)
@@ -124,7 +148,7 @@ def lire(chemins):
             z=bilan_winamax(t)
             if z:R[z[0]]=z[1:]
             continue
-        for h in L:M[h['site'],h['id']]=h
+        for h in L:M.setdefault((h['site'],h['id']),h)
     L=sorted(M.values(),key=lambda h:(h['date'],h['id']))
     for i,h in enumerate(L):
         h['no']=i+1

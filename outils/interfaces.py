@@ -6,9 +6,10 @@ python3 outils/interfaces.py lecon --theme cote [--export MAINS.zip] [-n 10] -o 
 python3 outils/interfaces.py bilan --export MAINS.zip [--texte texte.json] -o page.html
 python3 outils/interfaces.py progres --export A.zip B.zip -o page.html
 python3 outils/interfaces.py adversaires --export MAINS.zip -o page.html
+python3 outils/interfaces.py niveau --export MAINS.zip [autres exports] -o page.html
 python3 outils/interfaces.py solveur --solution solution.json -o page.html
 
-Thèmes de leçon : cote, lecture, limp-bouton, bb-limp, hu-sb, tapis, mes-erreurs, mix.
+Thèmes de leçon : cote, lecture, bloqueurs, limp-bouton, bb-limp, hu-sb, tapis, mes-erreurs, mix.
 texte.json (facultatif, écrit par l'IA) : {"titre": "...", "resume": "...", "forts": ["..."], "consignes": ["..."]}"""
 import sys,os,re,json,argparse,random,collections
 ICI=os.path.dirname(os.path.abspath(__file__));RAC=os.path.join(ICI,'..');sys.path.insert(0,ICI)
@@ -56,6 +57,7 @@ THEMES={
 'bb-limp':('En BB contre un limp',['Checker est gratuit : tu ne te couches jamais.','Relance pour la valeur, pas avec un Roi ou une Dame moyenne.','Un tapis court prend souvent le pot tout de suite.'],['bb_vs_sb_limp_3max','bb_vs_btn_limp_3max','hu_bb_vs_sb_limp']),
 'hu-sb':('En tête-à-tête, en SB',['Tu joues la grande majorité de tes mains.','Le limp est une vraie arme, surtout avec les mains moyennes.','Plus le tapis est court, plus le tapis direct remplace la relance.'],['hu_sb_first_in']),
 'tapis':('Payer un tapis avant le flop',['Regarde qui pousse, et avec combien de blindes.','Plus le tapis est court, plus tu paies large.','Après avoir relancé, une main trop juste se couche.'],['hu_bb_vs_sb_allin','bb_vs_btn_allin_3max','bb_vs_sb_allin_3max','sb_vs_btn_allin_3max']),
+'bloqueurs':('Bloqueurs et débloqueurs',['Pour bluffer : bloque les mains qui paient, laisse celles qui se couchent.','Pour payer : laisse ses bluffs. C\'est plus important que de bloquer ses bonnes mains.','Un bloqueur départage deux choix proches. Il ne sauve pas une mauvaise main, et il ne fait pas coucher un joueur qui paie tout.'],[]),
 'mes-erreurs':('Rejoue tes propres erreurs',['Ces situations viennent de tes parties.','Décide avant de regarder ce que tu avais fait.','Si tu te trompes deux fois au même endroit, c\'est ta prochaine leçon.'],[]),
 'mix':('Entraînement complet',['Un peu de tout : avant le flop, cote et lecture.','Prends le temps de dire ta raison à voix haute.','Vise 8 bonnes réponses sur 10.'],['btn_first_in_3max','sb_btn_fold_3max','sb_vs_btn_limp_3max','bb_vs_btn_raise_3max','hu_sb_first_in','hu_bb_vs_sb_limp','hu_bb_vs_sb_allin'])}
 MOTS=['Me coucher','Checker',None,'Relancer','Tapis']
@@ -80,7 +82,7 @@ def q_pref(spot,eff,main,D,moi=None,rd=random):
     ch=[[MOTS[k] or c,x[k]] for k in range(5) if pr[k]]
     m=max(ch,key=lambda z:z[1]);n=[z for z in ch if z[1]>=5]
     ex=f"Ta chart joue {main} ainsi : "+', '.join(f"{z[0].lower()} {z[1]:.0f} %" for z in sorted(n,key=lambda z:-z[1]))+'.'
-    return dict(t='pre',sit=SIT[spot][0],gr=SIT[spot][1],bb=eff,main=main,c=cartes(main,rd),ch=[[z[0],1 if z[1]>=25 or z is m else 0] for z in ch],ex=ex,enp=moi,**autour(spot,eff,main),pos='BTN' if spot.startswith('btn') else 'SB' if 'sb_' in spot[:6] else 'BB')
+    return dict(t='pre',sit=SIT[spot][0],gr=SIT[spot][1],bb=eff,main=main,c=cartes(main,rd),ch=[[z[0],1 if z[1]>=25 or z is m else 0] for z in ch],ex=ex,enp=moi,frq=[z[1] for z in ch],**autour(spot,eff,main),pos='BTN' if spot.startswith('btn') else 'SB' if 'sb_' in spot[:6] else 'BB')
 def voisins(h):
     i=RK.index(h[1]);return[h[0]+RK[j]+h[2:] for j in(i-1,i+1) if 0<=j<13 and RK[j]!=h[0]] if len(h)==3 else[]
 def q_charts(spots,n,rd):
@@ -168,6 +170,8 @@ def d_lecon(theme,n=10,L=None,graine=None):
     rd=random.Random(graine);random.seed(graine);t,r,s=THEMES[theme]
     if theme=='cote':Q=banque()
     elif theme=='lecture':Q=q_lecture(n,rd)
+    elif theme=='bloqueurs':
+        from bloqueurs import lecon;Q=lecon(n,rd)
     elif theme=='mes-erreurs':
         if not L:sys.exit('mes-erreurs demande --export')
         Q=q_erreurs(L,n,rd)
@@ -262,12 +266,15 @@ def d_cerveau(autre=False):
             R.append([m[1],S.index(sec),c[0].replace('**',''),' · '.join(x.replace('**','') for x in c[1:]),g[1] if g else ''])
     n=collections.Counter(r[1] for r in R);garde=[i for i in range(len(S)) if n[i]]
     return dict(s=[[S[i],n[i]] for i in garde],r=[[r[0],garde.index(r[1])]+r[2:] for r in R])
-OUTILS=[('replay','Revoir mes mains'),('lecon','Prendre une leçon'),('quiz','Faire le quiz'),('bilan','Trouver mes fuites'),('progres','Suivre mes progrès'),('ranges','Vérifier une range'),('cote','Calculer une cote'),('solveur','Demander au solveur'),('adversaires','Étudier les adversaires'),('cerveau','Consulter le cerveau')]
+def d_quiz(graine=None):
+    """coups racontés à la main, plus des spots au hasard : banque du solveur et charts tirées à chaque fois"""
+    import quiz,generateur as g;rd=random.Random(graine);random.seed(graine);return dict(fixe=quiz.preparer(),hasard=g.banque()+g.preflop(120,rd))
+OUTILS=[('replay','Revoir mes mains'),('lecon','Prendre une leçon'),('quiz','Faire le quiz'),('bilan','Trouver mes fuites'),('progres','Suivre mes progrès'),('ranges','Vérifier une range'),('cote','Calculer une cote'),('solveur','Demander au solveur'),('adversaires','Étudier les adversaires'),('niveau','Trouver les joueurs faibles'),('cerveau','Consulter le cerveau')]
 def d_accueil(dispo,ex=True):return dict(dispo=dispo,ex=ex,n=len(d_cerveau()['r']))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('quoi',choices=['tout','accueil']+[k for k,_ in OUTILS if k!='replay']);p.add_argument('-o',required=True);p.add_argument('--export',nargs='+');p.add_argument('--theme',default='mix',choices=list(THEMES));p.add_argument('-n',type=int,default=10);p.add_argument('--autre',action='store_true',help="joueur autre qu'Aymeric : retire ses fuites du cerveau");p.add_argument('--texte');p.add_argument('--solution');p.add_argument('--graine',type=int);a=p.parse_args()
-    L=analyser(a.export) if a.export else None
-    if a.export and not L:sys.exit('Aucune main lue dans cet export.')
+    L=analyser(a.export) if a.export and a.quoi!='niveau' else None
+    if a.export and not L and a.quoi!='niveau':sys.exit('Aucune main lue dans cet export.')
     txt=json.load(open(a.texte)) if a.texte else None;q=a.quoi
     def besoin():
         if not L:sys.exit(q+' demande --export avec un historique de mains')
@@ -275,9 +282,12 @@ if __name__=='__main__':
     elif q=='cote':page(q,{},a.o)
     elif q=='cerveau':page(q,d_cerveau(a.autre),a.o)
     elif q=='lecon':page(q,[d_lecon(a.theme,a.n,L,a.graine)],a.o)
-    elif q=='quiz':import quiz;page(q,quiz.preparer(),a.o)
+    elif q=='quiz':page(q,d_quiz(a.graine),a.o)
     elif q=='bilan':besoin();page(q,d_bilan(L,txt),a.o)
     elif q=='progres':besoin();page(q,d_progres(L),a.o)
+    elif q=='niveau':
+        if not a.export:besoin()
+        import niveau;page(q,niveau.donnees(lire(a.export)),a.o)
     elif q=='adversaires':besoin();page(q,d_adv(L),a.o)
     elif q=='solveur':page(q,json.load(open(a.solution or os.path.join(RAC,'exemple','solution.json'))),a.o)
     elif q=='accueil':page(q,d_accueil([]),a.o)
@@ -285,8 +295,8 @@ if __name__=='__main__':
         f=lambda k:os.path.join(a.o,k+'.html');import shutil;E=os.path.join(RAC,'exemple')
         page('ranges',d_ranges(),f('ranges'));page('cote',{},f('cote'));page('cerveau',d_cerveau(a.autre),f('cerveau'))
         page('lecon',[d_lecon(k,a.n,L,a.graine) for k in THEMES if k!='mes-erreurs' or L],f('lecon'))
-        import quiz;page('quiz',quiz.preparer(),f('quiz'))
+        page('quiz',d_quiz(a.graine),f('quiz'))
         page('solveur',json.load(open(a.solution or os.path.join(E,'solution.json'))),f('solveur'))
         shutil.copy(os.path.join(E,'replay.html'),f('replay'));print('Écrit :',f('replay'),'(exemple)')
-        if L:page('bilan',d_bilan(L,txt),f('bilan'));page('progres',d_progres(L),f('progres'));page('adversaires',d_adv(L),f('adversaires'))
+        if L:page('bilan',d_bilan(L,txt),f('bilan'));page('progres',d_progres(L),f('progres'));page('adversaires',d_adv(L),f('adversaires'));import niveau;page('niveau',niveau.donnees(L),f('niveau'))
         page('accueil',d_accueil([k for k,_ in OUTILS if os.path.exists(f(k))],not L),f('index'))
