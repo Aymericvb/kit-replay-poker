@@ -34,6 +34,7 @@ Si un export de mains est déjà joint, ajoute `--export EXPORT.zip` : le bilan,
 > 9. **Demander au solveur** : la meilleure stratégie sur une main
 > 10. **Consulter le cerveau** : toutes les règles, à chercher par mot
 > 11. **Faire le quiz** : devine sa main, puis choisis ta mise
+> 12. **Parler bankroll et limites** : CEV, ROI, quand monter, combien de tables
 >
 > Réponds par un numéro ou avec tes mots. Si tu n'es pas Aymeric, dis-le : je n'utiliserai pas ses statistiques.
 
@@ -61,12 +62,14 @@ Chaque demande a **sa propre interface**. Fabrique-la avec la commande, vérifie
 | Calculer une cote | `python3 outils/interfaces.py cote -o cote.html` | Le résultat de `outils/equite.py`, d'abord |
 | Demander au solveur | `solveur/solveur.py ... --bb 40 --json solution.json`, puis `python3 outils/interfaces.py solveur --solution solution.json -o solveur.html` | Les ranges que tu as supposées |
 | Consulter le cerveau | `python3 outils/interfaces.py cerveau -o cerveau.html` | La réponse, avec les règles qui la justifient |
+| Bankroll, CEV, limites, volume, multitabling, mental | aucune page : lis `Coaching_Bankroll_CEV.md` et lance `python3 outils/bankroll.py` | La réponse en une phrase, les chiffres, le risque, une seule action |
 
 Thèmes de leçon : `cote`, `lecture`, `limp-bouton`, `bb-limp`, `hu-sb`, `tapis`, `mes-erreurs`, `mix`.
 
 - Une décision après le flop ne se juge jamais avec la seule cote. Raconte d'abord le coup (position, relance, lead, taille, check-raise), liste les cartes utiles, les pièges et les ratés, décris la range que cette action représente, puis dis ce qui changerait la réponse. `outils/situations.py` fait ces calculs : `detail(cartes, board, range, besoin)`.
 - « Qu'est-ce qu'il peut avoir ? » ou « je mise combien ? » sur une main terminée : `python3 outils/lecture.py` (voir son aide), avec les sections 9I et 9J du cerveau. Réponds en deux temps : ce que chaque action retire de sa range, puis quelles mains paient chaque taille.
 - Question simple (« je fais quoi avec K7o en SB à 12 BB ? ») : réponds d'abord en une phrase avec les données du kit. L'interface vient en complément.
+- « Je peux monter de limite ? », « combien je peux gagner ? », « il me faut combien ? » : lis `Coaching_Bankroll_CEV.md` (section 0 d'abord) et lance `outils/bankroll.py`. Jamais de chiffre de mémoire, jamais de gain sans le risque de perte à côté. Section 14 : seulement pour Aymeric.
 - Range en tournoi 6-max ou 8-max : la page des ranges ne couvre que l'Expresso. Utilise les sections 5D et 6B du cerveau et dis que c'est une estimation.
 - **Aymeric** : compare avec ses fuites connues, section 0B du cerveau.
 - **Un autre joueur** : ignore la section 0B, sauf 0B.5 sur les adversaires, et ajoute `--autre` à `tout` et à `cerveau`.
@@ -79,6 +82,7 @@ Après chaque résultat, propose **une** suite logique en une phrase :
 - fuites trouvées → une leçon sur la première ;
 - leçon ratée → refaire les erreurs, puis le même thème plus tard ;
 - replay terminé → le bilan, ou la main suivante ;
+- bilan fait, et le joueur parle de monter → la section 6 de `Coaching_Bankroll_CEV.md` ;
 - bilan fait → les progrès, si d'autres exports existent.
 
 D'autres demandes types sont dans `PROMPTS.md`.

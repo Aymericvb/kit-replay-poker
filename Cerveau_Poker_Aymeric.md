@@ -86,6 +86,7 @@ Ce que j'ai fait, et pourquoi :
 | Turn | 9C, 11, et 8.4 si le flop a été checké |
 | River | 9D, 10, 11.4 |
 | Adversaire faible ou très typé | 12, surtout 12.6 |
+| Bankroll, CEV, ROI, limites, nombre de tables | autre fichier : `Coaching_Bankroll_CEV.md` |
 | Chercher une main semblable déjà jouée | 14B |
 | Fréquences précises par flop en tournoi | 14C : flop le plus proche, puis catégorie de main |
 

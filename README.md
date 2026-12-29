@@ -29,6 +29,7 @@ Tu peux joindre tout de suite l'export de tes mains Betclic ou Winamax (.zip ou 
 | 8 | [Étudier les adversaires](#8-étudier-les-adversaires) | oui | Les tendances du groupe et comment en profiter |
 | 9 | [Consulter le cerveau](#9-consulter-le-cerveau) | non | Les règles, à chercher par mot |
 | 10 | [Faire le quiz](#10-faire-le-quiz) | non | Dix coups racontés, sa main à deviner, ta mise à choisir |
+| 11 | [Parler bankroll et limites](#11-parler-bankroll-et-limites) | au choix | Ce que vaut ton CEV, quand monter, combien de tables |
 
 ### 1. Revoir mes mains
 
@@ -149,6 +150,12 @@ Dix coups d'Expresso racontés rue par rue. Tu devines ce qu'il peut avoir, tu c
 
 <br clear="right">
 
+### 11. Parler bankroll et limites
+
+Une base à part, `Coaching_Bankroll_CEV.md`, et un calculateur, `outils/bankroll.py`, sur les grilles officielles Winamax. L'agent dit si ton CEV est fiable, ce qu'il rapporte, quelle bankroll il faut, quand monter ou descendre, et si une deuxième table vaut le coup. Il donne toujours le risque avec le gain.
+
+**À dire :** « J'ai 60 de CEV sur 500 spins et 100 € : je peux passer en 2 € ? »
+
 ## Sans agent
 
 Les pages se fabriquent aussi à la main, avec Python :
@@ -172,6 +179,8 @@ Ouvre ensuite `site/index.html`. Le replay commenté, lui, a besoin du coach pou
 | `outils/` | Lecture des mains, calculs, fabrication des pages |
 | `solveur/` | Installation et usage du solveur postflop |
 | `donnees/` | Charts préflop Expresso et coups du quiz |
+| `Coaching_Bankroll_CEV.md` | CEV, ROI, bankroll, limites, volume, multitabling, mental |
+| `donnees/` | Charts préflop Expresso |
 | `exemple/` | Un replay et une solution du solveur déjà faits |
 
 ## À savoir
