@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur de bankroll</title>
+<meta name="claude:search" content="Simulateur de bankroll pour Expresso : des curseurs pour le CEV, la bankroll, la limite, le nombre de parties, le rake et les règles de montée. Une courbe montre aussitôt le résultat courant, les bonnes et mauvaises séries et le risque de tout perdre. Calculateur de variance, fond olive.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*BASE_CSS*/
+</style></head><body><main>
+<style>
+:root{--t:#7c8a2a;--t2:#2c330f;--pan:#171b0e;--li:#ffffff1f;--co:#7fd0e8}main{max-width:1080px;display:grid;gap:14px;padding-top:10px}
+#haut{position:sticky;top:0;z-index:5;margin:0 -16px;padding:8px 16px 8px;background:#14180b;box-shadow:0 8px 16px #0009;display:grid;gap:6px}
+#haut h1{font-size:25px}#haut h1 em{font-style:normal;color:var(--brass);white-space:nowrap}#phr{font-size:15px;line-height:1.3;color:var(--soft)}#phr b{color:var(--ink)}
+#gra{width:100%;height:clamp(150px,25vh,240px);touch-action:pan-y}#gra text{font:600 13px var(--cond);fill:#c9cfba;stroke:none}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kp div{background:var(--pan);border-radius:12px;padding:11px 12px;box-shadow:inset 0 0 0 1px var(--li)}.kp b{display:block;font:700 26px/1.05 var(--cond)}.kp span{font-size:15px;line-height:1.25;color:var(--soft);display:block;margin-top:3px}.kp small{display:block;font:600 15px/1.2 var(--cond);color:var(--co);margin-top:3px}
+.pan{background:var(--pan);border-radius:14px;padding:14px;box-shadow:inset 0 0 0 1px var(--li);display:grid;gap:14px;align-content:start}.pan h2{margin:0}
+.cu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}.cu label{font:600 18px/1.15 var(--cond)}.cu output{font:700 21px/1 var(--cond);color:var(--brass);text-align:right}.cu .l{grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}.cu .l button{padding:0;font-size:24px}.cu p{grid-column:1/-1}
+input[type=range]{min-height:44px;padding:0;border:0;background:none;accent-color:var(--brass);width:100%}
+.ch{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.ch button{padding:6px 2px}.li{display:grid;gap:7px}.li>b{font:600 18px/1.15 var(--cond)}
+details{background:var(--pan);border-radius:14px;box-shadow:inset 0 0 0 1px var(--li)}summary{padding:14px;font:700 21px/1.1 var(--cond);cursor:pointer;min-height:48px}details .pan{box-shadow:none;background:none;padding-top:0}
+table{width:100%;border-collapse:collapse;font:600 17px/1.15 var(--cond)}th{font-weight:500;font-size:15px;color:var(--soft);text-align:right;padding:0 0 7px 6px;vertical-align:bottom}td{padding:9px 0 9px 6px;text-align:right;border-top:1px solid var(--li);white-space:nowrap}:is(th,td):first-child{text-align:left;padding-left:8px}.ici td{background:#e3bd6b26;color:#f6dfae}.r{color:var(--bad)}.v{color:var(--ok)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo button{font-size:17px;padding:6px 8px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#haut{grid-column:1/-1}.co2{grid-column:2}.co1{grid-column:1}}
+.col{display:grid;gap:14px;align-content:start}
+</style>
+<header id="haut"><h1 id="ti"></h1><svg id="gra" role="img" aria-label="Évolution de la bankroll"></svg><p id="phr"></p></header>
+<div class="col"><section class="pan"><h2>Tes réglages</h2><div id="base" class="col"></div></section>
+<details id="av"><summary>Plus de réglages</summary><div class="pan" id="plus"></div></details>
+<button id="zero">Revenir aux valeurs de départ</button></div>
+<div class="col"><div class="kp" id="kp"></div><div class="duo"><button id="par">Un parcours au hasard</button><button id="gar">Garder pour comparer</button></div>
+<section class="pan"><h2>Et si ton CEV changeait ?</h2><table id="tc"></table></section>
+<section class="pan"><h2>Et si ta bankroll changeait ?</h2><table id="tb"></table></section>
+<p class="so">Simulation de milliers de joueurs identiques, avec les vraies grilles de gains Winamax. Elle suppose que ton CEV ne bouge pas : c'est un ordre de grandeur, pas une promesse. La limite à 0,50 € utilise la grille à 1 €.</p></div>
+</main>
+<script>
+/*BASE_JS*/
+{
+const D=/*DONNEES*/null,GR=D.g,MI=[.5,1,2,5,10],DEF={cev:60,br:50,mi:1,n:1000,jour:10,rake:7,rb:0,jp:1,mode:0,up:60,down:35,maxi:5,baisse:10,stop:0,ret:0,mes:0,min:6.5,...D.def};
+const KE='simulateur-br';let P={...DEF};try{P={...P,...JSON.parse(localStorage.getItem(KE))}}catch(e){}
+const eu=(x,d)=>nf(x,d??(Math.abs(x)<10&&x%1?2:0))+'\u00a0€',si=(x,d)=>(x>=0?'+':'−')+eu(Math.abs(x),d),pc=(x,d=0)=>nf(x,d)+'\u00a0%';
+const BRS=[5,10,15,20,25,30,35,40,45,50,60,70,80,90,100,125,150,175,200,250,300,350,400,450,500,600,700,800,900,1000,1250,1500,2000,3000,5000],NS=[50,100,150,200,300,400,500,750,1000,1500,2000,3000,4000,5000,7500,10000];
+const RK0=m=>1-GR[m<1?1:m].reduce((a,[x,n])=>a+x*n/1e7,0)/3;
+// gains possibles d'une partie, en mises : [gain net, probabilité]
+const issues=(m,cev,p,jp=p.jp)=>{const v=Math.max(0,Math.min(1,(500+cev)/1500)),f=(1-p.rake/100)/(1-RK0(m)),r=p.rake/100*p.rb/100-1,M=new Map(),aj=(g,q)=>M.set(g,(M.get(g)||0)+q);
+ for(const[x,n]of GR[m<1?1:m]){const q=n/1e7;if(x>=100){if(jp){aj(.8*x*f+r,q*v);aj(.12*x*f+r,q*(1-v)/2);aj(.08*x*f+r,q*(1-v)/2)}else aj(r,q)}else{aj(x*f+r,q*v);aj(r,q*(1-v))}}return[...M].sort((a,b)=>a[0]-b[0])};
+const roi=(m,cev,p,jp)=>issues(m,cev,p,jp).reduce((a,[g,q])=>a+g*q,0);
+const seuil=(m,p)=>{let a=-499,b=999;for(let i=0;i<50;i++){const c=(a+b)/2;roi(m,c,p)<0?a=c:b=c}return a};
+const besoin=(m,cev,p)=>{const I=issues(m,cev,p,0);if(I.reduce((a,[g,q])=>a+g*q,0)<=0)return null;let a=1e-7,b=2;for(let i=0;i<80;i++){const t=(a+b)/2;I.reduce((s,[g,q])=>s+q*Math.exp(-t*g),0)<1?a=t:b=t}return Math.log(20)/a*m};
+const alea=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// cumul des probabilités, issue la plus fréquente testée en premier
+const tirage=(m,cev,p)=>{let c=0;const I=issues(m,cev,p);return{g:I.map(x=>x[0]*m),c:I.map(x=>c+=x[1])}};
+const simuler=(p,N,pts=50,graine=7)=>{const k0=MI.indexOf(p.mi),pas=Math.max(1,Math.round(p.n/pts)),E=[];for(let i=pas;i<p.n;i+=pas)E.push(i);E.push(p.n);
+ const cache={},T=(k,z)=>cache[k+'|'+z]??=tirage(MI[k],Math.max(-200,Math.min(400,p.cev+z-(k-k0)*p.baisse)),p),S=E.map(()=>new Float64Array(N)),mois=Math.max(1,p.jour*30);let ruine=0,arr=0,som=0,perte=0,mk=0;
+ for(let a=0;a<N;a++){const r=alea(graine*7919+a*104729);let z=0;if(p.mes){const u=Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.2832*r());z=Math.round(u*460/Math.sqrt(p.mes)/5)*5}
+  let B=p.br,k=k0,fin=0,e=0;const regle=()=>{if(p.mode){while(k>0&&B<p.down*MI[k])k--;while(k<4&&MI[k+1]<=p.maxi&&B>=p.up*MI[k+1])k++}};regle();if(B<MI[k])fin=1;let t=T(k,z);
+  for(let i=1;i<=p.n;i++){if(!fin){const u=r();let j=0;while(j<t.c.length-1&&u>t.c[j])j++;B+=t.g[j];if(p.ret&&i%mois==0)B-=Math.min(p.ret,Math.max(0,B-p.br));const kk=k;regle();if(k!=kk)t=T(k,z);if(B<MI[k]||p.stop&&B<=p.stop)fin=1}if(i==E[e])S[e++][a]=B}
+  if(fin){if(B<MI[k])ruine++;else arr++}if(B<p.br-1e-9)perte++;som+=B;mk=Math.max(mk,k)}
+ const Q=[.1,.25,.5,.75,.9],q=S.map(x=>{const y=x.slice().sort();return Q.map(z=>y[Math.min(N-1,Math.floor(z*N))])});return{E:[0,...E],q:[Q.map(()=>p.br),...q],S,ruine:100*ruine/N,arr:100*arr/N,perte:100*perte/N,N}};
+const nb=(n,max)=>Math.max(400,Math.min(max,Math.floor(1.2e7/n)));
+let R,A=null,ligne=null,tir=0;
+const dessin=(mx)=>{const s=$('gra'),W=s.clientWidth,H=s.clientHeight;if(!W||!R)return;const q=R.q,n=P.n,l=44,b=20;let hi=Math.max(...q.map(x=>x[4]),P.br*1.2,...(A&&A.n==n?A.q.map(x=>x[2]):[]));if(ligne)hi=Math.max(hi,Math.min(hi*1.7,...[Math.max(...ligne)]));hi*=1.04;
+ const x=i=>l+(W-l-8)*i/n,y=v=>6+(H-b-6)*(1-Math.max(0,Math.min(v,hi))/hi),L=a=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(''),E=R.E,bd=(a,c)=>L([...E.map((e,i)=>[x(e),y(q[i][c])]),...E.map((e,i)=>[x(e),y(q[i][a])]).reverse()])+'Z';
+ const st=[1,2,5,10,20,50,100,200,500,1000,2000,5000,1e4,2e4,5e4,1e5].find(z=>hi/z<=4)||hi/3;let o='';for(let v=0;v<=hi;v+=st)o+=`<path d="M${l} ${y(v)}H${W-8}" stroke="#ffffff1c" stroke-width="1"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${nf(v,0)}</text>`;
+ o+=`<path d="${bd(0,4)}" fill="#e3bd6b2e" stroke="none"/><path d="${bd(1,3)}" fill="#e3bd6b4d" stroke="none"/><path d="M${l} ${y(P.br)}H${W-8}" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 5"/>`;
+ if(A&&A.n==n)o+=`<path d="${L(A.E.map((e,i)=>[x(e),y(A.q[i][2])]))}" stroke="var(--co)" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+ if(ligne)o+=`<path d="${L(ligne.map((v,i)=>[x(E[i]),y(v)]))}" stroke="#fff" stroke-width="1.7"/>`;
+ o+=`<path d="${L(E.map((e,i)=>[x(e),y(q[i][2])]))}" stroke="#f3d58d" stroke-width="3.5"/><text x="${l}" y="${H-4}">0</text><text x="${W-8}" y="${H-4}" text-anchor="end">${nf(n,0)} parties</text>`;
+ if(mx!=null){const i=Math.max(0,Math.min(E.length-1,Math.round((mx-l)/(W-l-8)*(E.length-1))));o+=`<path d="M${x(E[i])} 6V${H-b}" stroke="#fff" stroke-width="1.5"/><circle cx="${x(E[i])}" cy="${y(q[i][2])}" r="5" fill="#f3d58d" stroke="none"/>`;$('phr').innerHTML=`Après <b>${nf(E[i],0)} parties</b> : le plus souvent autour de <b>${eu(q[i][2],0)}</b>. 1 fois sur 10 sous ${eu(q[i][0],0)}, 1 fois sur 10 au-dessus de ${eu(q[i][4],0)}.`}
+ s.innerHTML=o};
+const duree=n=>{const j=n/P.jour;return j<14?`${nf(j,0)} jour${j>=1.5?'s':''}`:j<60?`${nf(j/7,0)} semaines`:`${nf(j/30.4,j<300?1:0)} mois`};
+const legende=()=>{const f=R.q[R.q.length-1];$('ti').innerHTML=`${eu(P.br)} deviennent <em>${eu(f[2],0)}</em>`;$('phr').innerHTML=`Résultat du milieu après <b>${nf(P.n,0)} parties</b>, soit ${duree(P.n)}. Bande dorée : 8 joueurs sur 10. ${ligne?'Ligne blanche : un joueur au hasard.':'Touche la courbe pour lire un moment précis.'}`};
+const calcul=vif=>{R=simuler(P,nb(P.n,vif?1000:3000));ligne=null;const f=R.q[R.q.length-1],ro=roi(P.mi,P.cev,P),g=ro*P.mi,b=besoin(P.mi,P.cev,P),h=P.n*P.min/60,C=(t,k,d=0)=>A&&A.f?`<small>Gardé : ${t(A[k])}</small>`:'';
+ legende();dessin();
+ $('kp').innerHTML=[[`${eu(f[0],0)}`,'si ça va mal : 1 joueur sur 10 finit plus bas',C(v=>eu(v,0),'bas')],[`${eu(f[4],0)}`,'si ça va bien : 1 joueur sur 10 finit plus haut',C(v=>eu(v,0),'haut')],
+ [`<span class="${R.perte>40?'r':R.perte>20?'':'v'}" style="all:unset;color:var(--${R.perte>40?'bad':R.perte>20?'brass':'ok'})">${pc(R.perte)}</span>`,'de chances de finir en dessous de ta bankroll de départ',C(pc,'perte')],[`<span style="all:unset;color:var(--${R.ruine>10?'bad':R.ruine>3?'brass':'ok'})">${R.ruine>0&&R.ruine<1?'moins de 1\u00a0%':pc(R.ruine)}</span>`,'de risque de tout perdre'+(P.stop?`, et ${pc(R.arr)} de t'arrêter à ${eu(P.stop)}`:''),C(pc,'ruine')],
+ [`<span style="all:unset;color:var(--${g>0?'ok':'bad'})">${si(g*P.n,Math.abs(g*P.n)<10?1:0)}</span>`,`de gain moyen théorique, en restant à ${eu(P.mi)}`,C(v=>si(v,0),'moy')],[pc(100*ro,1),`de ROI. Tu gagnes ${pc(Math.max(0,Math.min(100,(500+P.cev)/15)),1)} des parties`,C(v=>pc(v,1),'roi')],
+ [nf(seuil(P.mi,P),0),'de CEV pour être à l\'équilibre à cette limite',''],[b==null?'Aucune':eu(Math.ceil(b/5)*5,0),b==null?'bankroll ne suffit : à ce CEV, tu perds à long terme':'de bankroll pour 5 % de risque de tout perdre, sans changer de limite',''],
+ [nf(h,0)+' h','de jeu, une table à la fois',''],[si(g*60/P.min,2),'de l\'heure en moyenne, une table','']].map(([a,t,c])=>`<div><b>${a}</b><span>${t}</span>${c}</div>`).join('');
+ clearTimeout(tir);tir=setTimeout(tables,vif?350:30);try{localStorage.setItem(KE,JSON.stringify(P))}catch(e){}};
+const tables=()=>{const rg=(p,l,ici)=>{const r=ici?R:simuler(p,nb(p.n,900),1),f=r.q[r.q.length-1];return`<tr class="${ici?'ici':''}"><td>${l}</td><td>${eu(f[0],0)}</td><td class="${f[2]>=p.br?'v':'r'}">${eu(f[2],0)}</td><td>${pc(r.ruine)}</td></tr>`},t='<thead><tr>%<th>1 sur 10<br>finit sous</th><th>Résultat<br>du milieu</th><th>Tout<br>perdre</th></tr></thead>';
+ $('tc').innerHTML=t.replace('%','<th>CEV</th>')+'<tbody>'+[-30,-15,0,15,30].map(d=>rg({...P,cev:P.cev+d},nf(P.cev+d,0),!d)).join('')+'</tbody>';
+ $('tb').innerHTML=t.replace('%','<th>Bankroll</th>')+'<tbody>'+[.5,1,2,4].map(k=>rg({...P,br:Math.max(P.mi,Math.round(P.br*k))},eu(Math.round(P.br*k)),k==1)).join('')+'</tbody>'};
+// ---------- curseurs ----------
+const CU={cev:{t:'Ton CEV',a:-20,b:160,f:v=>nf(v,0),p:'Jetons gagnés en moyenne par partie. Prends ton CEV récent, avec prudence.'},br:{t:'Bankroll de départ',L:BRS,f:v=>eu(v)},n:{t:'Nombre de parties',L:NS,f:v=>nf(v,0)},jour:{t:'Parties par jour',a:1,b:60,f:v=>nf(v,0)},
+ up:{t:'Je monte quand j\'ai',a:20,b:150,s:5,f:v=>v+' mises',p:'Comptées à la limite du dessus. 60 mises : 120 € pour jouer à 2 €.',m:1},down:{t:'Je descends sous',a:5,b:100,s:5,f:v=>v+' mises',m:1},baisse:{t:'CEV perdu à chaque limite',a:0,b:40,f:v=>nf(v,0),p:'Les joueurs sont meilleurs quand tu montes. Tu les récupères en descendant.',m:1},
+ rake:{t:'Rake',a:0,b:12,s:.5,f:v=>pc(v,1),p:'Winamax prend environ 7 %.'},rb:{t:'Rakeback',a:0,b:60,s:5,f:v=>pc(v),p:'Part du rake que la room te rend.'},stop:{t:'Je m\'arrête si je tombe à',a:0,b:200,s:5,f:v=>v?eu(v):'Jamais'},ret:{t:'Je retire chaque mois',a:0,b:200,s:5,f:v=>v?eu(v):'Rien',p:'Seulement pris sur tes gains, jamais sur la bankroll de départ.'},
+ mes:{t:'CEV mesuré sur',L:[0,50,100,200,300,500,1000,2000,5000],f:v=>v?nf(v,0)+' parties':'Sûr',p:'Un CEV mesuré sur peu de parties peut être faux. Le simulateur tire alors ton vrai niveau au hasard autour de lui.'},min:{t:'Durée d\'une partie',a:3,b:12,s:.5,f:v=>nf(v)+' min'}};
+const cur=k=>{const c=CU[k],L=c.L;return`<div class="cu" data-c="${k}" ${c.m&&!P.mode?'hidden':''}><label for="r-${k}">${c.t}</label><output id="o-${k}" for="r-${k}"></output><div class="l"><button data-d="-1" aria-label="${c.t} : moins">−</button><input type="range" id="r-${k}" min="${L?0:c.a}" max="${L?L.length-1:c.b}" step="${L?1:c.s||1}"><button data-d="1" aria-label="${c.t} : plus">+</button></div>${c.p?`<p class="so">${c.p}</p>`:''}</div>`};
+const choix=(k,t,o,m)=>`<div class="li" data-m="${m||''}" ${m&&!P.mode?'hidden':''}><b>${t}</b><div class="ch" data-k="${k}">${o.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')}</div></div>`;
+$('base').innerHTML=cur('cev')+cur('br')+choix('mi','Limite de départ',MI.map(m=>[m,m<1?'0,50\u00a0€':eu(m)]))+cur('n')+choix('mode','Pendant la simulation',[[0,'Je reste à ma limite'],[1,'Je monte et je descends']])+cur('up')+cur('down')+choix('maxi','Limite la plus haute',MI.slice(1).map(m=>[m,eu(m)]),1)+cur('baisse');
+$('plus').innerHTML=cur('rake')+cur('rb')+choix('jp','Gros jackpots (100 fois la mise et plus)',[[1,'Comptés'],[0,'Ignorés']])+cur('mes')+cur('stop')+cur('ret')+cur('jour')+cur('min');
+const pos=(k,v)=>{const L=CU[k].L;if(!L)return v;let b=0;L.forEach((x,i)=>{if(Math.abs(x-v)<Math.abs(L[b]-v))b=i});return b};
+const affiche=()=>{for(const k in CU){$('r-'+k).value=pos(k,P[k]);$('o-'+k).textContent=CU[k].f(P[k]);$('r-'+k).setAttribute('aria-valuetext',CU[k].f(P[k]))}document.querySelectorAll('.ch').forEach(d=>d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==P[d.dataset.k])));for(const k in CU)if(CU[k].m)document.querySelector(`[data-c=${k}]`).hidden=!P.mode;document.querySelectorAll('[data-m="1"]').forEach(x=>x.hidden=!P.mode)};
+let att=0;const maj=(k,v,vif)=>{P[k]=v;if(k=='up'&&P.down>v-5)P.down=v-5;if(k=='down'&&P.up<v+5)P.up=v+5;if(k=='mi'&&P.maxi<v)P.maxi=v;if(k=='maxi'&&P.mi>v)P.mi=v;affiche();cancelAnimationFrame(att);att=requestAnimationFrame(()=>calcul(vif))};
+for(const k in CU){const r=$('r-'+k),c=CU[k],lu=()=>c.L?c.L[+r.value]:+r.value;r.oninput=()=>maj(k,lu(),1);r.onchange=()=>maj(k,lu(),0);r.closest('.l').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(d<0)r.stepDown();else r.stepUp();maj(k,lu(),0)})}
+document.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>maj(b.parentNode.dataset.k,+b.dataset.v,0));
+$('zero').onclick=()=>{P={...DEF};A=null;$('gar').textContent='Garder pour comparer';affiche();calcul(0)};
+$('par').onclick=()=>{const a=Math.floor(Math.random()*R.N);ligne=[P.br,...R.S.map(s=>s[a])];const f=ligne[ligne.length-1];dessin();$('phr').innerHTML=`Ligne blanche : <b>un joueur au hasard</b>, avec exactement ton niveau. Il finit à <b>${eu(f,0)}</b>, après un point bas à ${eu(Math.min(...ligne),0)}. Appuie encore pour en voir un autre.`};
+$('gar').onclick=()=>{if(A){A=null}else{const f=R.q[R.q.length-1];A={f:1,n:P.n,E:R.E,q:R.q,bas:f[0],haut:f[4],perte:R.perte,ruine:R.ruine,moy:roi(P.mi,P.cev,P)*P.mi*P.n,roi:100*roi(P.mi,P.cev,P)}}$('gar').textContent=A?'Oublier le scénario gardé':'Garder pour comparer';calcul(0);if(A)$('phr').innerHTML='Scénario gardé en <b style="color:var(--co)">pointillés bleus</b>. Bouge un curseur pour comparer.'};
+const lire=e=>{const r=$('gra').getBoundingClientRect();dessin(e.clientX-r.left)};$('gra').onpointerdown=lire;$('gra').onpointermove=e=>{if(e.buttons||e.pointerType=='mouse')lire(e)};$('gra').onpointerleave=()=>{legende();dessin()};
+new ResizeObserver(()=>dessin()).observe($('gra'));
+self.T={simuler,roi,seuil,besoin,P:()=>P,RK0};affiche();calcul(0);
+}
+</script></body></html>

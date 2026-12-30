@@ -36,6 +36,7 @@ Si un export de mains est déjà joint, ajoute `--export EXPORT.zip` : le bilan,
 > 11. **Consulter le cerveau** : toutes les règles, à chercher par mot
 > 12. **Faire le quiz** : des spots tirés au hasard, différents à chaque fois
 > 13. **Parler bankroll et limites** : CEV, ROI, quand monter, combien de tables
+> 14. **Simuler ta bankroll** : des curseurs pour ton CEV, ta limite, ta bankroll et le nombre de parties
 >
 > Réponds par un numéro ou avec tes mots. Si tu n'es pas Aymeric, dis-le : je n'utiliserai pas ses statistiques.
 
@@ -64,7 +65,8 @@ Chaque demande a **sa propre interface**. Fabrique-la avec la commande, vérifie
 | Calculer une cote | `python3 outils/interfaces.py cote -o cote.html` | Le résultat de `outils/equite.py`, d'abord |
 | Demander au solveur | `solveur/solveur.py ... --bb 40 --json solution.json`, puis `python3 outils/interfaces.py solveur --solution solution.json -o solveur.html` | Les ranges que tu as supposées |
 | Consulter le cerveau | `python3 outils/interfaces.py cerveau -o cerveau.html` | La réponse, avec les règles qui la justifient |
-| Bankroll, CEV, limites, volume, multitabling, mental | aucune page : lis `Coaching_Bankroll_CEV.md` et lance `python3 outils/bankroll.py` | La réponse en une phrase, les chiffres, le risque, une seule action |
+| Simuler sa bankroll soi-même | `python3 outils/interfaces.py simulateur --cev 60 --bankroll 50 --mise 1 -o simulateur.html` (mets ses chiffres, sinon laisse les valeurs par défaut) | Le résultat du milieu, le risque de tout perdre, et le réglage qui change le plus la réponse |
+| Bankroll, CEV, limites, volume, multitabling, mental | aucune page, sauf le simulateur en complément : lis `Coaching_Bankroll_CEV.md` et lance `python3 outils/bankroll.py` | La réponse en une phrase, les chiffres, le risque, une seule action |
 
 Thèmes de leçon : `cote`, `lecture`, `bloqueurs`, `limp-bouton`, `bb-limp`, `hu-sb`, `tapis`, `mes-erreurs`, `mix`.
 

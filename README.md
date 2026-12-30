@@ -157,6 +157,8 @@ La page contient aussi des spots inventés : flops, profondeurs et mains tirés 
 
 Une base à part, `Coaching_Bankroll_CEV.md`, et un calculateur, `outils/bankroll.py`, sur les grilles officielles Winamax. L'agent dit si ton CEV est fiable, ce qu'il rapporte, quelle bankroll il faut, quand monter ou descendre, et si une deuxième table vaut le coup. Il donne toujours le risque avec le gain.
 
+Pour essayer toi-même : `python3 outils/interfaces.py simulateur -o simulateur.html`. Des curseurs pour le CEV, la bankroll, la limite, le nombre de parties, le rake, le rakeback, les règles de montée et de descente. La courbe se met à jour tout de suite.
+
 **À dire :** « J'ai 60 de CEV sur 500 spins et 100 € : je peux passer en 2 € ? »
 
 ### 12. Trouver les joueurs faibles

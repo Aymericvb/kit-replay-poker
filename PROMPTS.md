@@ -122,3 +122,9 @@ Passe cette main au solveur et montre-moi la solution rue par rue : [la main].
 ```
 Voici mes mains. Comment jouent les adversaires sur mes tables, et comment en profiter ?
 ```
+
+## Simuler ma bankroll
+
+```
+Fais-moi le simulateur de bankroll avec mes chiffres : CEV [70], bankroll [50 €], limite [1 €].
+```

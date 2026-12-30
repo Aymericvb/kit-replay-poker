@@ -7,6 +7,7 @@ python3 outils/interfaces.py bilan --export MAINS.zip [--texte texte.json] -o pa
 python3 outils/interfaces.py progres --export A.zip B.zip -o page.html
 python3 outils/interfaces.py adversaires --export MAINS.zip -o page.html
 python3 outils/interfaces.py niveau --export MAINS.zip [autres exports] -o page.html
+python3 outils/interfaces.py simulateur [--cev 60 --bankroll 50 --mise 1] -o page.html
 python3 outils/interfaces.py solveur --solution solution.json -o page.html
 
 Thèmes de leçon : cote, lecture, bloqueurs, limp-bouton, bb-limp, hu-sb, tapis, mes-erreurs, mix.
@@ -269,10 +270,13 @@ def d_cerveau(autre=False):
 def d_quiz(graine=None):
     """coups racontés à la main, plus des spots au hasard : banque du solveur et charts tirées à chaque fois"""
     import quiz,generateur as g;rd=random.Random(graine);random.seed(graine);return dict(fixe=quiz.preparer(),hasard=g.banque()+g.preflop(120,rd))
-OUTILS=[('replay','Revoir mes mains'),('lecon','Prendre une leçon'),('quiz','Faire le quiz'),('bilan','Trouver mes fuites'),('progres','Suivre mes progrès'),('ranges','Vérifier une range'),('cote','Calculer une cote'),('solveur','Demander au solveur'),('adversaires','Étudier les adversaires'),('niveau','Trouver les joueurs faibles'),('cerveau','Consulter le cerveau')]
+OUTILS=[('replay','Revoir mes mains'),('lecon','Prendre une leçon'),('quiz','Faire le quiz'),('bilan','Trouver mes fuites'),('progres','Suivre mes progrès'),('ranges','Vérifier une range'),('cote','Calculer une cote'),('solveur','Demander au solveur'),('adversaires','Étudier les adversaires'),('niveau','Trouver les joueurs faibles'),('simulateur','Simuler ma bankroll'),('cerveau','Consulter le cerveau')]
+def d_simulateur(a=None):
+    from bankroll import GRILLES
+    return dict(g=GRILLES,**{'def':{k:v for k,v in dict(cev=a and a.cev,br=a and a.bankroll,mi=a and a.mise).items() if v is not None}})
 def d_accueil(dispo,ex=True):return dict(dispo=dispo,ex=ex,n=len(d_cerveau()['r']))
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('quoi',choices=['tout','accueil']+[k for k,_ in OUTILS if k!='replay']);p.add_argument('-o',required=True);p.add_argument('--export',nargs='+');p.add_argument('--theme',default='mix',choices=list(THEMES));p.add_argument('-n',type=int,default=10);p.add_argument('--autre',action='store_true',help="joueur autre qu'Aymeric : retire ses fuites du cerveau");p.add_argument('--texte');p.add_argument('--solution');p.add_argument('--graine',type=int);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('quoi',choices=['tout','accueil']+[k for k,_ in OUTILS if k!='replay']);p.add_argument('-o',required=True);p.add_argument('--export',nargs='+');p.add_argument('--theme',default='mix',choices=list(THEMES));p.add_argument('-n',type=int,default=10);p.add_argument('--autre',action='store_true',help="joueur autre qu'Aymeric : retire ses fuites du cerveau");p.add_argument('--texte');p.add_argument('--solution');p.add_argument('--graine',type=int);p.add_argument('--cev',type=float);p.add_argument('--bankroll',type=float);p.add_argument('--mise',type=float,choices=[.5,1,2,5,10]);a=p.parse_args()
     L=analyser(a.export) if a.export and a.quoi!='niveau' else None
     if a.export and not L and a.quoi!='niveau':sys.exit('Aucune main lue dans cet export.')
     txt=json.load(open(a.texte)) if a.texte else None;q=a.quoi
@@ -280,6 +284,7 @@ if __name__=='__main__':
         if not L:sys.exit(q+' demande --export avec un historique de mains')
     if q=='ranges':page(q,d_ranges(),a.o)
     elif q=='cote':page(q,{},a.o)
+    elif q=='simulateur':page(q,d_simulateur(a),a.o)
     elif q=='cerveau':page(q,d_cerveau(a.autre),a.o)
     elif q=='lecon':page(q,[d_lecon(a.theme,a.n,L,a.graine)],a.o)
     elif q=='quiz':page(q,d_quiz(a.graine),a.o)
@@ -293,7 +298,7 @@ if __name__=='__main__':
     elif q=='accueil':page(q,d_accueil([]),a.o)
     else:
         f=lambda k:os.path.join(a.o,k+'.html');import shutil;E=os.path.join(RAC,'exemple')
-        page('ranges',d_ranges(),f('ranges'));page('cote',{},f('cote'));page('cerveau',d_cerveau(a.autre),f('cerveau'))
+        page('ranges',d_ranges(),f('ranges'));page('cote',{},f('cote'));page('simulateur',d_simulateur(a),f('simulateur'));page('cerveau',d_cerveau(a.autre),f('cerveau'))
         page('lecon',[d_lecon(k,a.n,L,a.graine) for k in THEMES if k!='mes-erreurs' or L],f('lecon'))
         page('quiz',d_quiz(a.graine),f('quiz'))
         page('solveur',json.load(open(a.solution or os.path.join(E,'solution.json'))),f('solveur'))
